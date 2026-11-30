@@ -380,7 +380,7 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:10px 0 30px}
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mtitle"><div class="card" id="mcard"></div></div>
 <div class="toasts" id="toasts" aria-live="polite"></div>
 
-<script src="../voice.js"></script>
+<script src="../voice.js" onerror="var s=document.createElement('script');s.src='voice.js';document.head.appendChild(s)"></script>
 <script>
 /* Kawaii pets: Nanochka (grey-white cat), Vanechka (white-ginger cat), Tolik (maltipoo), Richie (golden retriever).
    PET.svg(id, mood, acc) returns an inline SVG string. Moods change eyes, brows, mouth and little effects. */
