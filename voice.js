@@ -32,7 +32,7 @@
     if(AUD[k]){
       var a=new Audio(BASE+'audio/'+k+'.'+AUD[k]);a.playbackRate=rate()<0.7?0.75:1;a.preservesPitch=true;
       if(onend)a.onended=onend;cur=a;
-      a.play().catch(function(){delete AUD[k];tts(text,onend)});return true;
+      a.onerror=function(){if(cur===a){cur=null;delete AUD[k];tts(text,onend)}};a.play().catch(function(){});return true;
     }
     return tts(text,onend);
   }

@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>All About Me · Урок 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: тёплый и спокойный, как личный дневник подростка
+   IDEA: страница-скрапбук: каждый шаг урока — наклеенная пастельная карточка
+   PICTURE: иллюстрации FreeSVG в карточках, итоговая анкета как страница дневника
+   COLOUR and TYPE: кремовый фон, лаванда, персик, мята, ваниль, розовый; Lexend + Caveat для рукописных акцентов
+   LAYOUT: одна колонка шагов с таймерами; сетки карточек сворачиваются на телефоне */
+:root{color-scheme:light;--bg:#fbf7f3;--ink:#3d3a4b;--soft:#77728a;--line:#ebe3da;--card:#fffdfb;
+--lav:#e9e1f7;--lav2:#7c6ab0;--peach:#ffe3d3;--peach2:#c9785a;--mint:#dcf2e9;--mint2:#3f8f73;--butter:#fff2c4;--butter2:#a8862a;--pink:#fbe0ea;--pink2:#b5577c;--sky:#dcecf8;--sky2:#4f7fa6;
+--ok:#3f8f73;--bad:#cf6f62;--v:#d0505e;--c:#4a5fae}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 Lexend,Verdana,sans-serif;letter-spacing:.01em;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3{line-height:1.15;margin:0;text-wrap:balance}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(4vw,14px)}
+.top{position:sticky;top:0;z-index:20;background:rgba(251,247,243,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-block:8px}
+.top b{margin-right:auto;font-size:17px}
+.steps{display:flex;gap:6px;overflow-x:auto;flex-wrap:nowrap}
+.steps a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;padding:8px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);min-height:40px;display:inline-flex;align-items:center}
+.tm{border:1.5px solid var(--lav2);background:var(--card);border-radius:999px;padding:6px 14px;min-height:40px;font-size:14px;color:var(--lav2)}
+.tm.on{background:var(--lav2);color:#fff}
+.hero{padding:clamp(26px,5vw,56px) 0 10px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:26px;align-items:center}
+.kick{font-family:Caveat,cursive;font-size:30px;color:var(--pink2)}
+.hero h1{font-size:clamp(40px,7vw,64px);letter-spacing:-.01em}
+.hero p{color:var(--soft);max-width:30em}
+.goal{display:inline-block;background:var(--butter);border-radius:14px;padding:10px 16px;margin-top:10px}
+.collage{position:relative;height:340px}
+.ph{position:absolute;background:#fff;padding:10px 10px 30px;border-radius:6px;box-shadow:0 10px 24px rgba(61,58,75,.12);width:42%}
+.ph img{width:100%;height:120px;object-fit:contain;display:block}
+.ph span{position:absolute;bottom:4px;left:0;right:0;text-align:center;font-family:Caveat,cursive;font-size:22px}
+.tape{position:absolute;top:-10px;left:35%;width:30%;height:20px;background:rgba(233,225,247,.85);transform:rotate(-4deg)}
+@media(max-width:700px){.hero .wrap{grid-template-columns:1fr}.collage{height:260px}}
+.timeline{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:22px 0 6px}
+.timeline div{border-radius:12px;padding:8px 10px;font-size:14px}
+.timeline b{display:block;font-size:13px;color:var(--soft);font-weight:500}
+@media(max-width:700px){.timeline{grid-template-columns:repeat(3,minmax(0,1fr))}}
+section.step{background:var(--card);border:1px solid var(--line);border-radius:22px;margin:22px 0;padding:clamp(18px,3vw,32px);position:relative;overflow:hidden}
+section.step::before{content:"";position:absolute;inset:0 0 auto 0;height:8px;background:var(--accent)}
+.sh{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:6px}
+.num{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--accentbg)}
+.sh h2{font-size:clamp(24px,3.4vw,30px);margin-right:auto}
+.timer{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;min-height:42px;font-size:15px;font-variant-numeric:tabular-nums}
+.timer.run{background:var(--accentbg);border-color:transparent}
+.lead{color:var(--soft);margin:4px 0 16px;max-width:44em}
+h3{font-size:20px;margin:20px 0 10px}
+.tutor{display:none;background:var(--butter);border-radius:14px;padding:12px 16px;font-size:15px;margin:12px 0}
+.tutor::before{content:"Для репетитора";display:block;font-weight:700;font-size:13px;color:var(--butter2);margin-bottom:2px}
+body.tmode .tutor{display:block}
+.play{width:42px;height:42px;border-radius:50%;border:0;background:var(--lav2);color:#fff;display:inline-grid;place-items:center;flex:none}
+.play svg{width:18px;height:18px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.q{display:flex;gap:12px;align-items:flex-start;background:var(--sky);border-radius:16px;padding:14px}
+.q .t{font-size:22px;font-weight:500}
+.q .a{font-size:17px;color:var(--soft);margin-top:4px}
+.reveal{border:0;background:#fff;border-radius:10px;padding:4px 12px;font-size:14px;margin-top:6px;min-height:36px}
+.hidden{visibility:hidden}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:0;border-radius:14px;background:var(--lav);padding:8px 14px;min-height:56px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.chip b{font-size:24px}
+.chip small{font-size:14px;color:var(--soft)}
+.w{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:6px 14px;font-size:28px;font-weight:500;letter-spacing:.05em;min-height:56px}
+.w:hover,.chip:hover{outline:2px solid var(--lav2)}
+.say{outline:3px solid var(--lav2)!important}
+.v{color:var(--v)}.c{color:var(--c)}.dg{border-bottom:3px solid currentColor}
+body.nocol .v,body.nocol .c{color:inherit}
+.card{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:12px;text-align:center;display:flex;flex-direction:column;gap:6px;align-items:center}
+.card img{width:100%;height:130px;object-fit:contain}
+.swatch{width:100%;height:130px;border-radius:12px}
+.card .word{font-size:28px;font-weight:500;letter-spacing:.04em}
+.card .ru{font-size:15px;color:var(--soft)}
+.card .hint{font-size:13px;color:var(--soft);background:var(--peach);border-radius:10px;padding:4px 8px}
+body.nolab .vocab .lab{visibility:hidden}
+.vocab .card{cursor:pointer;border:0;background:var(--pink)}
+.vocab .card:nth-child(4n+2){background:var(--mint)}.vocab .card:nth-child(4n+3){background:var(--lav)}.vocab .card:nth-child(4n+4){background:var(--butter)}
+.vocab .card img{background:#fff;border-radius:12px;padding:6px}
+.game{background:var(--bg);border:1.5px dashed var(--line);border-radius:18px;padding:16px;margin-top:14px}
+.gword{font-size:40px;font-weight:700;letter-spacing:.06em;text-align:center;margin:6px 0 12px}
+.opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:600px){.opts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.opt{border:2px solid var(--line);background:#fff;border-radius:14px;padding:8px;min-height:60px}
+.opt img{width:100%;height:100px;object-fit:contain}
+.opt.ok{border-color:var(--ok);background:var(--mint)}
+.opt.no{border-color:var(--bad);background:#fbe3df}
+.score{font-weight:700;color:var(--lav2)}
+.btn{border:0;background:var(--lav2);color:#fff;border-radius:999px;padding:10px 20px;min-height:46px}
+.btn.alt{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.cover{position:fixed;inset:0;background:var(--lav);display:none;place-items:center;z-index:50;text-align:center}
+.cover.on{display:grid}
+.cover div{font-size:clamp(30px,6vw,56px);font-weight:700}
+.cover small{display:block;font-size:20px;font-weight:400;color:var(--soft)}
+.be{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:700px){.be{grid-template-columns:1fr}}
+.be div{border-radius:18px;padding:16px;text-align:center}
+.be .p{font-size:20px}.be .vb{font-size:40px;font-weight:700}
+table{border-collapse:collapse;width:100%;margin-top:6px}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+td:first-child{font-size:21px;font-weight:500}
+td.ru{color:var(--soft)}
+.ex{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:22px}
+.slot{display:inline-block;min-width:2.6em;border-bottom:3px solid var(--ink);text-align:center;color:var(--ok);font-weight:700}
+.pick{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:4px 16px;min-height:44px;font-size:18px}
+.pick.ok{background:var(--mint);border-color:var(--ok)}.pick.no{background:#fbe3df;border-color:var(--bad)}
+.deck{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center}
+.turn{display:inline-block;border-radius:999px;padding:4px 14px;font-size:15px;margin-bottom:10px}
+.qcard{background:var(--peach);border-radius:22px;padding:26px;min-height:200px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.qcard .qq{font-size:clamp(26px,4vw,36px);font-weight:700}
+.qcard .frame{font-size:20px;color:var(--peach2)}
+.qcard img{height:110px;object-fit:contain;align-self:flex-start}
+.profile{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px}
+@media(max-width:760px){.profile{grid-template-columns:1fr}}
+label.f{display:block;margin-bottom:10px;font-size:15px;color:var(--soft)}
+label.f input,label.f select{display:block;width:100%;margin-top:4px;font:inherit;font-size:18px;padding:8px 12px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink);min-height:46px}
+.page{background:#fffdf6;border-radius:8px;box-shadow:0 12px 28px rgba(61,58,75,.12);padding:26px 26px 30px;position:relative;background-image:repeating-linear-gradient(transparent 0 37px,#eadfd2 37px 38px);line-height:38px}
+.page h3{font-family:Caveat,cursive;font-size:40px;margin:0 0 6px;line-height:1.1;color:var(--pink2)}
+.page p{margin:0;font-size:20px}
+.page .ph2{position:absolute;right:18px;top:18px;width:96px;height:96px;border-radius:50%;background:var(--colour,#fbe0ea);display:grid;place-items:center;font-family:Caveat,cursive;font-size:34px;color:#fff;box-shadow:0 6px 14px rgba(0,0,0,.08)}
+.done{background:var(--mint);border-radius:16px;padding:14px 18px;margin-top:14px}
+.done label{display:flex;gap:10px;align-items:center;padding:4px 0}
+.done input{width:24px;height:24px;accent-color:var(--ok)}
+footer{color:var(--soft);font-size:14px;padding:20px 0 50px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f2b34b;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><b>All About Me</b>
+<nav class="steps" aria-label="Шаги урока">
+<a href="#s1">1 Warm-up</a><a href="#s2">2 Reading</a><a href="#s3">3 Vocabulary</a><a href="#s4">4 Grammar</a><a href="#s5">5 Speaking</a><a href="#s6">6 Profile</a></nav>
+<button class="tm" id="tmode">Репетитор</button>
+</div></div>
+
+<header class="hero"><div class="wrap">
+<div><div class="kick">Lesson 1</div><h1>All About Me</h1>
+<p>Знакомство и рассказ о себе. Нажимай на любое английское слово, вопрос или пример, чтобы его услышать.</p>
+<div class="goal">🎯 Цель: рассказать о себе 4–6 простыми предложениями</div></div>
+<div class="collage" aria-hidden="true">
+<div class="ph" style="left:2%;top:10px;transform:rotate(-5deg)"><i class="tape"></i><img src="https://freesvg.org/img/amiguinhas.png" alt=""><span>friends</span></div>
+<div class="ph" style="right:2%;top:0;transform:rotate(4deg)"><i class="tape"></i><img src="https://freesvg.org/img/zz_Katze2.png" alt=""><span>my pet</span></div>
+<div class="ph" style="left:29%;top:170px;transform:rotate(1deg)"><i class="tape"></i><img src="https://freesvg.org/img/1364378186.png" alt=""><span>school</span></div>
+</div>
+</div>
+<div class="wrap"><div class="timeline">
+<div style="background:var(--sky)"><b>5 мин</b>Warm-up</div><div style="background:var(--lav)"><b>10 мин</b>Reading</div><div style="background:var(--pink)"><b>10 мин</b>Vocabulary</div><div style="background:var(--mint)"><b>10 мин</b>Grammar</div><div style="background:var(--peach)"><b>15 мин</b>Speaking</div><div style="background:var(--butter)"><b>10 мин</b>My profile</div>
+</div></div>
+</header>
+
+<main class="wrap">
+
+<section class="step" id="s1" style="--accent:#bcd8ef;--accentbg:var(--sky)">
+<div class="sh"><span class="num">1</span><h2>Warm-up</h2><button class="timer" data-min="5">⏱ 5:00</button></div>
+<p class="lead">Лёгкий разговор. Послушай вопрос и ответь полным предложением. Если трудно — открой подсказку.</p>
+<div class="grid" id="warm"></div>
+<div class="tutor">Не страшно, если ответы будут односложными. Помогаем собрать полное предложение. Ты: <i>How are you?</i> — Она: <i>Good.</i> — Ты: <i>I'm good! Can you say: I'm good today?</i></div>
+</section>
+
+<section class="step" id="s2" style="--accent:#cfc2ec;--accentbg:var(--lav)">
+<div class="sh"><span class="num">2</span><h2>Reading &amp; Phonics</h2><button class="timer" data-min="10">⏱ 10:00</button></div>
+<p class="lead">Сначала повторяем сочетания согласных, потом читаем знакомые слова, потом новые слова урока.</p>
+<h3>Повторение: две согласные рядом <span style="font-weight:400;color:var(--soft);font-size:15px">· 3 мин</span></h3>
+<div class="chips" id="blends"></div>
+<h3>Знакомые слова <span style="font-weight:400;color:var(--soft);font-size:15px">· 3 мин</span></h3>
+<div class="chips" id="known"></div>
+<h3>Новые слова урока <span style="font-weight:400;color:var(--soft);font-size:15px">· 4 мин</span></h3>
+<div class="row" style="margin-bottom:10px"><button class="btn alt" id="toggleRu">Показать перевод</button></div>
+<div class="grid" id="newwords" style="grid-template-columns:repeat(auto-fill,minmax(170px,1fr))"></div>
+<div class="tutor">Сочетания fr, br, bl, st ученица уже знает. Новое: в <b>black</b> и <b>pink</b> — ck и nk (заплыв 3), в <b>name</b> — волшебная e (заплыв 4), в <b>sister</b> — er (заплыв 5). <b>friend, brother, school</b> — хитрые слова, их читаем целиком. Достаточно сказать «это новое правило, разберём позже».</div>
+<div class="game" id="g1">
+<h3 style="margin-top:0">Игра: прочитай и найди картинку</h3>
+<p class="lead" style="margin:0 0 8px">Прочитай слово сама, потом выбери картинку. Слово прозвучит после ответа.</p>
+<div class="gword" id="g1word"></div><div class="opts" id="g1opts"></div>
+<p class="row" style="margin-top:10px"><span class="score" id="g1score"></span><button class="btn alt" id="g1next">Следующее слово</button></p>
+</div>
+</section>
+
+<section class="step" id="s3" style="--accent:#f3c3d5;--accentbg:var(--pink)">
+<div class="sh"><span class="num">3</span><h2>Vocabulary</h2><button class="timer" data-min="10">⏱ 10:00</button></div>
+<p class="lead">Восемь слов про себя. Послушай и повтори. Потом спрячь подписи и назови слова сама.</p>
+<div class="row" style="margin-bottom:12px"><button class="btn alt" id="hideLab">Спрятать подписи</button></div>
+<div class="grid vocab" id="vocab" style="grid-template-columns:repeat(auto-fill,minmax(180px,1fr))"></div>
+<div class="game">
+<h3 style="margin-top:0">Игра: What's missing?</h3>
+<p class="lead" style="margin:0 0 8px">Запомни карточки. Нажми «Старт» и закрой глаза: одна карточка исчезнет. Какой не хватает?</p>
+<div class="row"><button class="btn" id="wmStart">Старт</button><span class="score" id="wmScore"></span></div>
+<div class="grid" id="wmGrid" style="grid-template-columns:repeat(auto-fill,minmax(120px,1fr));margin-top:12px"></div>
+<div class="chips" id="wmOpts" style="margin-top:12px"></div>
+</div>
+</section>
+
+<section class="step" id="s4" style="--accent:#b9e3d2;--accentbg:var(--mint)">
+<div class="sh"><span class="num">4</span><h2>Grammar: am · is · are</h2><button class="timer" data-min="10">⏱ 10:00</button></div>
+<p class="lead">Глагол <b>to be</b> — «быть». По-русски мы его часто пропускаем («Мне 14»), а в английском он нужен всегда.</p>
+<div class="be">
+<div style="background:var(--peach)"><div class="p">I</div><div class="vb">am</div><small>I am 14.</small></div>
+<div style="background:var(--mint)"><div class="p">He · She · It</div><div class="vb">is</div><small>She is my friend.</small></div>
+<div style="background:var(--lav)"><div class="p">You · We · They</div><div class="vb">are</div><small>They are students.</small></div>
+</div>
+<h3>Примеры</h3>
+<table id="gex"></table>
+<h3>Choose the correct word</h3>
+<div id="gq"></div>
+<p class="row" style="margin-top:10px"><span class="score" id="gscore"></span><button class="btn alt" id="gmore">Ещё 5 предложений</button></p>
+<div class="tutor">Не давайте сразу всю таблицу времён. Только I am / he, she, it is / you, we, they are. Сокращения (I'm, she's) можно показать в конце как «так говорят в жизни».</div>
+</section>
+
+<section class="step" id="s5" style="--accent:#f6c9b3;--accentbg:var(--peach)">
+<div class="sh"><span class="num">5</span><h2>Speaking: Interview with my teacher</h2><button class="timer" data-min="15">⏱ 15:00</button></div>
+<p class="lead">Самое важное задание урока! Задавайте вопросы по очереди: ученица спрашивает учителя, учитель — ученицу.</p>
+<div class="deck">
+<div><span class="turn" id="turn"></span><div class="qcard" id="qcard"></div></div>
+<div style="display:flex;flex-direction:column;gap:8px"><button class="btn" id="qnext">Следующий вопрос →</button><button class="btn alt" id="qprev">← Назад</button><button class="btn alt" id="qframe">Показать начало ответа</button></div>
+</div>
+<div class="tutor">Пусть ученица задаёт вопросы и тебе. Так она не просто повторяет заученные ответы, а действительно общается. Отвечай короткими простыми предложениями, используя слова урока.</div>
+</section>
+
+<section class="step" id="s6" style="--accent:#f3df9b;--accentbg:var(--butter)">
+<div class="sh"><span class="num">6</span><h2>Final task: Create your profile</h2><button class="timer" data-min="10">⏱ 10:00</button></div>
+<p class="lead">Заполни анкету — справа сразу появится страничка дневника о тебе. Потом расскажи её вслух.</p>
+<div class="profile">
+<form id="pf" autocomplete="off">
+<label class="f">My name <input name="name" placeholder="Lera"></label>
+<label class="f">My age <input name="age" inputmode="numeric" placeholder="14"></label>
+<label class="f">My city <input name="city" placeholder="Minsk"></label>
+<label class="f">My favourite colour <select name="colour"><option value="">— выбери —</option></select></label>
+<label class="f">My favourite animal <input name="animal" placeholder="a cat"></label>
+<label class="f">My family <input name="family" placeholder="my mum, my dad and my brother"></label>
+<label class="f">Something about me <input name="about" placeholder="I love swimming"></label>
+</form>
+<div>
+<div class="page" id="page"></div>
+<div class="row" style="margin-top:14px"><button class="btn" id="readPf">🔊 Прочитать вслух</button><button class="btn alt" id="copyPf">Скопировать текст</button><span id="copyMsg" class="score"></span></div>
+</div>
+</div>
+<div class="done"><b>Итог урока</b>
+<label><input type="checkbox">I can say my name and age.</label>
+<label><input type="checkbox">I can use am, is, are.</label>
+<label><input type="checkbox">I can ask and answer 6 questions.</label>
+<label><input type="checkbox">I can tell 4–6 sentences about me.</label></div>
+<div class="tutor">Результат: у ученицы появляется первый законченный мини-проект на английском. Попросите рассказать анкету без подглядывания, а в конце сфотографируйте страничку или скопируйте текст в тетрадь.</div>
+</section>
+
+</main>
+<footer class="wrap">Иллюстрации: <a href="https://freesvg.org" style="color:inherit">FreeSVG.org</a>, общественное достояние (CC0). Озвучка — как в учебнике «Читаю по‑английски». <a href="../" style="color:inherit">← Все игры и уроки</a> · <a href="../chitayu/" style="color:inherit">Учебник «Читаю по‑английски»</a></footer>
+<div class="cover" id="cover"><div><span id="coverN">3</span><small>Закрой глаза!</small></div></div>
+
+<script src="../voice.js"></script>
+<script>
+{
+const IMG=f=>'https://freesvg.org/img/'+encodeURIComponent(f);
+const PIC={name:IMG('1384943818.png'),age:IMG('1354465862.png'),family:IMG('Familie-2b.png'),friend:IMG('amiguinhas.png'),school:IMG('1364378186.png'),city:IMG('cityscape.png'),colour:IMG('1708453706muster.png'),animal:IMG('zz_Katze2.png'),sister:IMG('570202.png'),brother:IMG('Odysseus-boy.png'),pet:IMG('Gerald_G_Dog_on_leash_(Cartoon).png')};
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const PLAY='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h3l5-4v14l-5-4H3z" fill="currentColor"/><path d="M14 6c1.5 1.2 1.5 6.8 0 8" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>';
+
+/* ---------- audio: shared voice.js (Sonia recordings, else browser voice) ---------- */
+const speak=(t,onend)=>{if(window.VOICE)VOICE.speak(t,onend)};const tts=speak;
+function flash(el){el.classList.add('say');setTimeout(()=>el.classList.remove('say'),900)}
+
+/* colour letters like in the textbook */
+const DG=['sch','ck','nk','th','sh','ch','oo','er','ie'];
+function colorWord(w){let out='',i=0;const lw=w.toLowerCase();while(i<w.length){const g=DG.find(d=>lw.startsWith(d,i));if(g){const vow=/^(oo|er|ie)$/.test(g);out+=`<span class="${vow?'v':'c'} dg">${esc(w.substr(i,g.length))}</span>`;i+=g.length;continue}const ch=lw[i];out+=/[aeiou]/.test(ch)?`<span class="v">${esc(w[i])}</span>`:/[a-z]/.test(ch)?`<span class="c">${esc(w[i])}</span>`:esc(w[i]);i++}return out}
+
+/* ---------- 1 warm-up ---------- */
+const WARM=[['Hello! How are you?','I\'m good, thank you!'],['What\'s your name?','My name is …'],['How old are you?','I am … years old.'],['Are you happy today?','Yes, I am. / No, I\'m not.']];
+$('#warm').innerHTML=WARM.map(([q,a],i)=>`<div class="q"><button class="play" data-say="${esc(q)}" aria-label="Послушать">${PLAY}</button><div><div class="t" data-say="${esc(q)}">${esc(q)}</div><div class="a hidden" id="wa${i}">${esc(a)}</div><button class="reveal" data-show="wa${i}">Подсказка</button></div></div>`).join('');
+
+/* ---------- 2 reading ---------- */
+const BLENDS=[['st','stop'],['sp','spin'],['sw','swim'],['sn','snap'],['sk','skip'],['sl','slip'],['bl','black'],['cl','clap'],['fl','flag'],['gl','glad'],['pl','plum'],['br','brother'],['cr','crab'],['dr','drum'],['fr','frog'],['gr','grin'],['tr','trip'],['-nd','hand'],['-mp','jump'],['-st','best'],['-ft','gift'],['spr','sprint'],['str','strap']];
+$('#blends').innerHTML=BLENDS.map(([b,w])=>`<button class="chip" data-say="${w}"><b>${esc(b)}</b><small>${w}</small></button>`).join('');
+const KNOWN='cat pin hot sun bed swim frog jump best hand glad drum'.split(' ');
+$('#known').innerHTML=KNOWN.map(w=>`<button class="w" data-say="${w}">${colorWord(w)}</button>`).join('');
+const NEW=[['name','имя',PIC.name,'a_e: волшебная e — скоро будем учить'],['friend','друг',PIC.friend,'хитрое слово: i не читается'],['sister','сестра',PIC.sister,'er в конце звучит слабо'],['brother','брат',PIC.brother,'br знакомо; th и o = [u] — хитро'],['school','школа',PIC.school,'хитрое слово: sch = [sk]'],['black','чёрный','#3d3a4b','bl знакомо; ck = [k]'],['pink','розовый','#f4a7c3','nk как в think']];
+$('#newwords').innerHTML=NEW.map(([w,ru,p,h])=>`<div class="card"><button class="play" data-say="${w}" aria-label="Послушать">${PLAY}</button>${p.startsWith('#')?`<div class="swatch" style="background:${p}"></div>`:`<img src="${p}" alt="" loading="lazy">`}<button class="w" data-say="${w}">${colorWord(w)}</button><div class="ru hidden">${ru}</div><div class="hint">${h}</div></div>`).join('');
+$('#toggleRu').onclick=e=>{const show=e.target.textContent.startsWith('Показать');document.querySelectorAll('#newwords .ru').forEach(r=>r.classList.toggle('hidden',!show));e.target.textContent=show?'Скрыть перевод':'Показать перевод'};
+let g1=[],g1i=0,g1ok=0,g1done=false;
+function g1round(){if(!g1.length||g1i>=g1.length){g1=shuf(NEW);g1i=0;g1ok=0}const t=g1[g1i];g1done=false;
+  $('#g1word').innerHTML=colorWord(t[0]);
+  const opts=shuf([t,...shuf(NEW.filter(x=>x!==t)).slice(0,3)]);
+  $('#g1opts').innerHTML=opts.map(o=>`<button class="opt" data-g1="${o[0]}">${o[2].startsWith('#')?`<div class="swatch" style="height:100px;background:${o[2]}"></div>`:`<img src="${o[2]}" alt="${o[0]}">`}</button>`).join('');
+  $('#g1score').textContent=`Слово ${g1i+1} из ${g1.length} · верно: ${g1ok}`}
+$('#g1opts').onclick=e=>{const b=e.target.closest('[data-g1]');if(!b||g1done)return;const t=g1[g1i][0];
+  if(b.dataset.g1===t){b.classList.add('ok');g1done=true;g1ok++;speak(t);$('#g1score').textContent=`Слово ${g1i+1} из ${g1.length} · верно: ${g1ok}`}else{b.classList.add('no')}};
+$('#g1next').onclick=()=>{g1i++;g1round()};g1round();
+
+/* ---------- 3 vocabulary ---------- */
+const VOC=[['name','имя',PIC.name],['age','возраст',PIC.age],['family','семья',PIC.family],['friend','друг',PIC.friend],['school','школа',PIC.school],['city','город',PIC.city],['favourite colour','любимый цвет',PIC.colour],['favourite animal','любимое животное',PIC.animal]];
+$('#vocab').innerHTML=VOC.map(([w,ru,p])=>`<button class="card" data-say="${w}"><img src="${p}" alt="" loading="lazy"><span class="word lab" style="font-size:22px">${esc(w)}</span><span class="ru lab">${ru}</span></button>`).join('');
+$('#hideLab').onclick=e=>{const on=document.body.classList.toggle('nolab');e.target.textContent=on?'Показать подписи':'Спрятать подписи'};
+let wmMiss=null,wmOk=0,wmN=0,wmState='idle',order=[];
+const wmCard=(v,bg)=>`<div class="card" style="padding:6px${bg?';background:'+bg:''}"><img src="${v[2]}" alt="" style="height:80px"><span style="font-size:15px">${esc(v[0])}</span></div>`;
+function wmShow(){order=shuf(VOC);wmMiss=null;$('#wmOpts').innerHTML='';$('#wmGrid').innerHTML=order.map(v=>wmCard(v)).join('');$('#wmStart').textContent='Запомнила! Закрываю глаза';wmState='shown'}
+function wmHide(){const c=$('#cover');c.classList.add('on');let n=3;$('#coverN').textContent=n;wmState='hiding';
+  const it=setInterval(()=>{n--;if(n>0){$('#coverN').textContent=n;return}clearInterval(it);c.classList.remove('on');
+    wmMiss=order[Math.floor(Math.random()*order.length)];
+    $('#wmGrid').innerHTML=order.filter(v=>v!==wmMiss).map(v=>wmCard(v)).join('');
+    $('#wmOpts').innerHTML='<span style="align-self:center">Чего не хватает?</span>'+shuf(VOC).map(v=>`<button class="pick" data-wm="${v[0]}">${esc(v[0])}</button>`).join('');
+    $('#wmStart').textContent='Ещё раз';wmState='ask'},900)}
+$('#wmStart').onclick=()=>{if(wmState==='hiding')return;if(wmState==='shown')wmHide();else wmShow()};
+$('#wmOpts').onclick=e=>{const b=e.target.closest('[data-wm]');if(!b||!wmMiss)return;
+  if(b.dataset.wm===wmMiss[0]){b.classList.add('ok');wmOk++;wmN++;speak(wmMiss[0]);
+    $('#wmGrid').insertAdjacentHTML('beforeend',wmCard(wmMiss,'var(--mint)'));wmMiss=null}
+  else{b.classList.add('no');wmN++}
+  $('#wmScore').textContent=`Верно: ${wmOk} из ${wmN}`};
+
+/* ---------- 4 grammar ---------- */
+const GEX=[['I am 13.','Мне 13 лет.'],['My name is Anna.','Меня зовут Анна.'],['I am a student.','Я ученица.'],['My favourite colour is blue.','Мой любимый цвет — синий.']];
+$('#gex').innerHTML=GEX.map(([e,r])=>`<tr><td><button class="play" data-say="${esc(e)}" aria-label="Послушать" style="width:36px;height:36px;margin-right:8px;vertical-align:middle">${PLAY}</button><span data-say="${esc(e)}" style="cursor:pointer">${esc(e)}</span></td><td class="ru">${esc(r)}</td></tr>`).join('');
+const GQ1=[['I','13.','am'],['My name','Kate.','is'],['She','my friend.','is'],['They','students.','are'],['My favourite colour','green.','is']];
+const GQ2=[['He','my brother.','is'],['We','friends.','are'],['It','a cat.','is'],['You','my teacher.','are'],['I','happy today.','am']];
+let gOk=0,gN=0;
+function renderG(set){$('#gq').innerHTML=set.map(([a,b,ans],i)=>`<div class="ex" data-ans="${ans}" data-full="${esc(a+' '+ans+' '+b)}"><span>${i+1}.</span><span>${esc(a)}</span><span class="slot">&nbsp;</span><span>${esc(b)}</span><span style="flex:1"></span>${['am','is','are'].map(o=>`<button class="pick" data-g="${o}">${o}</button>`).join('')}</div>`).join('');gOk=0;gN=0;$('#gscore').textContent=''}
+renderG(GQ1);
+$('#gq').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;const row=b.closest('.ex');if(row.dataset.done)return;gN++;
+  if(b.dataset.g===row.dataset.ans){b.classList.add('ok');row.querySelector('.slot').textContent=b.dataset.g;row.dataset.done=1;gOk++;speak(row.dataset.full)}else b.classList.add('no');
+  $('#gscore').textContent=`Верно с первой попытки: ${gOk} · попыток: ${gN}`};
+let gset=1;$('#gmore').onclick=e=>{gset=gset===1?2:1;renderG(gset===1?GQ1:GQ2);e.target.textContent=gset===1?'Ещё 5 предложений':'Вернуться к первым'};
+
+/* ---------- 5 speaking ---------- */
+const QS=[['What\'s your name?','My name is …',PIC.name],['How old are you?','I am … years old.',PIC.age],['What\'s your favourite colour?','My favourite colour is …',PIC.colour],['Have you got a pet?','Yes, I have. / No, I haven\'t.',PIC.pet],['What\'s your favourite animal?','My favourite animal is …',PIC.animal],['Are you a student?','Yes, I am. / No, I\'m not.',PIC.school],['Have you got a sister or a brother?','I have got a … / No, I haven\'t.',PIC.family],['Who is your best friend?','My best friend is …',PIC.friend]];
+let qi=0,qf=false;
+function renderQ(){const [q,f,p]=QS[qi];const student=qi%2===0;
+  $('#turn').textContent=student?'🎤 Спрашивает ученица':'🎤 Спрашивает учитель';$('#turn').style.background=student?'var(--pink)':'var(--lav)';
+  $('#qcard').innerHTML=`<img src="${p}" alt=""><div class="qq" data-say="${esc(q)}" style="cursor:pointer">${esc(q)}</div><div class="row"><button class="play" data-say="${esc(q)}" aria-label="Послушать">${PLAY}</button><span class="frame ${qf?'':'hidden'}">${esc(f)}</span></div><small style="color:var(--soft)">Вопрос ${qi+1} из ${QS.length}</small>`}
+$('#qnext').onclick=()=>{qi=(qi+1)%QS.length;renderQ()};$('#qprev').onclick=()=>{qi=(qi-1+QS.length)%QS.length;renderQ()};
+$('#qframe').onclick=e=>{qf=!qf;e.target.textContent=qf?'Спрятать начало ответа':'Показать начало ответа';renderQ()};renderQ();
+
+/* ---------- 6 profile ---------- */
+const COLS=[['pink','#f4a7c3'],['blue','#9cc3e6'],['green','#9fd8b9'],['purple','#bda6e0'],['yellow','#f5d77a'],['red','#ea8c8c'],['orange','#f6b47f'],['black','#3d3a4b'],['white','#f4f1ec']];
+$('#pf [name=colour]').insertAdjacentHTML('beforeend',COLS.map(c=>`<option value="${c[0]}">${c[0]}</option>`).join(''));
+let saved={};try{saved=JSON.parse(localStorage.getItem('allaboutme')||'{}')}catch(e){}
+for(const [k,v] of Object.entries(saved)){const el=$(`#pf [name=${k}]`);if(el)el.value=v}
+function sentences(){const d=Object.fromEntries(new FormData($('#pf')));const s=[];
+  if(d.name)s.push(`My name is ${d.name.trim()}.`);if(d.age)s.push(`I am ${d.age.trim()} years old.`);if(d.city)s.push(`I live in ${d.city.trim()}.`);
+  if(d.colour)s.push(`My favourite colour is ${d.colour}.`);if(d.animal)s.push(`My favourite animal is ${d.animal.trim()}.`);
+  if(d.family)s.push(`My family: ${d.family.trim()}.`.replace(/\.\.$/,'.'));if(d.about)s.push(`${d.about.trim().replace(/^./,c=>c.toUpperCase())}${/[.!?]$/.test(d.about.trim())?'':'.'}`);
+  return {d,s}}
+function renderP(){const {d,s}=sentences();try{localStorage.setItem('allaboutme',JSON.stringify(d))}catch(e){}
+  const col=(COLS.find(c=>c[0]===d.colour)||[0,'#fbe0ea'])[1];
+  $('#page').style.setProperty('--colour',col);
+  $('#page').innerHTML=`<div class="ph2">${esc((d.name||'?').trim().charAt(0).toUpperCase()||'?')}</div><h3>All about me</h3>`+(s.length?s.map(x=>`<p>${esc(x)}</p>`).join(''):'<p style="color:var(--soft)">Начни заполнять анкету слева…</p>')}
+$('#pf').addEventListener('input',renderP);$('#pf').addEventListener('submit',e=>e.preventDefault());renderP();
+$('#readPf').onclick=()=>{const t=sentences().s.join(' ');if(t)tts(t)};
+$('#copyPf').onclick=async()=>{const t=sentences().s.join('\n');try{await navigator.clipboard.writeText(t);$('#copyMsg').textContent='Скопировано!'}catch(e){$('#copyMsg').textContent='Выдели текст на страничке и скопируй вручную'}};
+
+/* ---------- shared ---------- */
+document.addEventListener('click',e=>{
+  const s=e.target.closest('[data-say]');if(s){speak(s.dataset.say);flash(s);return}
+  const r=e.target.closest('[data-show]');if(r){$('#'+r.dataset.show).classList.remove('hidden');r.remove()}});
+let tm=false;try{tm=localStorage.getItem('allaboutme-tutor')==='1'}catch(e){}
+const setTm=()=>{document.body.classList.toggle('tmode',tm);$('#tmode').classList.toggle('on',tm);try{localStorage.setItem('allaboutme-tutor',tm?'1':'0')}catch(e){}};
+$('#tmode').onclick=()=>{tm=!tm;setTm()};setTm();
+document.querySelectorAll('.timer').forEach(b=>{let left=0,it=null;const total=+b.dataset.min*60;
+  const show=()=>b.textContent='⏱ '+Math.floor(left/60)+':'+String(left%60).padStart(2,'0');
+  b.onclick=()=>{if(it){clearInterval(it);it=null;b.classList.remove('run');return}if(!left)left=total;b.classList.add('run');
+    it=setInterval(()=>{left--;show();if(left<=0){clearInterval(it);it=null;b.classList.remove('run');b.textContent='⏱ Время!'}},1000)}});
+}
+</script>
+</body>
+</html>

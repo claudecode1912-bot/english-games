@@ -1079,7 +1079,7 @@ function speak(text,rate,onend){
     if('speechSynthesis' in window)speechSynthesis.cancel();stopAudio();
     const a=new Audio('audio/'+ak+'.'+AUD[ak]);const r=rate||parseFloat(SET.rate);
     a.playbackRate=r<0.7?0.75:1;a.preservesPitch=true;if(onend)a.onended=onend;curA=a;
-    a.play().catch(()=>{delete AUD[ak];speak(text,rate,onend)});return}
+    a.onerror=()=>{if(curA===a){curA=null;delete AUD[ak];speak(text,rate,onend)}};a.play().catch(()=>{});return}
   stopAudio();
   text=sayable(text);
   if(!('speechSynthesis' in window)){toast('Озвучка не поддерживается этим браузером');return}
