@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -8,11 +8,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Balsamiq+Sans:wght@400;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: каваи-тетрадка с наклейками: мягко, тепло, весело, без визга
-   IDEA: домик четырёх питомцев; ученик обставляет его подарками за выученные слова
-   PICTURE: живая комната, где Наночка, Ванечка, Толик и Ричи гуляют, играют и показывают настроения из урока
-   COLOUR and TYPE: пастель (розовый, персик, мята, лаванда, ваниль), коричневый контур как у персонажей; Balsamiq Sans + Nunito
-   LAYOUT: вкладки-разделы; комната на весь первый экран; карточки-наклейки с толстым контуром, на телефоне в одну колонку */
+/* VOICE: a kawaii sticker notebook: soft, warm, playful, never shrill
+   IDEA: the house of four pets; the student furnishes it with gifts earned for learning words
+   PICTURE: a live room where Nanochka, Vanechka, Tolik and Richie walk, play and act out the lesson's moods
+   COLOUR and TYPE: pastels (pink, peach, mint, lavender, vanilla) with the characters' brown outline; Balsamiq Sans + Nunito
+   LAYOUT: tabbed sections; the room fills the first screen; thick-outlined sticker cards, one column on phones */
 :root{color-scheme:light;--bg:#fff6f1;--ink:#5b3f36;--soft:#8c6f65;--card:#fffdfb;--pink:#ffd9e2;--pink2:#e9809c;--peach:#ffe3cf;--peach2:#e79a68;--mint:#d6f3e4;--mint2:#3f9e78;--lav:#e9e0fd;--lav2:#8f78d0;--butter:#fff1c2;--butter2:#c99a1e;--sky:#dbeeff;--sky2:#5d9bd3;--ok:#3f9e78;--bad:#df6b7c;--sh:0 5px 0 rgba(91,63,54,.16)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -161,8 +161,8 @@ nav.tabs a[aria-current]{background:var(--pink);border-color:var(--ink);box-shad
 .fc .tag{position:absolute;right:12px;top:10px;font-size:13.5px;font-weight:800;background:var(--butter);border:2px solid var(--ink);border-radius:999px;padding:1px 10px}
 .word{font:700 clamp(36px,6vw,56px)/1.02 "Balsamiq Sans",sans-serif;overflow-wrap:anywhere}
 .ipa{font-family:"Lucida Sans Unicode","Segoe UI",Arial,sans-serif;font-weight:400;font-size:19px;color:var(--soft);margin:6px 0 12px}
-.tr{font:700 23px/1.25 "Balsamiq Sans",sans-serif;color:var(--pink2);min-height:1.3em}
-.tr.hide{color:transparent;background:repeating-linear-gradient(45deg,#ffe0e8 0 8px,#ffd0dc 8px 16px);border-radius:10px;cursor:pointer;width:min(280px,100%)}
+.tr{font:700 21px/1.3 "Balsamiq Sans",sans-serif;color:var(--pink2);min-height:1.3em}
+.tr.hide{color:transparent;background:repeating-linear-gradient(45deg,#ffe0e8 0 8px,#ffd0dc 8px 16px);border-radius:10px;cursor:pointer;width:min(360px,100%);user-select:none}
 .ex{margin:14px 0;padding:12px 14px;border-radius:16px;background:#fff;border:2px dashed #d9bfb3;font-size:17.5px}
 .ex mark,.sent mark{background:#ffe3a8;color:inherit;border-radius:6px;padding:0 3px}
 .fcbtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
@@ -194,7 +194,7 @@ nav.tabs a[aria-current]{background:var(--pink);border-color:var(--ink);box-shad
 .mc .fa{background:radial-gradient(#fff 2px,transparent 2.4px) 0 0/16px 16px,var(--lav)}
 .mc .fa .ic{width:38%;height:38%;color:#fff;opacity:.95}
 .mc .ba{transform:rotateY(180deg);background:#fff;font:700 clamp(14px,2vw,19px)/1.15 "Balsamiq Sans",sans-serif;overflow-wrap:anywhere}
-.mc .ba.ru{color:var(--pink2)}
+.mc .ba.def{color:var(--pink2);font:700 clamp(13px,1.5vw,15.5px)/1.25 Nunito,sans-serif}
 .mc.got .ba{background:var(--mint)}
 .mc.no .ba{background:#ffd9dd}
 .quiz{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:20px;align-items:center}
@@ -206,8 +206,8 @@ nav.tabs a[aria-current]{background:var(--pink);border-color:var(--ink);box-shad
 .opt.ok{background:var(--mint)}.opt.no{background:#ffd5db}
 .fb{margin-top:12px;min-height:1.6em}
 .fb .sent{display:block;margin-top:6px;color:var(--soft)}
-.catch{position:relative;height:clamp(330px,46vw,440px);border:3px solid var(--ink);border-radius:26px;overflow:hidden;background:radial-gradient(#fff 2px,transparent 2.4px) 0 0/34px 34px,linear-gradient(#e6f4ff 0 26%,#d6f3e4 26%);touch-action:manipulation}
-.catch .target{position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:5;background:#fff;border:2.5px solid var(--ink);border-radius:999px;padding:6px 18px;font:700 clamp(18px,2.6vw,24px)/1.2 "Balsamiq Sans",sans-serif;white-space:nowrap;box-shadow:0 4px 0 var(--ink);max-width:92%;overflow:hidden;text-overflow:ellipsis}
+.catch{position:relative;height:clamp(370px,46vw,440px);border:3px solid var(--ink);border-radius:26px;overflow:hidden;background:radial-gradient(#fff 2px,transparent 2.4px) 0 0/34px 34px,linear-gradient(#e6f4ff 0 26%,#d6f3e4 26%);touch-action:manipulation}
+.catch .target{position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:5;background:#fff;border:2.5px solid var(--ink);border-radius:22px;padding:6px 18px;font:700 clamp(15px,2.2vw,21px)/1.25 "Balsamiq Sans",sans-serif;text-align:center;box-shadow:0 4px 0 var(--ink);width:max-content;max-width:92%}
 .runner{position:absolute;left:0;width:clamp(78px,13vw,120px);cursor:pointer;z-index:3;touch-action:manipulation}
 .runner .sign{position:absolute;left:50%;bottom:92%;transform:translateX(-50%);background:var(--butter);border:2.5px solid var(--ink);border-radius:12px;padding:3px 9px;font:700 clamp(13px,1.8vw,17px)/1.15 "Balsamiq Sans",sans-serif;white-space:nowrap}
 .runner.ok .sign{background:var(--mint)}.runner.no .sign{background:#ffd5db}
@@ -244,7 +244,7 @@ nav.tabs a[aria-current]{background:var(--pink);border-color:var(--ink);box-shad
 .sk{border:2.5px solid var(--ink);border-radius:20px;background:#fff;padding:8px;text-align:center;box-shadow:0 4px 0 rgba(91,63,54,.16)}
 .sk .pv{width:86%;margin:0 auto}
 .sk b{display:block;font:700 16px/1.15 "Balsamiq Sans",sans-serif;overflow-wrap:anywhere}
-.sk small{font-size:12.5px;color:var(--soft)}
+.sk small{font-size:12.5px;line-height:1.3;color:var(--soft);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .sk.lock{background:#f6efec}
 .sk.lock .pv{filter:grayscale(1) brightness(1.15);opacity:.28}
 .sk.lock b{color:var(--soft)}
@@ -304,78 +304,78 @@ textarea{width:100%;min-height:74px;border:2.5px solid var(--ink);border-radius:
 footer{text-align:center;color:var(--soft);font-size:14px;padding:10px 0 30px}
 @media(max-width:900px){.gpick{grid-template-columns:repeat(2,minmax(0,1fr))}.meet{grid-template-columns:repeat(2,minmax(0,1fr))}.route{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.walker{width:25%}.walker[data-pet=richie]{width:28%}.walker[data-pet=tolik]{width:20%}.wall{bottom:44%}.floor{top:56%}.homegrid,.fc,.quiz,.dic,.spgrid{grid-template-columns:minmax(0,1fr)}.fc .pic .pv{width:min(220px,70%)}.quiz .pic .pv,.spgrid .pic .pv{width:min(180px,60%)}.room{aspect-ratio:auto;height:clamp(320px,92vw,440px)}.win{width:34%}.frame{width:16%;left:64%}.plant{width:14%}.rug{left:6%;width:88%}.mem{grid-template-columns:repeat(3,minmax(0,1fr))}.logo span{display:none}}
-@media(max-width:480px){.dict tr{display:grid;grid-template-columns:40px minmax(0,1fr) auto auto;column-gap:8px;align-items:center;border-top:2px dashed #ecd8cf;padding:6px 0}.dict td{border:0;padding:0}.dict td.m{grid-row:1/3}.dict td.en,.dict td.ru{grid-column:2}.dict td.ru{font-size:14px;color:var(--soft)}.dict td.st{grid-column:3;grid-row:1/3}.dict td.b{grid-column:4;grid-row:1/3}.opts{grid-template-columns:minmax(0,1fr)}.stats b{font-size:22px}.giftcard svg{width:110px;height:110px}.dict td.ip{display:none}.mem{grid-template-columns:repeat(2,minmax(0,1fr))}.mc{aspect-ratio:5/3}}
+@media(max-width:480px){.dict tr{display:grid;grid-template-columns:40px minmax(0,1fr) auto auto;column-gap:8px;align-items:center;border-top:2px dashed #ecd8cf;padding:6px 0}.dict td{border:0;padding:0}.dict td.m{grid-row:1/3}.dict td.en,.dict td.ru{grid-column:2}.dict td.ru{font-size:14px;color:var(--soft)}.dict td.st{grid-column:3;grid-row:1/3}.dict td.b{grid-column:4;grid-row:1/3}.opts{grid-template-columns:minmax(0,1fr)}.stats b{font-size:22px}.giftcard svg{width:110px;height:110px}.dict td.ip{display:none}.mem{grid-template-columns:repeat(2,minmax(0,1fr))}.mc{aspect-ratio:auto;min-height:118px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
  <a class="logo" href="#home" id="logo"></a>
- <nav class="tabs" aria-label="Разделы">
-  <a href="#home">Домик</a><a href="#words">Слова</a><a href="#games">Игры</a><a href="#speak">Говорим</a><a href="#album">Альбом</a><a href="#homework">Домашка</a>
+ <nav class="tabs" aria-label="Sections">
+  <a href="#home">Home</a><a href="#words">Words</a><a href="#games">Games</a><a href="#speak">Speaking</a><a href="#album">Album</a><a href="#homework">Homework</a>
  </nav>
- <div class="pawc" id="pawc" title="Лапки"><span id="pawn">0</span></div>
+ <div class="pawc" id="pawc" title="Paws"><span id="pawn">0</span></div>
 </div></header>
 
 <main class="wrap">
 <!-- HOME -->
 <section class="view" id="v-home">
- <div class="room" id="room" aria-label="Домик питомцев"></div>
+ <div class="room" id="room" aria-label="The pets' house"></div>
  <div class="homegrid">
   <div class="card hello">
-   <h2>Привет! Это Pet House</h2>
-   <p>Здесь живут кошечка <b>Наночка</b>, котик <b>Ванечка</b>, мальтипу <b>Толик</b> и ретривер <b>Ричи</b>. У каждого свой характер и настроение. Учи слова, играй и говори по-английски: за это ты получаешь <b>лапки</b>, открываешь подарки и обставляешь им домик.</p>
+   <h2>Welcome to Pet House!</h2>
+   <p>Four friends live here: <b>Nanochka</b> the cat, <b>Vanechka</b> the cat, <b>Tolik</b> the maltipoo and <b>Richie</b> the golden retriever. Each of them has their own personality and moods. Learn the words, play games and speak English to earn <b>paws</b>. Spend your paws on gifts and decorate their house!</p>
    <div class="lvl"><div class="row" style="justify-content:space-between"><b id="lvlname"></b><span class="muted" id="lvlnext"></span></div><div class="bar"><i id="lvlbar"></i></div></div>
-   <div class="stats"><div class="stat"><b id="st-paws">0</b><span>лапок сейчас</span></div><div class="stat"><b id="st-stick">0/32</b><span>наклеек</span></div><div class="stat"><b id="st-items">0/12</b><span>подарков</span></div></div>
+   <div class="stats"><div class="stat"><b id="st-paws">0</b><span>paws now</span></div><div class="stat"><b id="st-stick">0/32</b><span>stickers</span></div><div class="stat"><b id="st-items">0/12</b><span>gifts</span></div></div>
   </div>
   <div class="card giftcard" id="giftcard">
    <div id="giftsvg"></div>
-   <div><h3 id="gifttitle">Подарок для домика</h3><p class="muted" id="giftsub" style="margin:4px 0 10px"></p><button class="btn pink" id="giftbtn">Открыть подарок</button></div>
+   <div><h3 id="gifttitle">A gift for the house</h3><p class="muted" id="giftsub" style="margin:4px 0 10px"></p><button class="btn pink" id="giftbtn">Open the gift</button></div>
   </div>
  </div>
  <div class="route" id="route"></div>
- <h2 style="margin-top:30px">Знакомься с жителями</h2>
- <p class="muted" style="margin-top:4px">Нажми на слово: питомец покажет это настроение в домике, а голос прочитает фразу.</p>
+ <h2 style="margin-top:30px">Meet the pets</h2>
+ <p class="muted" style="margin-top:4px">Tap a word: the pet will show this mood in the house, and you will hear the sentence.</p>
  <div class="meet" id="meet"></div>
 </section>
 
 <!-- WORDS -->
 <section class="view" id="v-words">
- <div class="head"><div><h2>Слова урока</h2><p>32 слова и фразы про характер и чувства. Послушай, посмотри на питомца, прочитай пример. Отметь «Знаю», если слово уже твоё.</p></div><div class="chips" id="wsets"></div></div>
+ <div class="head"><div><h2>Lesson words</h2><p>32 words and phrases about personality and feelings. Listen, look at the pet and read the example. Tap “I know it” when the word is yours.</p></div><div class="chips" id="wsets"></div></div>
  <div class="card"><div class="fc" id="fc"></div></div>
- <div class="card dict"><div class="row" style="justify-content:space-between;margin-bottom:6px"><h3>Словарик</h3><span class="muted" style="font-size:14px">Кружочки: сколько раз слово отвечено верно (3 = наклейка)</span></div><table id="dict"></table></div>
+ <div class="card dict"><div class="row" style="justify-content:space-between;margin-bottom:6px"><h3>Word list</h3><span class="muted" style="font-size:14px">Dots show your correct answers (3 dots = a sticker)</span></div><table id="dict"></table></div>
 </section>
 
 <!-- GAMES -->
 <section class="view" id="v-games">
- <div class="head"><div><h2>Игры</h2><p>Каждый правильный ответ приносит лапки и приближает наклейку со словом.</p></div><div class="chips" id="gsets"></div></div>
+ <div class="head"><div><h2>Games</h2><p>Every correct answer gives you paws and brings you closer to the word's sticker.</p></div><div class="chips" id="gsets"></div></div>
  <div class="gpick" id="gpick"></div>
  <div class="card stage" id="stage"></div>
 </section>
 
 <!-- SPEAK -->
 <section class="view" id="v-speak">
- <div class="head"><div><h2>Говорим</h2><p>Отвечай вслух. Если браузер разрешит микрофон, сайт услышит тебя и подсветит слова урока, которые ты сказал(а).</p></div><div class="chips" id="smodes"></div></div>
+ <div class="head"><div><h2>Speaking</h2><p>Answer out loud. If your browser lets the site use the microphone, it will hear you and highlight the lesson words you say.</p></div><div class="chips" id="smodes"></div></div>
  <div class="card" id="sp"></div>
 </section>
 
 <!-- ALBUM -->
 <section class="view" id="v-album">
- <div class="head"><div><h2>Альбом наклеек</h2><p>Ответь на слово правильно 3 раза в играх или спикинге, и его наклейка откроется.</p></div><b id="albumcount"></b></div>
+ <div class="head"><div><h2>Sticker album</h2><p>Answer a word correctly 3 times in the games or speaking tasks to unlock its sticker.</p></div><b id="albumcount"></b></div>
  <div class="stick" id="stick"></div>
  <div class="homegrid" style="grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)">
-  <div class="card"><h3 style="margin-bottom:12px">Подарки для домика</h3><div class="items" id="items"></div></div>
-  <div class="card"><h3 style="margin-bottom:12px">Уровни</h3><div class="ladder" id="ladder"></div></div>
+  <div class="card"><h3 style="margin-bottom:12px">Gifts for the house</h3><div class="items" id="items"></div></div>
+  <div class="card"><h3 style="margin-bottom:12px">Levels</h3><div class="ladder" id="ladder"></div></div>
  </div>
 </section>
 
 <!-- HOMEWORK -->
 <section class="view" id="v-homework">
- <div class="head"><div><h2>Домашка</h2><p>Четыре задания. Ответы сохраняются в этом браузере, пока ты не отправишь их учителю.</p></div></div>
+ <div class="head"><div><h2>Homework</h2><p>Four tasks. Your answers are saved in this browser until you send them to your teacher.</p></div></div>
  <div class="hw" id="hw"></div>
 </section>
 </main>
-<footer>Pet House · урок «Characters & Feelings»</footer>
+<footer>Pet House · lesson “Characters & Feelings”</footer>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mtitle"><div class="card" id="mcard"></div></div>
 <div class="toasts" id="toasts" aria-live="polite"></div>
@@ -488,10 +488,10 @@ const MOODS={
 
 /* ---------- bodies ---------- */
 const PETS={
- nana:{name:'Наночка',en:'Nanochka',type:'cat',base:'#fffbf7',a:'#b3b8cb',a2:'#cfd3e0',E:[78,95],nose:103,mouth:108},
- vanya:{name:'Ванечка',en:'Vanechka',type:'cat',base:'#fffbf7',a:'#f6ad63',a2:'#fbcf9a',E:[78,95],nose:103,mouth:108},
- tolik:{name:'Толик',en:'Tolik',type:'poo',base:'#fbe2c8',a:'#f0c196',E:[81,93],nose:105,mouth:113},
- richie:{name:'Ричи',en:'Richie',type:'dog',base:'#f1bb64',a:'#fadfa9',ear:'#dc9a48',E:[79,88],nose:101,mouth:110}
+ nana:{name:'Nanochka',en:'Nanochka',type:'cat',base:'#fffbf7',a:'#b3b8cb',a2:'#cfd3e0',E:[78,95],nose:103,mouth:108},
+ vanya:{name:'Vanechka',en:'Vanechka',type:'cat',base:'#fffbf7',a:'#f6ad63',a2:'#fbcf9a',E:[78,95],nose:103,mouth:108},
+ tolik:{name:'Tolik',en:'Tolik',type:'poo',base:'#fbe2c8',a:'#f0c196',E:[81,93],nose:105,mouth:113},
+ richie:{name:'Richie',en:'Richie',type:'dog',base:'#f1bb64',a:'#fadfa9',ear:'#dc9a48',E:[79,88],nose:101,mouth:110}
 };
 const STROKE=`stroke="${O}" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"`;
 
@@ -599,39 +599,39 @@ return {svg,PETS,MOODS,star,heart,scallop,O};
 
 /* Lesson content: 32 items. set: char | feel | phr. g = family used to keep quiz distractors fair. */
 const WORDS=[
- ['friendly','/ˈfrendli/','дружелюбный','char','richie','friendly','social',"Richie is friendly — he says hello to every dog in the park.","Richie is kind and nice to everyone, even to the grumpy postman.","Richie is friendly!"],
- ['easy-going','/ˌiːzi ˈɡəʊɪŋ/','лёгкий в общении','char','richie','happy','calm',"Richie is easy-going: any game is fine with him.","Richie never argues and is happy with any plan.","Richie is easy-going."],
- ['outgoing','/ˌaʊtˈɡəʊɪŋ/','общительный','char','richie','outgoing','social',"Richie is outgoing. He loves parties and makes new friends in five minutes.","Richie loves big parties and starts a conversation with everybody he meets.","Richie is so outgoing!"],
- ['reserved','/rɪˈzɜːvd/','сдержанный','char','nana','reserved','quiet',"Nanochka is reserved. She doesn't show her feelings to strangers.","Nanochka is polite, but she keeps her feelings to herself.","Nanochka is reserved."],
- ['shy','/ʃaɪ/','стеснительный','char','tolik','shy','quiet',"Tolik is shy. He hides under the sofa when guests arrive.","When guests come, Tolik hides under the sofa and goes pink.","Tolik is shy."],
- ['confident','/ˈkɒnfɪdənt/','уверенный в себе','char','vanya','confident','conf',"Vanechka is confident. He walks into every room like a king.","Vanechka believes in himself and is never afraid to try something new.","Vanechka is confident."],
- ['insecure','/ˌɪnsɪˈkjʊə/','неуверенный в себе','char','tolik','insecure','insec',"Tolik feels insecure next to the big dogs in the park.","Tolik often thinks he isn't good enough.","Tolik feels insecure."],
- ['sensitive','/ˈsensətɪv/','чувствительный','char','nana','sensitive','sad',"Nanochka is sensitive. She gets upset if you raise your voice.","Nanochka gets upset very easily, even because of a small joke.","Nanochka is sensitive."],
- ['stubborn','/ˈstʌbən/','упрямый','char','vanya','stubborn','stub',"Vanechka is stubborn. If he wants the sunny spot, nobody can move him.","Vanechka never changes his mind, even when he is wrong.","Vanechka is stubborn!"],
- ['reliable','/rɪˈlaɪəbəl/','надёжный','char','nana','reliable','care',"Nanochka is reliable: she wakes everyone up at seven every morning.","You can always count on Nanochka. She never lets you down.","Nanochka is reliable."],
- ['thoughtful','/ˈθɔːtfəl/','заботливый','char','nana','thoughtful','care',"Nanochka is thoughtful. She brought Tolik her favourite toy when he was sad.","Nanochka always notices when someone is sad and does something nice for them.","Nanochka is thoughtful."],
- ['supportive','/səˈpɔːtɪv/','поддерживающий','char','richie','supportive','care',"Richie is supportive. He stays next to Tolik during thunderstorms.","When Tolik is scared, Richie stays by his side and says, “You can do it!”","Richie is supportive."],
- ['laid-back','/ˌleɪd ˈbæk/','спокойный, расслабленный','char','richie','laidback','calm',"Richie is so laid-back — nothing can stress him out.","Richie is always calm and relaxed. Nothing worries him.","Richie is laid-back."],
- ['straightforward','/ˌstreɪtˈfɔːwəd/','прямолинейный','char','vanya','straightforward','straight',"Vanechka is straightforward: if he doesn't like his dinner, he just walks away.","Vanechka always says exactly what he thinks, even when it isn't polite.","Vanechka is straightforward."],
- ['short-tempered','/ˌʃɔːt ˈtempəd/','вспыльчивый','char','vanya','shorttempered','anger',"Vanechka is short-tempered. He hisses if you touch his tail.","Vanechka gets angry very quickly, even about small things.","Vanechka is short-tempered!"],
- ['restless','/ˈrestləs/','беспокойный','char','tolik','restless','worry',"Tolik is restless today. He can't sit still for a second.","Tolik can't sit still. He runs from room to room all day.","Tolik is restless!"],
- ['people-pleaser','/ˈpiːpəl ˌpliːzə/','человек, который всем угождает','char','richie','joy','social',"Richie is a real people-pleaser. He does everything to make everyone happy.","Richie can never say no. He always tries to make everybody happy.","Richie is a people-pleaser."],
- ['overwhelmed','/ˌəʊvəˈwelmd/','перегруженный','feel','nana','overwhelmed','tired',"Nanochka felt overwhelmed when ten guests came at once.","Ten guests, loud music and a vacuum cleaner — it's all too much for Nanochka at once!","Nanochka feels overwhelmed."],
- ['drained','/dreɪnd/','выжатый, без сил','feel','richie','drained','tired',"After the long walk, Richie was completely drained.","After three hours of playing in the park, Richie has no energy left at all.","Richie feels drained."],
- ['anxious','/ˈæŋkʃəs/','тревожный','feel','tolik','anxious','worry',"Tolik gets anxious before every trip to the vet.","Tolik is worried and nervous because tomorrow he's going to the vet.","Tolik feels anxious."],
- ['annoyed','/əˈnɔɪd/','раздражённый','feel','vanya','annoyed','anger',"Vanechka was annoyed because Tolik took his sunny spot.","Tolik took Vanechka's sunny spot, and Vanechka is a bit angry about it.","Vanechka is annoyed!"],
- ['irritable','/ˈɪrɪtəbəl/','раздражительный','feel','vanya','irritable','anger',"Vanechka is always irritable before breakfast.","Before breakfast, every little thing makes Vanechka angry.","Vanechka is irritable."],
- ['awkward','/ˈɔːkwəd/','неловкий','feel','richie','awkward','awk',"Richie felt awkward when he knocked over the Christmas tree.","Richie knocked over the Christmas tree in front of everyone, and now he doesn't know where to look.","Richie feels awkward."],
- ['left out','/ˌleft ˈaʊt/','лишний, исключённый','feel','tolik','leftout','sad',"Tolik felt left out when the cats played without him.","The cats are playing together, and nobody invited Tolik.","Tolik feels left out."],
- ['thrilled','/θrɪld/','в восторге','feel','tolik','thrilled','joy',"Tolik was thrilled when he saw snow for the first time.","Tolik sees snow for the first time and jumps with joy!","Tolik is thrilled!"],
- ['fed up','/ˌfed ˈʌp/','сытый по горло','feel','nana','fedup','anger',"Nanochka is fed up with Tolik's barking.","Tolik has been barking all day, and Nanochka can't stand it any more.","Nanochka is fed up!"],
- ['on edge','/ˌɒn ˈedʒ/','на нервах','feel','tolik','onedge','worry',"During the thunderstorm, Tolik was on edge all evening.","There's a thunderstorm outside, and Tolik jumps at every little sound.","Tolik is on edge."],
- ['overthink','/ˌəʊvəˈθɪŋk/','накручивать себя, слишком много думать','phr','nana','overthink','worry',"Nanochka overthinks everything — even which cushion to sleep on.","Nanochka thinks and thinks about one small thing for hours.","Don't overthink it, Nanochka!"],
- ['take something personally','/ˌteɪk ˌsʌmθɪŋ ˈpɜːsənəli/','принимать что-то на свой счёт','phr','tolik','personally','sad',"Don't take it personally, Tolik — Vanechka hisses at everyone.","Vanechka hisses at everyone, but Tolik thinks it's only about him.","Don't take it personally, Tolik!"],
- ["get on someone's nerves","/ˌɡet ɒn ˌsʌmwʌnz ˈnɜːvz/",'действовать кому-то на нервы','phr','vanya','nerves','anger',"Tolik's squeaky toy really gets on Vanechka's nerves.","Squeak, squeak, squeak! Tolik's toy is driving Vanechka crazy.","Tolik gets on Vanechka's nerves!"],
- ['be hard on yourself','/bi ˈhɑːd ɒn jəˌself/','быть слишком строгим к себе','phr','nana','hard','sad',"Don't be so hard on yourself, Nanochka. Everybody misses a jump sometimes.","Nanochka missed one jump and now says she's the worst cat in the world.","Don't be hard on yourself, Nanochka!"],
- ['lose your temper','/ˌluːz jə ˈtempə/','выйти из себя','phr','vanya','temper','anger',"Vanechka lost his temper when the vacuum cleaner turned on.","The vacuum cleaner turned on, and Vanechka suddenly started hissing and shouting.","Vanechka lost his temper!"]
-].map((r,i)=>({i,en:r[0],ipa:r[1],ru:r[2],set:r[3],pet:r[4],mood:r[5],g:r[6],ex:r[7],sit:r[8],cap:r[9]}));
+ ['friendly','/ˈfrendli/',"kind and nice to other people",'char','richie','friendly','social',"Richie is friendly — he says hello to every dog in the park.","Richie is kind and nice to everyone, even to the grumpy postman.","Richie is friendly!"],
+ ['easy-going','/ˌiːzi ˈɡəʊɪŋ/',"relaxed and easy to be with; not easily upset",'char','richie','happy','calm',"Richie is easy-going: any game is fine with him.","Richie never argues and is happy with any plan.","Richie is easy-going."],
+ ['outgoing','/ˌaʊtˈɡəʊɪŋ/',"loves meeting new people and talking to them",'char','richie','outgoing','social',"Richie is outgoing. He loves parties and makes new friends in five minutes.","Richie loves big parties and starts a conversation with everybody he meets.","Richie is so outgoing!"],
+ ['reserved','/rɪˈzɜːvd/',"doesn't show feelings or talk about them much",'char','nana','reserved','quiet',"Nanochka is reserved. She doesn't show her feelings to strangers.","Nanochka is polite, but she keeps her feelings to herself.","Nanochka is reserved."],
+ ['shy','/ʃaɪ/',"nervous and quiet with people you don't know",'char','tolik','shy','quiet',"Tolik is shy. He hides under the sofa when guests arrive.","When guests come, Tolik hides under the sofa and goes pink.","Tolik is shy."],
+ ['confident','/ˈkɒnfɪdənt/',"sure about yourself and what you can do",'char','vanya','confident','conf',"Vanechka is confident. He walks into every room like a king.","Vanechka believes in himself and is never afraid to try something new.","Vanechka is confident."],
+ ['insecure','/ˌɪnsɪˈkjʊə/',"not sure about yourself; worried you aren't good enough",'char','tolik','insecure','insec',"Tolik feels insecure next to the big dogs in the park.","Tolik often thinks he isn't good enough.","Tolik feels insecure."],
+ ['sensitive','/ˈsensətɪv/',"easily upset by what people say or do",'char','nana','sensitive','sad',"Nanochka is sensitive. She gets upset if you raise your voice.","Nanochka gets upset very easily, even because of a small joke.","Nanochka is sensitive."],
+ ['stubborn','/ˈstʌbən/',"never wants to change your mind",'char','vanya','stubborn','stub',"Vanechka is stubborn. If he wants the sunny spot, nobody can move him.","Vanechka never changes his mind, even when he is wrong.","Vanechka is stubborn!"],
+ ['reliable','/rɪˈlaɪəbəl/',"you can always trust and depend on them",'char','nana','reliable','care',"Nanochka is reliable: she wakes everyone up at seven every morning.","You can always count on Nanochka. She never lets you down.","Nanochka is reliable."],
+ ['thoughtful','/ˈθɔːtfəl/',"thinks about what others need and does kind things",'char','nana','thoughtful','care',"Nanochka is thoughtful. She brought Tolik her favourite toy when he was sad.","Nanochka always notices when someone is sad and does something nice for them.","Nanochka is thoughtful."],
+ ['supportive','/səˈpɔːtɪv/',"helps and encourages others when things are hard",'char','richie','supportive','care',"Richie is supportive. He stays next to Tolik during thunderstorms.","When Tolik is scared, Richie stays by his side and says, “You can do it!”","Richie is supportive."],
+ ['laid-back','/ˌleɪd ˈbæk/',"very calm and relaxed; nothing worries you",'char','richie','laidback','calm',"Richie is so laid-back — nothing can stress him out.","Richie is always calm and relaxed. Nothing worries him.","Richie is laid-back."],
+ ['straightforward','/ˌstreɪtˈfɔːwəd/',"honest and direct; says exactly what you think",'char','vanya','straightforward','straight',"Vanechka is straightforward: if he doesn't like his dinner, he just walks away.","Vanechka always says exactly what he thinks, even when it isn't polite.","Vanechka is straightforward."],
+ ['short-tempered','/ˌʃɔːt ˈtempəd/',"gets angry very quickly",'char','vanya','shorttempered','anger',"Vanechka is short-tempered. He hisses if you touch his tail.","Vanechka gets angry very quickly, even about small things.","Vanechka is short-tempered!"],
+ ['restless','/ˈrestləs/',"can't keep still or relax",'char','tolik','restless','worry',"Tolik is restless today. He can't sit still for a second.","Tolik can't sit still. He runs from room to room all day.","Tolik is restless!"],
+ ['people-pleaser','/ˈpiːpəl ˌpliːzə/',"always tries to make everyone happy, even when it is bad for you",'char','richie','joy','social',"Richie is a real people-pleaser. He does everything to make everyone happy.","Richie can never say no. He always tries to make everybody happy.","Richie is a people-pleaser."],
+ ['overwhelmed','/ˌəʊvəˈwelmd/',"feeling that there is too much to deal with",'feel','nana','overwhelmed','tired',"Nanochka felt overwhelmed when ten guests came at once.","Ten guests, loud music and a vacuum cleaner — it's all too much for Nanochka at once!","Nanochka feels overwhelmed."],
+ ['drained','/dreɪnd/',"extremely tired, with no energy left",'feel','richie','drained','tired',"After the long walk, Richie was completely drained.","After three hours of playing in the park, Richie has no energy left at all.","Richie feels drained."],
+ ['anxious','/ˈæŋkʃəs/',"worried and nervous about what might happen",'feel','tolik','anxious','worry',"Tolik gets anxious before every trip to the vet.","Tolik is worried and nervous because tomorrow he's going to the vet.","Tolik feels anxious."],
+ ['annoyed','/əˈnɔɪd/',"a little angry about something",'feel','vanya','annoyed','anger',"Vanechka was annoyed because Tolik took his sunny spot.","Tolik took Vanechka's sunny spot, and Vanechka is a bit angry about it.","Vanechka is annoyed!"],
+ ['irritable','/ˈɪrɪtəbəl/',"easily annoyed; often in a bad mood",'feel','vanya','irritable','anger',"Vanechka is always irritable before breakfast.","Before breakfast, every little thing makes Vanechka angry.","Vanechka is irritable."],
+ ['awkward','/ˈɔːkwəd/',"embarrassed and uncomfortable",'feel','richie','awkward','awk',"Richie felt awkward when he knocked over the Christmas tree.","Richie knocked over the Christmas tree in front of everyone, and now he doesn't know where to look.","Richie feels awkward."],
+ ['left out','/ˌleft ˈaʊt/',"feeling that others don't include you",'feel','tolik','leftout','sad',"Tolik felt left out when the cats played without him.","The cats are playing together, and nobody invited Tolik.","Tolik feels left out."],
+ ['thrilled','/θrɪld/',"extremely happy and excited",'feel','tolik','thrilled','joy',"Tolik was thrilled when he saw snow for the first time.","Tolik sees snow for the first time and jumps with joy!","Tolik is thrilled!"],
+ ['fed up','/ˌfed ˈʌp/',"annoyed because something has gone on for too long",'feel','nana','fedup','anger',"Nanochka is fed up with Tolik's barking.","Tolik has been barking all day, and Nanochka can't stand it any more.","Nanochka is fed up!"],
+ ['on edge','/ˌɒn ˈedʒ/',"nervous and unable to relax",'feel','tolik','onedge','worry',"During the thunderstorm, Tolik was on edge all evening.","There's a thunderstorm outside, and Tolik jumps at every little sound.","Tolik is on edge."],
+ ['overthink','/ˌəʊvəˈθɪŋk/',"think about something too much, so it worries you",'phr','nana','overthink','worry',"Nanochka overthinks everything — even which cushion to sleep on.","Nanochka thinks and thinks about one small thing for hours.","Don't overthink it, Nanochka!"],
+ ['take something personally','/ˌteɪk ˌsʌmθɪŋ ˈpɜːsənəli/',"feel hurt because you think something was about you",'phr','tolik','personally','sad',"Don't take it personally, Tolik — Vanechka hisses at everyone.","Vanechka hisses at everyone, but Tolik thinks it's only about him.","Don't take it personally, Tolik!"],
+ ["get on someone's nerves","/ˌɡet ɒn ˌsʌmwʌnz ˈnɜːvz/","annoy someone a lot",'phr','vanya','nerves','anger',"Tolik's squeaky toy really gets on Vanechka's nerves.","Squeak, squeak, squeak! Tolik's toy is driving Vanechka crazy.","Tolik gets on Vanechka's nerves!"],
+ ['be hard on yourself','/bi ˈhɑːd ɒn jəˌself/',"criticise yourself too much",'phr','nana','hard','sad',"Don't be so hard on yourself, Nanochka. Everybody misses a jump sometimes.","Nanochka missed one jump and now says she's the worst cat in the world.","Don't be hard on yourself, Nanochka!"],
+ ['lose your temper','/ˌluːz jə ˈtempə/',"suddenly become very angry",'phr','vanya','temper','anger',"Vanechka lost his temper when the vacuum cleaner turned on.","The vacuum cleaner turned on, and Vanechka suddenly started hissing and shouting.","Vanechka lost his temper!"]
+].map((r,i)=>({i,en:r[0],ipa:r[1],def:r[2],set:r[3],pet:r[4],mood:r[5],g:r[6],ex:r[7],sit:r[8],cap:r[9]}));
 
 /* how each item may appear in speech or writing (for mic and homework checks) */
 const FORMS={
@@ -644,46 +644,46 @@ const FORMS={
 };
 const wordRe=w=>new RegExp('\\b(?:'+(FORMS[w.en]||w.en.replace(/[-\s]/g,'[- ]?'))+')\\b','i');
 
-const SETS=[['all','Все'],['char','Характер'],['feel','Чувства'],['phr','Фразы']];
+const SETS=[['all','All'],['char','Personality'],['feel','Feelings'],['phr','Phrases']];
 
 /* Speaking: describe the picture */
 const SCENES=[
- {pet:'tolik',mood:'anxious',q:"Look at Tolik. How does he feel? Why do you think he feels like this? What can Richie say to help him?",ru:"Как себя чувствует Толик? Почему? Что Ричи может ему сказать?",w:['anxious','on edge','supportive','restless']},
- {pet:'vanya',mood:'temper',q:"What happened to Vanechka? Why is he so angry? Do you ever lose your temper?",ru:"Что случилось с Ванечкой? Почему он так злится? А ты выходишь из себя?",w:['lose your temper','short-tempered','annoyed','irritable']},
- {pet:'nana',mood:'overwhelmed',q:"Nanochka has too many things to do. How does she feel? What should she do?",ru:"У Наночки слишком много дел. Что она чувствует? Что ей делать?",w:['overwhelmed','drained','overthink','be hard on yourself']},
- {pet:'richie',mood:'friendly',q:"Describe Richie's personality. Would he be a good friend? Why?",ru:"Опиши характер Ричи. Был бы он хорошим другом? Почему?",w:['friendly','outgoing','easy-going','supportive']},
- {pet:'tolik',mood:'leftout',q:"Tolik is sitting alone. How does he feel? What would you do?",ru:"Толик сидит один. Что он чувствует? Что бы ты сделал(а)?",w:['left out','sensitive','take something personally','thoughtful']},
- {pet:'vanya',mood:'stubborn',q:"Vanechka won't leave the sofa. What is he like? Describe his character.",ru:"Ванечка не уходит с дивана. Какой у него характер?",w:['stubborn','confident','straightforward',"get on someone's nerves"]},
- {pet:'richie',mood:'awkward',q:"Richie broke a vase. How does he feel? What would you say to him?",ru:"Ричи разбил вазу. Что он чувствует? Что бы ты ему сказал(а)?",w:['awkward','be hard on yourself','anxious','people-pleaser']},
- {pet:'nana',mood:'reserved',q:"Compare Nanochka and Richie. How are they different?",ru:"Сравни Наночку и Ричи. Чем они отличаются?",w:['reserved','outgoing','shy','laid-back']},
- {pet:'tolik',mood:'thrilled',q:"Why is Tolik so happy? Tell me about a time you felt thrilled.",ru:"Почему Толик так рад? Расскажи, когда ты был(а) в восторге.",w:['thrilled','restless','outgoing','confident']},
- {pet:'nana',mood:'fedup',q:"Nanochka is tired of something. What happened? What makes you feel fed up?",ru:"Наночку что-то достало. Что случилось? А тебя что достаёт?",w:['fed up','irritable',"get on someone's nerves",'reliable']}
+ {pet:'tolik',mood:'anxious',q:"Look at Tolik. How does he feel? Why do you think he feels like this? What can Richie say to help him?",tip:"I think Tolik feels… because… Richie can say: “Don't worry, …”",w:['anxious','on edge','supportive','restless']},
+ {pet:'vanya',mood:'temper',q:"What happened to Vanechka? Why is he so angry? Do you ever lose your temper?",tip:"I think Vanechka… because… I lose my temper when…",w:['lose your temper','short-tempered','annoyed','irritable']},
+ {pet:'nana',mood:'overwhelmed',q:"Nanochka has too many things to do. How does she feel? What should she do?",tip:"Nanochka feels… because… She should…",w:['overwhelmed','drained','overthink','be hard on yourself']},
+ {pet:'richie',mood:'friendly',q:"Describe Richie's personality. Would he be a good friend? Why?",tip:"Richie is… He would be a good friend because…",w:['friendly','outgoing','easy-going','supportive']},
+ {pet:'tolik',mood:'leftout',q:"Tolik is sitting alone. How does he feel? What would you do?",tip:"Tolik feels… because… I would…",w:['left out','sensitive','take something personally','thoughtful']},
+ {pet:'vanya',mood:'stubborn',q:"Vanechka won't leave the sofa. What is he like? Describe his character.",tip:"Vanechka is… For example, he…",w:['stubborn','confident','straightforward',"get on someone's nerves"]},
+ {pet:'richie',mood:'awkward',q:"Richie broke a vase. How does he feel? What would you say to him?",tip:"Richie feels… I would tell him: “…”",w:['awkward','be hard on yourself','anxious','people-pleaser']},
+ {pet:'nana',mood:'reserved',q:"Compare Nanochka and Richie. How are they different?",tip:"Nanochka is…, but Richie is…",w:['reserved','outgoing','shy','laid-back']},
+ {pet:'tolik',mood:'thrilled',q:"Why is Tolik so happy? Tell me about a time you felt thrilled.",tip:"Tolik is… because… I felt thrilled when…",w:['thrilled','restless','outgoing','confident']},
+ {pet:'nana',mood:'fedup',q:"Nanochka is tired of something. What happened? What makes you feel fed up?",tip:"Nanochka is fed up with… I'm fed up with…",w:['fed up','irritable',"get on someone's nerves",'reliable']}
 ];
 
 /* Speaking: questions about you */
 const QUESTIONS=[
- ["Are you more outgoing or reserved? Why?","Ты скорее общительный или сдержанный? Почему?"],
- ["Who is the most supportive person in your life?","Кто больше всех поддерживает тебя?"],
- ["What gets on your nerves?","Что действует тебе на нервы?"],
- ["When do you feel drained?","Когда ты чувствуешь себя выжатым?"],
- ["Do you overthink things? What about?","Ты накручиваешь себя? Из-за чего?"],
- ["Are you a people-pleaser? Is it good or bad?","Ты стараешься всем угодить? Это хорошо или плохо?"],
- ["When did you last feel awkward?","Когда ты в последний раз чувствовал(а) неловкость?"],
- ["What makes you feel thrilled?","Что приводит тебя в восторг?"],
- ["Have you ever felt left out? What happened?","Ты когда-нибудь чувствовал(а) себя лишним? Что случилось?"],
- ["Are you stubborn? Give an example.","Ты упрямый? Приведи пример."],
- ["What do you do when you feel anxious?","Что ты делаешь, когда тревожишься?"],
- ["When did you last lose your temper?","Когда ты в последний раз выходил(а) из себя?"],
- ["Do you take things personally? Why?","Ты принимаешь всё на свой счёт? Почему?"],
- ["Are you hard on yourself? Why do you think so?","Ты строг(а) к себе? Почему ты так думаешь?"],
- ["Which pet are you most like? Why?","На кого из питомцев ты больше похож(а)? Почему?"],
- ["Describe your best friend's character in three words.","Опиши характер лучшего друга тремя словами."],
- ["What makes you feel overwhelmed?","Из-за чего ты чувствуешь себя перегруженным?"],
- ["Is it better to be straightforward or polite? Why?","Что лучше: быть прямолинейным или вежливым? Почему?"],
- ["Who is the most reliable person you know?","Кто самый надёжный человек из твоих знакомых?"],
- ["What makes you irritable?","Что делает тебя раздражительным?"],
- ["Are you confident when you speak English? Why or why not?","Ты уверен(а) в себе, когда говоришь по-английски? Почему?"],
- ["Are you easy-going or short-tempered with your family?","С семьёй ты лёгкий в общении или вспыльчивый?"]
+ ["Are you more outgoing or reserved? Why?","I'm more… because…"],
+ ["Who is the most supportive person in your life?","The most supportive person in my life is… because…"],
+ ["What gets on your nerves?","It really gets on my nerves when…"],
+ ["When do you feel drained?","I feel drained when…"],
+ ["Do you overthink things? What about?","Yes, I sometimes overthink… / No, I don't, because…"],
+ ["Are you a people-pleaser? Is it good or bad?","I think I'm (not) a people-pleaser because…"],
+ ["When did you last feel awkward?","I felt awkward when…"],
+ ["What makes you feel thrilled?","I feel thrilled when…"],
+ ["Have you ever felt left out? What happened?","Once I felt left out when…"],
+ ["Are you stubborn? Give an example.","I'm (not) stubborn. For example…"],
+ ["What do you do when you feel anxious?","When I feel anxious, I…"],
+ ["When did you last lose your temper?","The last time I lost my temper was when…"],
+ ["Do you take things personally? Why?","I sometimes take things personally when…"],
+ ["Are you hard on yourself? Why do you think so?","I think I'm (not) hard on myself because…"],
+ ["Which pet are you most like? Why?","I'm most like… because…"],
+ ["Describe your best friend's character in three words.","My best friend is…, … and…"],
+ ["What makes you feel overwhelmed?","I feel overwhelmed when…"],
+ ["Is it better to be straightforward or polite? Why?","I think it's better to be… because…"],
+ ["Who is the most reliable person you know?","The most reliable person I know is… because…"],
+ ["What makes you irritable?","I get irritable when…"],
+ ["Are you confident when you speak English? Why or why not?","I feel (not very) confident because…"],
+ ["Are you easy-going or short-tempered with your family?","With my family I'm… because…"]
 ];
 
 /* Homework: story with gaps. [answer, accepted alternatives] */
@@ -691,22 +691,22 @@ const STORY=[
  "It was a stormy night at the Pet House. Tolik was ",['on edge'],": he jumped at every sound. Vanechka was ",['annoyed']," because the thunder woke him up, and he almost lost his ",['temper'],". Nanochka felt ",['overwhelmed']," — the noise, the flashing lights, Tolik running around… Only Richie was ",['laid-back','laid back'],", as always. He is so ",['supportive']," that he lay next to Tolik all night. “Don't ",['overthink']," it,” Richie said. “It's just rain.” Tolik felt a bit ",['awkward']," because he was the only one under the table. In the morning the sun came out, and Tolik was ",['thrilled'],": he ran outside to jump in the puddles! But the others were completely ",['drained']," and slept all day."
 ];
 const WRITE=[
- ['supportive',"Who is supportive in your life? Write one sentence.",'Кто тебя поддерживает?'],
- ["get on someone's nerves","What gets on your nerves? Why?",'Что действует тебе на нервы?'],
- ['drained',"When do you feel drained?",'Когда ты без сил?'],
- ['people-pleaser',"Do you know a people-pleaser? Describe this person.",'Знаешь человека, который всем угождает?'],
- ['stubborn',"Who is the most stubborn person you know? Give an example.",'Кто самый упрямый из твоих знакомых?'],
- ['be hard on yourself',"When are you hard on yourself?",'Когда ты слишком строг(а) к себе?']
+ ['supportive',"Who is supportive in your life? Write one sentence.",''],
+ ["get on someone's nerves","What gets on your nerves? Why?",''],
+ ['drained',"When do you feel drained?",''],
+ ['people-pleaser',"Do you know a people-pleaser? Describe this person.",''],
+ ['stubborn',"Who is the most stubborn person you know? Give an example.",''],
+ ['be hard on yourself',"When are you hard on yourself?",'']
 ];
 
 /* Gifts for the house */
 const ITEMS=[
- ['ball','Мячик','для Ричи'],['yarn','Клубок','для котиков'],['duck','Пищащая уточка','для Толика'],['box','Коробка','любимое место Ванечки'],
- ['bed','Лежанка','для сладкого сна'],['bandana','Бандана','для Ричи'],['bow','Бантик','для Наночки'],['bell','Колокольчик','для Ванечки'],
- ['hat','Шапочка','для Толика'],['glasses','Очки','для Ванечки'],['garland','Гирлянда','для уюта'],['plant','Цветок','на подоконник'],['rainbow','Радужный коврик','для всех']
+ ['ball','Ball','for Richie'],['yarn','Ball of yarn','for the cats'],['duck','Squeaky duck','for Tolik'],['box','Cardboard box',"Vanechka's favourite place"],
+ ['bed','Pet bed','for sweet dreams'],['bandana','Bandana','for Richie'],['bow','Bow','for Nanochka'],['bell','Bell collar','for Vanechka'],
+ ['hat','Woolly hat','for Tolik'],['glasses','Sunglasses','for Vanechka'],['garland','Garland','to make the house cosy'],['plant','Plant','for the windowsill'],['rainbow','Rainbow rug','for everyone']
 ];
 const ACC={bandana:'richie',bow:'nana',bell:'vanya',hat:'tolik',glasses:'vanya'};
-const LEVELS=[[0,'Новичок в домике'],[50,'Друг хвостиков'],[120,'Знаток характеров'],[220,'Мастер настроений'],[350,'Лучший друг питомцев'],[520,'Легенда Pet House']];
+const LEVELS=[[0,'House newbie'],[50,'Pet pal'],[120,'Personality pro'],[220,'Mood master'],[350,'Best friend of the pets'],[520,'Pet House legend']];
 
 {
 /* ================= helpers, state, voice ================= */
@@ -776,12 +776,12 @@ function addPaws(n,el){
  const r=(el&&el.getBoundingClientRect)?el.getBoundingClientRect():p.getBoundingClientRect();
  const f=document.createElement('div');f.className='plus';f.innerHTML='+'+n+I.paw;f.style.left=(r.left+r.width/2-20)+'px';f.style.top=(r.top-6)+'px';document.body.append(f);setTimeout(()=>f.remove(),1000);
  const after=level(S.total);
- if(after>before){confetti(60);toast(`<div class="pv">${petSvg('richie','thrilled')}</div><div><b>Новый уровень!</b><br>${esc(LEVELS[after][1])}</div>`,4200)}
+ if(after>before){confetti(60);toast(`<div class="pv">${petSvg('richie','thrilled')}</div><div><b>New level!</b><br>${esc(LEVELS[after][1])}</div>`,4200)}
  hud();
 }
 function hit(w){
  const b=S.m[w.i]||0;S.m[w.i]=b+1;if(S.rep[w.i]&&S.m[w.i]>=b+1)delete S.rep[w.i];save();
- if(b<3&&b+1>=3){toast(`<div class="pv">${petSvg(w.pet,w.mood,false)}</div><div><b>Новая наклейка в альбоме!</b><br>${esc(w.en)} — ${esc(w.ru)}</div>`,3600)}
+ if(b<3&&b+1>=3){toast(`<div class="pv">${petSvg(w.pet,w.mood,false)}</div><div><b>New sticker in your album!</b><br>${esc(w.en)} — ${esc(w.def)}</div>`,3600)}
 }
 const stickers=()=>W.filter(w=>(S.m[w.i]||0)>=3).length;
 const gifts=()=>ITEMS.filter(i=>i[0]!=='ball'&&S.owned.includes(i[0])).length;
@@ -789,17 +789,17 @@ function hud(){
  $('#pawn').textContent=S.paws;
  $('#st-paws').textContent=S.paws;$('#st-stick').textContent=stickers()+'/32';$('#st-items').textContent=gifts()+'/12';
  const k=level(S.total),nx=LEVELS[k+1];$('#lvlname').textContent=LEVELS[k][1];
- $('#lvlnext').textContent=nx?`до «${nx[1]}»: ${nx[0]-S.total}`:'максимальный уровень';
+ $('#lvlnext').textContent=nx?`to “${nx[1]}”: ${nx[0]-S.total}`:'top level';
  $('#lvlbar').style.width=nx?Math.round((S.total-LEVELS[k][0])/(nx[0]-LEVELS[k][0])*100)+'%':'100%';
  const left=ITEMS.filter(i=>!S.owned.includes(i[0])),btn=$('#giftbtn'),gc=$('#giftcard');
- if(!left.length){$('#gifttitle').textContent='Все подарки собраны!';$('#giftsub').textContent='Домик обставлен полностью. Продолжай собирать наклейки.';btn.disabled=true;btn.hidden=true;gc.classList.remove('ready')}
- else if(S.paws>=GIFT_COST){$('#gifttitle').textContent='Подарок готов!';$('#giftsub').textContent=`Открой коробку за ${GIFT_COST} лапок. Внутри что-то для домика.`;btn.disabled=false;gc.classList.add('ready')}
- else{$('#gifttitle').textContent='Подарок для домика';$('#giftsub').textContent=`Собери ещё ${GIFT_COST-S.paws} лапок, и коробку можно открыть. Осталось подарков: ${left.length}.`;btn.disabled=true;gc.classList.remove('ready')}
+ if(!left.length){$('#gifttitle').textContent='All gifts collected!';$('#giftsub').textContent='The house is fully decorated. Keep collecting stickers.';btn.disabled=true;btn.hidden=true;gc.classList.remove('ready')}
+ else if(S.paws>=GIFT_COST){$('#gifttitle').textContent='Your gift is ready!';$('#giftsub').textContent=`Open the box for ${GIFT_COST} paws. There is something for the house inside.`;btn.disabled=false;gc.classList.add('ready')}
+ else{$('#gifttitle').textContent='A gift for the house';$('#giftsub').textContent=`Collect ${GIFT_COST-S.paws} more paws to open the box. Gifts left: ${left.length}.`;btn.disabled=true;gc.classList.remove('ready')}
  route();
 }
 function route(){
  const known=Object.keys(S.known).length;
- const steps=[['#words','Знакомься со словами',`знаю ${known} из 32`,known>=16],['#games','Играй',`сыграно раундов: ${S.games}`,S.games>=3],['#speak','Говори',`ответов вслух: ${S.spoken}`,S.spoken>=5],['#homework','Сделай домашку',S.sent?'отправлена':'4 задания',!!S.sent]];
+ const steps=[['#words','Meet the words',`${known} of 32 known`,known>=16],['#games','Play',`rounds played: ${S.games}`,S.games>=3],['#speak','Speak',`spoken answers: ${S.spoken}`,S.spoken>=5],['#homework','Do your homework',S.sent?'sent':'4 tasks',!!S.sent]];
  $('#route').innerHTML=steps.map((s,i)=>`<a href="${s[0]}" class="${s[3]?'done':''}"><span class="n">${s[3]?I.ok:i+1}</span><b>${s[1]}</b><small>${s[2]}</small></a>`).join('');
 }
 
@@ -832,7 +832,7 @@ function buildRoom(){
  if(own.includes('duck'))h.push(`<div class="thing t-duck" style="left:${R.duck}%;bottom:4%;width:5%">${IT.duck}</div>`);
  if(own.includes('box'))h.push(`<div class="thing t-box">${IT.box}</div>`);
  for(const id of IDS)h.push(`<div class="walker" data-pet="${id}" style="left:${R.x[id]}%" role="button" tabindex="0" aria-label="${PET.PETS[id].name}"><div class="bub"></div><div class="flip"><div class="pv">${petSvg(id,'neutral')}</div></div></div>`);
- h.push('<span class="roomhint">Нажми на питомца</span>');
+ h.push('<span class="roomhint">Tap a pet</span>');
  const room=$('#room');room.innerHTML=h.join('');
  for(const id of IDS){const el=room.querySelector(`[data-pet=${id}]`);R.w[id]=el;el.addEventListener('click',()=>poke(id));el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();poke(id)}})}
 }
@@ -879,7 +879,7 @@ async function director(){
 }
 
 /* ================= home ================= */
-const DESC={nana:['Серо-белая кошечка','Тихая и заботливая, но любит всё обдумывать.'],vanya:['Бело-рыжий кот','Уверенный, упрямый и иногда вспыльчивый.'],tolik:['Мальтипу','Маленький, пушистый и очень впечатлительный.'],richie:['Золотистый ретривер','Дружелюбный, спокойный, всегда поддержит.']};
+const DESC={nana:['A grey-and-white cat','Quiet and thoughtful, but she overthinks everything.'],vanya:['A white-and-ginger cat','Confident, stubborn and sometimes short-tempered.'],tolik:['A maltipoo','Small, fluffy and a little bit restless.'],richie:['A golden retriever','Friendly, laid-back and always supportive.']};
 function home(){
  $('#logo').innerHTML=`<span style="width:38px;display:block">${PET.svg('nana','happy')}</span><span>Pet House</span>`;
  $('#pawc').insertAdjacentHTML('afterbegin',I.paw);
@@ -892,10 +892,10 @@ function openGift(){
  const left=ITEMS.filter(i=>!S.owned.includes(i[0]));if(!left.length||S.paws<GIFT_COST)return;
  const it=rnd(left);S.paws-=GIFT_COST;S.owned.push(it[0]);save();hud();
  const m=$('#modal'),c=$('#mcard');
- c.innerHTML=`<h2 id="mtitle">Подарок!</h2><p class="muted" style="margin:6px 0 4px">Нажми на коробку</p><button class="giftbig shake" id="gb" aria-label="Открыть коробку" style="border:0;background:none;padding:0">${GIFT}</button><div id="gres"></div>`;
+ c.innerHTML=`<h2 id="mtitle">A gift!</h2><p class="muted" style="margin:6px 0 4px">Tap the box</p><button class="giftbig shake" id="gb" aria-label="Open the box" style="border:0;background:none;padding:0">${GIFT}</button><div id="gres"></div>`;
  m.classList.add('on');$('#gb').focus();
  $('#gb').addEventListener('click',()=>{const g=$('#gb');if(g.classList.contains('open'))return;g.classList.remove('shake');g.classList.add('open');confetti(50);
-  setTimeout(()=>{$('#gres').innerHTML=`<div class="reveal">${IT[it[0]]}</div><h3>${esc(it[1])}</h3><p class="muted" style="margin:4px 0 14px">${esc(it[2])}. Загляни в домик!</p><div class="row" style="justify-content:center"><button class="btn mint" id="gsee">Посмотреть в домике</button><button class="btn" id="gclose">Ура!</button></div>`;
+  setTimeout(()=>{$('#gres').innerHTML=`<div class="reveal">${IT[it[0]]}</div><h3>${esc(it[1])}</h3><p class="muted" style="margin:4px 0 14px">${esc(it[2])}. Go and look at the house!</p><div class="row" style="justify-content:center"><button class="btn mint" id="gsee">See it in the house</button><button class="btn" id="gclose">Yay!</button></div>`;
    $('#gsee').addEventListener('click',()=>{closeModal();location.hash='#home';setTimeout(()=>$('#room').scrollIntoView({behavior:'smooth',block:'center'}),80)});$('#gclose').addEventListener('click',closeModal);$('#gsee').focus()},450);
   buildRoom();
  });
@@ -908,21 +908,21 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#modal').classList.contai
 const F={set:'all',i:0};
 function fcList(){return F.set==='rep'?W.filter(w=>S.rep[w.i]):F.set==='all'?W:W.filter(w=>w.set===F.set)}
 function chipsSets(el,cur,withRep,onPick){
- const list=SETS.concat(withRep?[['rep','Повторить']]:[]);
+ const list=SETS.concat(withRep?[['rep','Review']]:[]);
  el.innerHTML=list.map(([k,t])=>`<button class="chip" data-k="${k}" aria-pressed="${k===cur}">${t}${k==='rep'?` (${Object.keys(S.rep).length})`:''}</button>`).join('');
  el.onclick=e=>{const b=e.target.closest('[data-k]');if(b)onPick(b.dataset.k)};
 }
 function fcRender(say){
  chipsSets($('#wsets'),F.set,true,k=>{F.set=k;F.i=0;fcRender()});
  const L=fcList();const box=$('#fc');
- if(!L.length){box.innerHTML=`<div style="grid-column:1/-1;text-align:center;padding:30px"><div style="width:160px;margin:0 auto">${petSvg('richie','joy')}</div><h3>Список «Повторить» пуст</h3><p class="muted">Отмечай «Повторить» на карточках, и слова соберутся здесь.</p></div>`;dict();return}
+ if(!L.length){box.innerHTML=`<div style="grid-column:1/-1;text-align:center;padding:30px"><div style="width:160px;margin:0 auto">${petSvg('richie','joy')}</div><h3>Your “Review” list is empty</h3><p class="muted">Tap “Review” on a card, and the word will appear here.</p></div>`;dict();return}
  F.i=(F.i+L.length)%L.length;const w=L[F.i],known=!!S.known[w.i];
  box.innerHTML=`<div class="pic"><span class="num">${F.i+1} / ${L.length}</span><span class="tag">${PET.PETS[w.pet].name}</span><div class="pv">${petSvg(w.pet,w.mood)}</div></div>
- <div><div class="row" style="gap:12px;align-items:center"><div class="word">${esc(w.en)}</div><button class="btn round butter" id="fs1" aria-label="Послушать слово">${I.spk}</button></div>
+ <div><div class="row" style="gap:12px;align-items:center"><div class="word">${esc(w.en)}</div><button class="btn round butter" id="fs1" aria-label="Listen to the word">${I.spk}</button></div>
  <div class="ipa">${esc(w.ipa)}</div>
- <div class="tr hide" id="ftr" role="button" tabindex="0" title="Нажми, чтобы увидеть перевод">${esc(w.ru)}</div>
- <div class="ex">${markIn(w.ex,w)} <button class="btn sm round" id="fs2" aria-label="Послушать пример" style="min-height:34px;width:34px;vertical-align:middle">${I.spk}</button></div>
- <div class="fcbtns"><button class="btn round" id="fp" aria-label="Предыдущее">${I.l}</button><button class="btn ${known?'mint':'mint'}" id="fk">${I.ok} ${known?'Уже знаю':'Знаю'}</button><button class="btn ${S.rep[w.i]?'pink':''}" id="frep">${S.rep[w.i]?'В повторении':'Повторить'}</button><button class="btn round" id="fn" aria-label="Следующее">${I.r}</button></div></div>`;
+ <div class="tr hide" id="ftr" role="button" tabindex="0" title="Tap to see the meaning">${esc(w.def)}</div>
+ <div class="ex">${markIn(w.ex,w)} <button class="btn sm round" id="fs2" aria-label="Listen to the example" style="min-height:34px;width:34px;vertical-align:middle">${I.spk}</button></div>
+ <div class="fcbtns"><button class="btn round" id="fp" aria-label="Previous">${I.l}</button><button class="btn ${known?'mint':'mint'}" id="fk">${I.ok} ${known?'Known':'I know it'}</button><button class="btn ${S.rep[w.i]?'pink':''}" id="frep">${S.rep[w.i]?'In review':'Review'}</button><button class="btn round" id="fn" aria-label="Next">${I.r}</button></div></div>`;
  $('#fs1').onclick=()=>speak(w.en);$('#fs2').onclick=()=>speak(w.ex);
  const tr=$('#ftr');tr.onclick=tr.onkeydown=e=>{if(e.type==='keydown'&&e.key!=='Enter')return;tr.classList.remove('hide')};
  $('#fp').onclick=()=>{F.i--;fcRender(1)};$('#fn').onclick=()=>{F.i++;fcRender(1)};
@@ -933,7 +933,7 @@ function fcRender(say){
 }
 function dict(){
  const t=$('#dict');
- t.innerHTML=`<tbody>${W.map(w=>{const m=Math.min(3,S.m[w.i]||0);return `<tr><td class="m"><div class="mini">${PET.svg(w.pet,w.mood)}</div></td><td class="en">${esc(w.en)}</td><td class="ip">${esc(w.ipa)}</td><td class="ru">${esc(w.ru)}</td><td class="st">${[0,1,2].map(k=>`<span class="dot${k<m?' f':''}"></span>`).join('')}</td><td class="b"><button class="btn sm round" data-s="${w.i}" aria-label="Послушать ${esc(w.en)}">${I.spk}</button></td></tr>`}).join('')}</tbody>`;
+ t.innerHTML=`<tbody>${W.map(w=>{const m=Math.min(3,S.m[w.i]||0);return `<tr><td class="m"><div class="mini">${PET.svg(w.pet,w.mood)}</div></td><td class="en">${esc(w.en)}</td><td class="ip">${esc(w.ipa)}</td><td class="def">${esc(w.def)}</td><td class="st">${[0,1,2].map(k=>`<span class="dot${k<m?' f':''}"></span>`).join('')}</td><td class="b"><button class="btn sm round" data-s="${w.i}" aria-label="Listen to ${esc(w.en)}">${I.spk}</button></td></tr>`}).join('')}</tbody>`;
  t.onclick=e=>{const b=e.target.closest('[data-s]');if(b)speak(W[b.dataset.s].en)};
 }
 addEventListener('keydown',e=>{if(!$('#v-words').classList.contains('on')||/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key==='ArrowRight'){F.i++;fcRender(1)}if(e.key==='ArrowLeft'){F.i--;fcRender(1)}});
@@ -942,7 +942,7 @@ addEventListener('keydown',e=>{if(!$('#v-words').classList.contains('on')||/INPU
 const G={set:'all',game:'pairs'};
 const pool=()=>G.set==='all'?W:W.filter(w=>w.set===G.set);
 function pickW(list,n){return list.map(w=>({w,s:(S.m[w.i]||0)+(S.rep[w.i]?-1.5:0)+Math.random()*2.4})).sort((a,b)=>a.s-b.s).slice(0,n).map(o=>o.w)}
-const GAMES=[['pairs','Найди пары','Переверни карточки и собери пары: слово и перевод.','nana','joy'],['quiz','Что за слово?','Прочитай ситуацию и угадай, какое слово её описывает.','vanya','confident'],['catch','Поймай слово','Питомцы бегут с табличками. Лови того, у кого нужное слово!','tolik','restless'],['dict','Диктант','Послушай слово и напиши его без ошибок.','richie','happy']];
+const GAMES=[['pairs','Find the pairs','Turn the cards over and match each word with its meaning.','nana','joy'],['quiz','Guess the word','Read the situation and guess which word describes it.','vanya','confident'],['catch','Catch the word','The pets run with signs. Catch the one with the right word!','tolik','restless'],['dict','Dictation','Listen to the word and write it without mistakes.','richie','happy']];
 function gameRender(){
  chipsSets($('#gsets'),G.set,false,k=>{G.set=k;gameRender()});
  $('#gpick').innerHTML=GAMES.map(g=>`<button data-g="${g[0]}" aria-pressed="${g[0]===G.game}"><div class="pv">${petSvg(g[3],g[4])}</div><b>${g[1]}</b><small>${g[2]}</small></button>`).join('');
@@ -952,40 +952,40 @@ function gameRender(){
 }
 function roundDone(stage,title,text,pet,mood,again){
  S.games++;save();hud();
- stage.innerHTML=`<div style="text-align:center;padding:10px"><div style="width:180px;margin:0 auto">${petSvg(pet,mood)}</div><h2>${title}</h2><p class="muted" style="margin:8px 0 16px">${text}</p><button class="btn pink" id="again">${I.again} Ещё раунд</button></div>`;
+ stage.innerHTML=`<div style="text-align:center;padding:10px"><div style="width:180px;margin:0 auto">${petSvg(pet,mood)}</div><h2>${title}</h2><p class="muted" style="margin:8px 0 16px">${text}</p><button class="btn pink" id="again">${I.again} One more round</button></div>`;
  confetti(40);$('#again').onclick=again;
 }
 function gPairs(){
  const st=$('#stage'),ws=pickW(pool(),6);let open=[],moves=0,got=0,lock=false;
- const cards=shuffle(ws.flatMap(w=>[{w,t:'en'},{w,t:'ru'}]));
- st.innerHTML=`<div class="ghead"><h3>Найди пары</h3><span class="score" id="pm">Ходов: 0 · Пар: 0/6</span></div><div class="mem" id="mem">${cards.map((c,k)=>`<button class="mc" data-k="${k}" aria-label="Карточка"><div class="in"><div class="fa">${I.paw}</div><div class="ba ${c.t}">${esc(c.t==='en'?c.w.en:c.w.ru)}</div></div></button>`).join('')}</div>`;
+ const cards=shuffle(ws.flatMap(w=>[{w,t:'en'},{w,t:'def'}]));
+ st.innerHTML=`<div class="ghead"><h3>Find the pairs</h3><span class="score" id="pm">Moves: 0 · Pairs: 0/6</span></div><div class="mem" id="mem">${cards.map((c,k)=>`<button class="mc" data-k="${k}" aria-label="Card"><div class="in"><div class="fa">${I.paw}</div><div class="ba ${c.t}">${esc(c.t==='en'?c.w.en:c.w.def)}</div></div></button>`).join('')}</div>`;
  $('#mem').onclick=e=>{const b=e.target.closest('.mc');if(!b||lock||b.classList.contains('open')||b.classList.contains('got'))return;b.classList.add('open');open.push(b);if(cards[b.dataset.k].t==='en')speak(cards[b.dataset.k].w.en);
   if(open.length<2)return;moves++;const [a,c]=open,A=cards[a.dataset.k],C=cards[c.dataset.k];
-  if(A.w===C.w){a.classList.add('got');c.classList.add('got');open=[];got++;addPaws(1,c);hit(A.w);if(got===6)setTimeout(()=>{const bonus=moves<=9?4:2;addPaws(bonus);roundDone(st,'Все пары найдены!',`Ходов: ${moves}. Бонус за раунд: +${bonus} лапки.`,'nana','joy',gPairs)},700)}
+  if(A.w===C.w){a.classList.add('got');c.classList.add('got');open=[];got++;addPaws(1,c);hit(A.w);if(got===6)setTimeout(()=>{const bonus=moves<=9?4:2;addPaws(bonus);roundDone(st,'All pairs found!',`Moves: ${moves}. Round bonus: +${bonus} paws.`,'nana','joy',gPairs)},700)}
   else{lock=true;a.classList.add('no');c.classList.add('no');setTimeout(()=>{a.classList.remove('open','no');c.classList.remove('open','no');open=[];lock=false},950)}
-  $('#pm').textContent=`Ходов: ${moves} · Пар: ${got}/6`};
+  $('#pm').textContent=`Moves: ${moves} · Pairs: ${got}/6`};
 }
 function distract(w,n){const same=shuffle(W.filter(d=>d!==w&&d.g!==w.g&&d.set===w.set)),rest=shuffle(W.filter(d=>d!==w&&d.g!==w.g&&d.set!==w.set));return same.concat(rest).slice(0,n)}
 function gQuiz(){
  const st=$('#stage'),ws=pickW(pool(),8);let k=0,score=0,streak=0;
  const q=()=>{const w=ws[k],opts=shuffle([w,...distract(w,3)]);
-  st.innerHTML=`<div class="ghead"><h3>Что за слово?</h3><span class="score">Вопрос ${k+1}/8 · Верно: ${score}</span></div><div class="quiz"><div class="pic"><div class="pv" id="qp">${petSvg(w.pet,'neutral')}</div></div><div><div class="sit">${esc(w.sit)}</div><div class="opts">${opts.map(o=>`<button class="opt" data-i="${o.i}">${esc(o.en)}</button>`).join('')}</div><div class="fb" id="qfb"></div><div class="row" style="margin-top:10px"><button class="btn pink" id="qn" hidden>Дальше ${I.r}</button></div></div></div>`;
+  st.innerHTML=`<div class="ghead"><h3>Guess the word</h3><span class="score">Question ${k+1}/8 · Correct: ${score}</span></div><div class="quiz"><div class="pic"><div class="pv" id="qp">${petSvg(w.pet,'neutral')}</div></div><div><div class="sit">${esc(w.sit)}</div><div class="opts">${opts.map(o=>`<button class="opt" data-i="${o.i}">${esc(o.en)}</button>`).join('')}</div><div class="fb" id="qfb"></div><div class="row" style="margin-top:10px"><button class="btn pink" id="qn" hidden>Next ${I.r}</button></div></div></div>`;
   $('.opts').onclick=e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;$$('.opt').forEach(x=>x.disabled=true);const ok=+b.dataset.i===w.i;$('#qp').innerHTML=petSvg(w.pet,ok?w.mood:'sad');
-   if(ok){b.classList.add('ok');score++;streak++;addPaws(1,b);hit(w);speak(w.en);if(streak%3===0){addPaws(2);toast(`<div class="pv">${petSvg('tolik','thrilled')}</div><div><b>Серия из ${streak}!</b><br>Бонус +2 лапки</div>`)}$('#qfb').innerHTML=`<b style="color:var(--ok)">Верно!</b> ${esc(w.en)} — ${esc(w.ru)}<span class="sent">${markIn(w.ex,w)}</span>`}
-   else{b.classList.add('no');$(`.opt[data-i="${w.i}"]`).classList.add('ok');streak=0;S.rep[w.i]=1;save();speak(w.en);$('#qfb').innerHTML=`<b style="color:var(--bad)">Почти.</b> Правильно: <b>${esc(w.en)}</b> — ${esc(w.ru)}<span class="sent">${markIn(w.ex,w)}</span>`}
-   const n=$('#qn');n.hidden=false;n.focus();n.onclick=()=>{k++;if(k<ws.length)q();else roundDone(st,`Верно ${score} из 8`,score>=6?'Отличный результат! Питомцы гордятся тобой.':'Слова с ошибками попали в список «Повторить».',score>=6?'vanya':'richie',score>=6?'confident':'supportive',gQuiz)}};
+   if(ok){b.classList.add('ok');score++;streak++;addPaws(1,b);hit(w);speak(w.en);if(streak%3===0){addPaws(2);toast(`<div class="pv">${petSvg('tolik','thrilled')}</div><div><b>Streak of ${streak}!</b><br>Bonus +2 paws</div>`)}$('#qfb').innerHTML=`<b style="color:var(--ok)">Correct!</b> ${esc(w.en)} — ${esc(w.def)}<span class="sent">${markIn(w.ex,w)}</span>`}
+   else{b.classList.add('no');$(`.opt[data-i="${w.i}"]`).classList.add('ok');streak=0;S.rep[w.i]=1;save();speak(w.en);$('#qfb').innerHTML=`<b style="color:var(--bad)">Almost.</b> The answer is: <b>${esc(w.en)}</b> — ${esc(w.def)}<span class="sent">${markIn(w.ex,w)}</span>`}
+   const n=$('#qn');n.hidden=false;n.focus();n.onclick=()=>{k++;if(k<ws.length)q();else roundDone(st,`Correct: ${score} of 8`,score>=6?'Great result! The pets are proud of you.':'Words you missed went to your “Review” list.',score>=6?'vanya':'richie',score>=6?'confident':'supportive',gQuiz)}};
  };q();
 }
 function gCatch(){
  const st=$('#stage'),P=pool();let raf=0,tick=0,spawnT=0,runners=[],score=0,time=45,target=null,playing=false,last=0,uidr=0;
- st.innerHTML=`<div class="ghead"><h3>Поймай слово</h3><div class="row"><span class="score" id="ct">45 с</span><span class="score" id="cs">Поймано: 0</span></div></div><div class="catch" id="ca"><div class="target" id="ctg"></div><div class="overlay" id="cov"><div class="card"><div style="width:130px;margin:0 auto">${petSvg('tolik','restless')}</div><h3>Лови нужное слово!</h3><p class="muted" style="margin:6px 0 14px">Наверху перевод. Нажимай на питомца, у которого на табличке это слово по-английски. У тебя 45 секунд.</p><button class="btn pink" id="cgo">Старт</button></div></div></div>`;
+ st.innerHTML=`<div class="ghead"><h3>Catch the word</h3><div class="row"><span class="score" id="ct">45 s</span><span class="score" id="cs">Caught: 0</span></div></div><div class="catch" id="ca"><div class="target" id="ctg"></div><div class="overlay" id="cov"><div class="card"><div style="width:130px;margin:0 auto">${petSvg('tolik','restless')}</div><h3>Catch the right word!</h3><p class="muted" style="margin:6px 0 14px">The meaning is at the top. Tap the pet whose sign shows the English word with this meaning. You have 45 seconds.</p><button class="btn pink" id="cgo">Start</button></div></div></div>`;
  const area=$('#ca');
- const newTarget=()=>{const prev=target;target=rnd(P.filter(w=>w!==prev));$('#ctg').textContent='Поймай: «'+target.ru+'»'};
+ const newTarget=()=>{const prev=target;target=rnd(P.filter(w=>w!==prev));$('#ctg').textContent='Catch: “'+target.def+'”'};
  const spawn=()=>{const Wd=area.clientWidth;const free=shuffle([0,1,2]).filter(l=>{const last=runners.filter(r=>r.lane===l&&!r.dead).pop();if(!last)return true;const gap=last.dir>0?last.x:Wd-last.x-last.el.offsetWidth;return gap>last.el.offsetWidth*.6});if(!free.length)return false;
   const lane=free[0],dir=lane===1?-1:1,w=Math.random()<.42?target:rnd(P.filter(x=>x!==target)),pet=rnd(IDS),el=document.createElement('div');
-  el.className='runner';el.style.bottom=(3+lane*24)+'%';el.style.zIndex=4-lane;el.innerHTML=`<div class="sign">${esc(w.en)}</div><div style="transform:scaleX(${-dir})"><div class="pv">${petSvg(pet,'happy')}</div></div>`;
+  el.className='runner';el.style.bottom=(3+lane*22)+'%';el.style.zIndex=4-lane;el.innerHTML=`<div class="sign">${esc(w.en)}</div><div style="transform:scaleX(${-dir})"><div class="pv">${petSvg(pet,'happy')}</div></div>`;
   area.append(el);const ew=el.offsetWidth;const r={el,w,lane,x:dir>0?-ew:Wd,dir,v:(Wd+ew)/(6.2-Math.min(2.2,(45-time)/14)),id:++uidr,dead:false};el.style.transform=`translateX(${r.x}px)`;
-  el.addEventListener('pointerdown',ev=>{ev.preventDefault();if(!playing||r.dead)return;if(r.w===target){r.dead=true;el.classList.add('ok');score++;$('#cs').textContent='Поймано: '+score;addPaws(1,el);hit(r.w);speak(r.w.en);setTimeout(()=>el.remove(),350);newTarget()}else{el.classList.add('no');setTimeout(()=>el.classList.remove('no'),650)}});
+  el.addEventListener('pointerdown',ev=>{ev.preventDefault();if(!playing||r.dead)return;if(r.w===target){r.dead=true;el.classList.add('ok');score++;$('#cs').textContent='Caught: '+score;addPaws(1,el);hit(r.w);speak(r.w.en);setTimeout(()=>el.remove(),350);newTarget()}else{el.classList.add('no');setTimeout(()=>el.classList.remove('no'),650)}});
   runners.push(r);return true};
  const loop=t=>{const dt=last?Math.min(.05,(t-last)/1000):0;last=t;const Wd=area.clientWidth;
   for(const r of runners){if(r.dead)continue;r.x+=r.dir*r.v*dt;r.el.style.transform=`translateX(${r.x}px)`;if(r.x>Wd+20||r.x<-r.el.offsetWidth-20){r.dead=true;r.el.remove()}}
@@ -994,25 +994,25 @@ function gCatch(){
   raf=requestAnimationFrame(loop)};
  const stop=()=>{playing=false;cancelAnimationFrame(raf);clearInterval(tick)};
  $('#cgo').onclick=()=>{$('#cov').remove();playing=true;newTarget();spawn();spawnT=1;last=0;raf=requestAnimationFrame(loop);
-  tick=setInterval(()=>{time--;const ct=$('#ct');if(ct){ct.textContent=time+' с';ct.classList.toggle('low',time<=10)}if(time<=0){stop();const bonus=score>=10?4:score>=5?2:1;addPaws(bonus);roundDone(st,`Поймано слов: ${score}`,`Бонус за раунд: +${bonus}. Попробуй побить свой рекорд!`,'tolik',score>=8?'thrilled':'happy',gCatch)}},1000)};
+  tick=setInterval(()=>{time--;const ct=$('#ct');if(ct){ct.textContent=time+' s';ct.classList.toggle('low',time<=10)}if(time<=0){stop();const bonus=score>=10?4:score>=5?2:1;addPaws(bonus);roundDone(st,`Words caught: ${score}`,`Round bonus: +${bonus}. Try to beat your record!`,'tolik',score>=8?'thrilled':'happy',gCatch)}},1000)};
  cleanup=stop;
 }
 function gDict(){
  const st=$('#stage'),ws=pickW(pool(),8);let k=0,score=0;
  const q=()=>{const w=ws[k];let hints=0,done=false;
-  st.innerHTML=`<div class="ghead"><h3>Диктант</h3><span class="score">Слово ${k+1}/8 · Верно: ${score}</span></div><div class="dic"><div><button class="bigspk" id="dsp" aria-label="Послушать ещё раз">${I.spk}</button><p class="muted" style="text-align:center;margin-top:12px">Нажми, чтобы послушать ещё раз</p></div><div><label class="sr" for="din">Напиши слово</label><input class="inp" id="din" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Напиши, что услышал(а)"><div class="hint" id="dh"></div><div class="row"><button class="btn pink" id="dok">Проверить</button><button class="btn lav" id="dhint">Подсказка</button><button class="btn" id="dn" hidden>Дальше ${I.r}</button></div><div class="fb" id="dfb"></div></div></div>`;
+  st.innerHTML=`<div class="ghead"><h3>Dictation</h3><span class="score">Word ${k+1}/8 · Correct: ${score}</span></div><div class="dic"><div><button class="bigspk" id="dsp" aria-label="Listen again">${I.spk}</button><p class="muted" style="text-align:center;margin-top:12px">Tap to listen again</p></div><div><label class="sr" for="din">Write the word</label><input class="inp" id="din" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Write what you hear"><div class="hint" id="dh"></div><div class="row"><button class="btn pink" id="dok">Check</button><button class="btn lav" id="dhint">Hint</button><button class="btn" id="dn" hidden>Next ${I.r}</button></div><div class="fb" id="dfb"></div></div></div>`;
   const inp=$('#din');speak(w.en);setTimeout(()=>inp.focus(),50);
   $('#dsp').onclick=()=>speak(w.en);
-  $('#dhint').onclick=()=>{hints++;if(hints===1)$('#dh').textContent='Перевод: '+w.ru;else{$('#dh').textContent='Перевод: '+w.ru+' · '+w.en.split('').map((c,i)=>i===0||/[\s'-]/.test(c)?c:'_').join(' ');$('#dhint').disabled=true}};
+  $('#dhint').onclick=()=>{hints++;if(hints===1)$('#dh').textContent='Meaning: '+w.def;else{$('#dh').textContent='Meaning: '+w.def+' · '+w.en.split('').map((c,i)=>i===0||/[\s'-]/.test(c)?c:'_').join(' ');$('#dhint').disabled=true}};
   const check=()=>{if(done){next();return}const v=inp.value;if(!v.trim()){inp.focus();return}done=true;
    const exact=norm(v)===norm(w.en),close=!exact&&loose(v)===loose(w.en);
-   if(exact||close){inp.classList.add('ok');score++;const p=hints?1:2;addPaws(p,inp);hit(w);$('#dfb').innerHTML=`<b style="color:var(--ok)">Верно!</b> ${esc(w.en)} — ${esc(w.ru)}${close?`<span class="sent">Обрати внимание на написание: <b>${esc(w.en)}</b></span>`:''}`}
-   else{inp.classList.add('no');S.rep[w.i]=1;save();$('#dfb').innerHTML=`<b style="color:var(--bad)">Не совсем.</b> Правильно: <b>${esc(w.en)}</b> — ${esc(w.ru)}`}
+   if(exact||close){inp.classList.add('ok');score++;const p=hints?1:2;addPaws(p,inp);hit(w);$('#dfb').innerHTML=`<b style="color:var(--ok)">Correct!</b> ${esc(w.en)} — ${esc(w.def)}${close?`<span class="sent">Look at the spelling: <b>${esc(w.en)}</b></span>`:''}`}
+   else{inp.classList.add('no');S.rep[w.i]=1;save();$('#dfb').innerHTML=`<b style="color:var(--bad)">Not quite.</b> The answer is: <b>${esc(w.en)}</b> — ${esc(w.def)}`}
    $('#dok').hidden=true;$('#dhint').hidden=true;const n=$('#dn');n.hidden=false;n.focus()};
-  const next=()=>{k++;if(k<ws.length)q();else roundDone(st,`Верно ${score} из 8`,score>=6?'Ты отлично пишешь новые слова!':'Ошибки попали в «Повторить». Загляни в карточки.',score>=6?'richie':'nana',score>=6?'thrilled':'thoughtful',gDict)};
+  const next=()=>{k++;if(k<ws.length)q();else roundDone(st,`Correct: ${score} of 8`,score>=6?'You spell the new words really well!':'Your mistakes went to the “Review” list. Have a look at the cards.',score>=6?'richie':'nana',score>=6?'thrilled':'thoughtful',gDict)};
   $('#dok').onclick=check;$('#dn').onclick=next;inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();check()}};
  };
- st.innerHTML=`<div style="text-align:center;padding:10px"><div style="width:150px;margin:0 auto">${petSvg('richie','happy')}</div><h3>Диктант: 8 слов</h3><p class="muted" style="margin:6px 0 14px">Включи звук. Ричи будет называть слова, а ты пиши их.</p><button class="btn pink" id="dgo">Начать</button></div>`;
+ st.innerHTML=`<div style="text-align:center;padding:10px"><div style="width:150px;margin:0 auto">${petSvg('richie','happy')}</div><h3>Dictation: 8 words</h3><p class="muted" style="margin:6px 0 14px">Turn the sound on. Richie will say the words, and you write them.</p><button class="btn pink" id="dgo">Start</button></div>`;
  $('#dgo').onclick=q;
 }
 
@@ -1038,14 +1038,14 @@ function micStart(h,cont){
  return false;
 }
 function micStop(){try{if(MIC.mode==='claude'&&MIC.d&&MIC.on)MIC.d.stop().catch(()=>{})}catch(e){}try{if(MIC.rec)MIC.rec.stop()}catch(e){}MIC.on=false}
-const micNote=()=>MIC.mode?'':`<p class="note">${MIC.ready?'Микрофон здесь недоступен: отвечай вслух и отмечай сам(а). Распознавание речи лучше всего работает в Chrome или Edge.':'Проверяю микрофон…'}</p>`;
+const micNote=()=>MIC.mode?'':`<p class="note">${MIC.ready?'The microphone is not available here: answer out loud and mark your answers yourself. Speech recognition works best in Chrome or Edge.':'Checking the microphone…'}</p>`;
 function timer(sec,el,onEnd){let t=sec;el.textContent=t;el.classList.remove('low');const id=setInterval(()=>{t--;el.textContent=Math.max(0,t);el.classList.toggle('low',t<=10);if(t<=0){clearInterval(id);onEnd&&onEnd()}},1000);return()=>clearInterval(id)}
 const usedIn=text=>W.filter(w=>wordRe(w).test(text));
 function markAll(text,list){let html=esc(text);for(const w of list){const re=new RegExp(wordRe(w).source.replace(/'/g,'(?:\'|&#39;)'),'gi');html=html.replace(re,m=>'<mark>'+m+'</mark>')}return html}
 
 /* ================= speaking ================= */
 const SP={mode:'say',k:0,sc:0,q:0,order:null};
-const MODES=[['say','Повтори слово'],['pic','Опиши картинку'],['me','Вопросы о тебе']];
+const MODES=[['say','Say the word'],['pic','Describe the picture'],['me','Questions about you']];
 function spRender(){
  micStop();if(cleanup){try{cleanup()}catch(e){}cleanup=null}
  const el=$('#smodes');el.innerHTML=MODES.map(([k,t])=>`<button class="chip" data-k="${k}" aria-pressed="${k===SP.mode}">${t}</button>`).join('');
@@ -1055,52 +1055,52 @@ function spRender(){
 function spSay(){
  if(!SP.order)SP.order=pickW(W,32);const w=SP.order[SP.k%32];let tries=0,gotIt=false,manual=false;
  $('#sp').innerHTML=`<div class="spgrid"><div class="pic"><div class="pv" id="ssp">${petSvg(w.pet,w.mood)}</div></div><div>
- <p class="muted">Слово ${SP.k%32+1} из 32. Послушай и скажи вслух.</p>
- <div class="row" style="gap:12px;margin:6px 0 2px"><div class="word">${esc(w.en)}</div><button class="btn round butter" id="s1" aria-label="Послушать">${I.spk}</button></div>
- <div class="ipa">${esc(w.ipa)} · ${esc(w.ru)}</div>
- <div class="row" style="gap:14px;margin:8px 0 12px">${MIC.mode?`<button class="mic" id="smic" aria-label="Сказать в микрофон">${I.mic}</button>`:''}<div class="heard" id="sh" style="flex:1">${MIC.mode?'Нажми на микрофон и скажи слово.':'Скажи слово вслух 2–3 раза, глядя на транскрипцию.'}</div></div>
- <div class="row"><button class="btn lav" id="sself">Я сказал(а) вслух</button><button class="btn" id="s2">Пример ${I.spk}</button><button class="btn pink" id="snext">Следующее ${I.r}</button></div>${micNote()}</div></div>`;
+ <p class="muted">Word ${SP.k%32+1} of 32. Listen and say it out loud.</p>
+ <div class="row" style="gap:12px;margin:6px 0 2px"><div class="word">${esc(w.en)}</div><button class="btn round butter" id="s1" aria-label="Listen">${I.spk}</button></div>
+ <div class="ipa">${esc(w.ipa)} · ${esc(w.def)}</div>
+ <div class="row" style="gap:14px;margin:8px 0 12px">${MIC.mode?`<button class="mic" id="smic" aria-label="Say it into the microphone">${I.mic}</button>`:''}<div class="heard" id="sh" style="flex:1">${MIC.mode?'Tap the microphone and say the word.':'Say the word out loud 2–3 times. Look at the transcription.'}</div></div>
+ <div class="row"><button class="btn lav" id="sself">I said it out loud</button><button class="btn" id="s2">Example ${I.spk}</button><button class="btn pink" id="snext">Next ${I.r}</button></div>${micNote()}</div></div>`;
  $('#s1').onclick=()=>speak(w.en);$('#s2').onclick=()=>speak(w.ex);
  $('#snext').onclick=()=>{SP.k++;spSay()};
  $('#sself').onclick=e=>{if(manual||gotIt)return;manual=true;S.spoken++;addPaws(1,e.currentTarget);e.currentTarget.disabled=true};
  const m=$('#smic');if(!m)return;
  const H={partial:t=>{if(t)$('#sh').textContent='… '+t},final:(t,alts)=>{const all=[t].concat(alts||[]);const ok=all.some(a=>wordRe(w).test(a)||loose(a).includes(loose(w.en)));
-   if(ok&&!gotIt){gotIt=true;S.spoken++;addPaws(2,m);hit(w);$('#ssp').innerHTML=petSvg(w.pet,'thrilled');$('#sh').innerHTML=`<b style="color:var(--ok)">Отлично!</b> Услышано: «${esc(t)}»`;micStop()}
-   else if(!gotIt){tries++;$('#sh').innerHTML=`Услышано: «${esc(t)}». ${tries>1?'Послушай ещё раз и скажи медленнее.':'Попробуй ещё раз!'}`}},
-  state:s=>m.classList.toggle('on',s==='listening'),error:er=>{m.classList.remove('on');if(!MIC.mode){$('#sh').textContent='Микрофон не разрешён. Говори вслух и нажимай «Я сказал(а) вслух».';m.remove()}}};
+   if(ok&&!gotIt){gotIt=true;S.spoken++;addPaws(2,m);hit(w);$('#ssp').innerHTML=petSvg(w.pet,'thrilled');$('#sh').innerHTML=`<b style="color:var(--ok)">Great!</b> I heard: “${esc(t)}”`;micStop()}
+   else if(!gotIt){tries++;$('#sh').innerHTML=`I heard: “${esc(t)}”. ${tries>1?'Listen again and say it more slowly.':'Try again!'}`}},
+  state:s=>m.classList.toggle('on',s==='listening'),error:er=>{m.classList.remove('on');if(!MIC.mode){$('#sh').textContent='The microphone is not allowed. Speak out loud and tap “I said it out loud”.';m.remove()}}};
  m.onclick=()=>{if(MIC.on){micStop();return}micStart(H,false)};
 }
 function spPic(){
  const sc=SCENES[SP.sc%SCENES.length],ws=sc.w.map(e=>byEn[e]);const used=new Set();let txt='',stopT=null,finished=false;
  $('#sp').innerHTML=`<div class="spgrid"><div class="pic"><div class="pv">${petSvg(sc.pet,sc.mood)}</div></div><div>
- <div class="row" style="gap:10px;align-items:start"><div style="flex:1"><div class="q">${esc(sc.q)}</div><div class="qru">${esc(sc.ru)}</div></div><button class="btn round butter" id="pq" aria-label="Послушать вопрос">${I.spk}</button></div>
- <p class="muted" style="font-size:15px;margin-bottom:6px">Используй эти слова${MIC.mode?' (они загорятся, когда ты их скажешь)':' (нажми на слово, когда скажешь его)'}:</p>
+ <div class="row" style="gap:10px;align-items:start"><div style="flex:1"><div class="q">${esc(sc.q)}</div><div class="qru">Try: ${esc(sc.tip)}</div></div><button class="btn round butter" id="pq" aria-label="Listen to the question">${I.spk}</button></div>
+ <p class="muted" style="font-size:15px;margin-bottom:6px">Use these words${MIC.mode?' (they light up when you say them)':' (tap a word when you say it)'}:</p>
  <div class="chips tchips" id="pch">${ws.map(w=>`<button class="chip" data-i="${w.i}">${esc(w.en)}</button>`).join('')}</div>
- <div class="row" style="gap:12px;margin:14px 0"><span class="timer" id="pt">45</span>${MIC.mode?`<button class="mic" id="pmic" aria-label="Говорить">${I.mic}</button>`:''}<button class="btn pink" id="pgo">Старт</button><button class="btn mint" id="pdone">Готово</button></div>
- <div class="heard" id="ph">${MIC.mode?'Нажми «Старт» и рассказывай. Таймер на 45 секунд.':'Нажми «Старт» и рассказывай вслух 45 секунд.'}</div>
- <div class="row" style="margin-top:12px"><button class="btn" id="pnext">Другая картинка ${I.r}</button></div>${micNote()}</div></div>`;
+ <div class="row" style="gap:12px;margin:14px 0"><span class="timer" id="pt">45</span>${MIC.mode?`<button class="mic" id="pmic" aria-label="Speak">${I.mic}</button>`:''}<button class="btn pink" id="pgo">Start</button><button class="btn mint" id="pdone">Done</button></div>
+ <div class="heard" id="ph">${MIC.mode?'Tap “Start” and talk. The timer is 45 seconds.':'Tap “Start” and talk out loud for 45 seconds.'}</div>
+ <div class="row" style="margin-top:12px"><button class="btn" id="pnext">Another picture ${I.r}</button></div>${micNote()}</div></div>`;
  $('#pq').onclick=()=>speak(sc.q);
  const use=w=>{if(used.has(w.i))return;used.add(w.i);$(`#pch [data-i="${w.i}"]`).classList.add('used');addPaws(1,$(`#pch [data-i="${w.i}"]`));hit(w)};
  $('#pch').onclick=e=>{const b=e.target.closest('[data-i]');if(b&&!MIC.mode)use(W[b.dataset.i])};
- const H={partial:t=>{$('#ph').innerHTML=markAll(txt,ws)+(t?' <span class="muted">'+esc(t)+'</span>':'')},final:t=>{txt=(txt+' '+t).trim();$('#ph').innerHTML=markAll(txt,ws);ws.forEach(w=>{if(wordRe(w).test(txt))use(w)})},state:s=>{const m=$('#pmic');if(m)m.classList.toggle('on',s==='listening')},error:()=>{const m=$('#pmic');if(m)m.classList.remove('on');if(!MIC.mode&&m){m.remove();$('#ph').textContent='Микрофон не разрешён. Рассказывай вслух и отмечай слова сам(а).'}}};
+ const H={partial:t=>{$('#ph').innerHTML=markAll(txt,ws)+(t?' <span class="muted">'+esc(t)+'</span>':'')},final:t=>{txt=(txt+' '+t).trim();$('#ph').innerHTML=markAll(txt,ws);ws.forEach(w=>{if(wordRe(w).test(txt))use(w)})},state:s=>{const m=$('#pmic');if(m)m.classList.toggle('on',s==='listening')},error:()=>{const m=$('#pmic');if(m)m.classList.remove('on');if(!MIC.mode&&m){m.remove();$('#ph').textContent='The microphone is not allowed. Talk out loud and tap the words yourself.'}}};
  const go=()=>{if(stopT)stopT();stopT=timer(45,$('#pt'),()=>{micStop()});if(MIC.mode&&!MIC.on)micStart(H,true)};
  $('#pgo').onclick=go;const pm=$('#pmic');if(pm)pm.onclick=()=>{if(MIC.on)micStop();else{micStart(H,true);if(!stopT)stopT=timer(45,$('#pt'),()=>micStop())}};
- $('#pdone').onclick=e=>{if(finished)return;finished=true;micStop();if(stopT)stopT();S.spoken++;addPaws(2,e.currentTarget);e.currentTarget.disabled=true;toast(`<div class="pv">${petSvg(sc.pet,'joy')}</div><div><b>Здорово рассказано!</b><br>Слов урока: ${used.size} из ${ws.length}</div>`)};
+ $('#pdone').onclick=e=>{if(finished)return;finished=true;micStop();if(stopT)stopT();S.spoken++;addPaws(2,e.currentTarget);e.currentTarget.disabled=true;toast(`<div class="pv">${petSvg(sc.pet,'joy')}</div><div><b>Well done!</b><br>Lesson words: ${used.size} of ${ws.length}</div>`)};
  $('#pnext').onclick=()=>{SP.sc++;spPic()};
  cleanup=()=>{if(stopT)stopT();micStop()};
 }
 function spMe(){
- const [q,ru]=QUESTIONS[SP.q%QUESTIONS.length];let txt='',stopT=null,finished=false;const got=new Set();
+ const [q,tip]=QUESTIONS[SP.q%QUESTIONS.length];let txt='',stopT=null,finished=false;const got=new Set();
  const qp=rnd(IDS);
  $('#sp').innerHTML=`<div class="spgrid"><div class="pic" style="background:var(--lav)"><div class="pv">${petSvg(qp,'happy')}</div></div><div>
- <p class="muted">Вопрос ${SP.q%QUESTIONS.length+1} из ${QUESTIONS.length}. Ответь 3–4 предложениями.</p>
- <div class="row" style="gap:10px;align-items:start;margin-top:6px"><div style="flex:1"><div class="q">${esc(q)}</div><div class="qru">${esc(ru)}</div></div><button class="btn round butter" id="mq" aria-label="Послушать вопрос">${I.spk}</button></div>
- <div class="row" style="gap:12px;margin:8px 0 14px"><span class="timer" id="mt">60</span>${MIC.mode?`<button class="mic" id="mmic" aria-label="Говорить">${I.mic}</button>`:''}<button class="btn pink" id="mgo">Старт</button><button class="btn mint" id="mdone">Ответил(а)!</button></div>
- <div class="heard" id="mh">${MIC.mode?'Нажми «Старт» и отвечай. Слова урока подсветятся.':'Нажми «Старт» и отвечай вслух минуту.'}</div><p class="note" id="mused"></p>
- <div class="row" style="margin-top:12px"><button class="btn" id="mnext">Другой вопрос ${I.r}</button></div>${micNote()}</div></div>`;
+ <p class="muted">Question ${SP.q%QUESTIONS.length+1} of ${QUESTIONS.length}. Answer in 3–4 sentences.</p>
+ <div class="row" style="gap:10px;align-items:start;margin-top:6px"><div style="flex:1"><div class="q">${esc(q)}</div><div class="qru">Try: ${esc(tip)}</div></div><button class="btn round butter" id="mq" aria-label="Listen to the question">${I.spk}</button></div>
+ <div class="row" style="gap:12px;margin:8px 0 14px"><span class="timer" id="mt">60</span>${MIC.mode?`<button class="mic" id="mmic" aria-label="Speak">${I.mic}</button>`:''}<button class="btn pink" id="mgo">Start</button><button class="btn mint" id="mdone">I answered!</button></div>
+ <div class="heard" id="mh">${MIC.mode?'Tap “Start” and answer. Lesson words will light up.':'Tap “Start” and answer out loud for one minute.'}</div><p class="note" id="mused"></p>
+ <div class="row" style="margin-top:12px"><button class="btn" id="mnext">Another question ${I.r}</button></div>${micNote()}</div></div>`;
  $('#mq').onclick=()=>speak(q);
- const upd=()=>{const u=usedIn(txt);$('#mh').innerHTML=markAll(txt,u)||'…';u.forEach(w=>{if(!got.has(w.i)&&got.size<4){got.add(w.i);addPaws(1,$('#mh'));hit(w)}});$('#mused').textContent=u.length?'Слова урока в ответе: '+u.map(w=>w.en).join(', '):''};
- const H={partial:t=>{$('#mh').innerHTML=markAll(txt,usedIn(txt))+(t?' <span class="muted">'+esc(t)+'</span>':'')},final:t=>{txt=(txt+' '+t).trim();upd()},state:s=>{const m=$('#mmic');if(m)m.classList.toggle('on',s==='listening')},error:()=>{const m=$('#mmic');if(m)m.classList.remove('on');if(!MIC.mode&&m){m.remove();$('#mh').textContent='Микрофон не разрешён. Отвечай вслух, а потом нажми «Ответил(а)!».'}}};
+ const upd=()=>{const u=usedIn(txt);$('#mh').innerHTML=markAll(txt,u)||'…';u.forEach(w=>{if(!got.has(w.i)&&got.size<4){got.add(w.i);addPaws(1,$('#mh'));hit(w)}});$('#mused').textContent=u.length?'Lesson words in your answer: '+u.map(w=>w.en).join(', '):''};
+ const H={partial:t=>{$('#mh').innerHTML=markAll(txt,usedIn(txt))+(t?' <span class="muted">'+esc(t)+'</span>':'')},final:t=>{txt=(txt+' '+t).trim();upd()},state:s=>{const m=$('#mmic');if(m)m.classList.toggle('on',s==='listening')},error:()=>{const m=$('#mmic');if(m)m.classList.remove('on');if(!MIC.mode&&m){m.remove();$('#mh').textContent='The microphone is not allowed. Answer out loud, then tap “I answered!”.'}}};
  $('#mgo').onclick=()=>{if(stopT)stopT();stopT=timer(60,$('#mt'),()=>micStop());if(MIC.mode&&!MIC.on)micStart(H,true)};
  const mm=$('#mmic');if(mm)mm.onclick=()=>{if(MIC.on)micStop();else{micStart(H,true);if(!stopT)stopT=timer(60,$('#mt'),()=>micStop())}};
  $('#mdone').onclick=e=>{if(finished)return;finished=true;micStop();if(stopT)stopT();S.spoken++;addPaws(2,e.currentTarget);e.currentTarget.disabled=true};
@@ -1110,11 +1110,11 @@ function spMe(){
 
 /* ================= album ================= */
 function album(){
- $('#albumcount').textContent=`Наклеек: ${stickers()} из 32`;
- $('#stick').innerHTML=W.map(w=>{const m=S.m[w.i]||0,on=m>=3;return `<button class="sk ${on?'on':'lock'}" data-i="${w.i}" ${on?'':'aria-disabled="true"'}><div class="pv">${PET.svg(w.pet,on?w.mood:'neutral')}</div><b>${on?esc(w.en):'???'}</b><small>${on?esc(w.ru):`ещё ${3-Math.min(3,m)} ${3-m===1?'ответ':'ответа'}`}</small></button>`}).join('');
+ $('#albumcount').textContent=`Stickers: ${stickers()} of 32 known`;
+ $('#stick').innerHTML=W.map(w=>{const m=S.m[w.i]||0,on=m>=3;return `<button class="sk ${on?'on':'lock'}" data-i="${w.i}" ${on?'':'aria-disabled="true"'}><div class="pv">${PET.svg(w.pet,on?w.mood:'neutral')}</div><b>${on?esc(w.en):'???'}</b><small>${on?esc(w.def):`${3-Math.min(3,m)} ${3-m===1?'more answer':'more answers'}`}</small></button>`}).join('');
  $('#stick').onclick=e=>{const b=e.target.closest('.sk.on');if(b)speak(W[b.dataset.i].cap)};
- $('#items').innerHTML=ITEMS.map(([k,n,d])=>{const own=S.owned.includes(k);return `<div class="it ${own?'':'lock'}">${IT[k]}<b>${esc(n)}</b><small>${own?esc(d):'в подарке'}</small></div>`}).join('');
- const lv=level(S.total);$('#ladder').innerHTML=LEVELS.map((l,i)=>`<div class="${i===lv?'me':''}"><span>${esc(l[1])}</span><b>${l[0]}</b></div>`).join('')+`<p class="note">Всего заработано лапок: <b>${S.total}</b></p>`;
+ $('#items').innerHTML=ITEMS.map(([k,n,d])=>{const own=S.owned.includes(k);return `<div class="it ${own?'':'lock'}">${IT[k]}<b>${esc(n)}</b><small>${own?esc(d):'in a gift box'}</small></div>`}).join('');
+ const lv=level(S.total);$('#ladder').innerHTML=LEVELS.map((l,i)=>`<div class="${i===lv?'me':''}"><span>${esc(l[1])}</span><b>${l[0]}</b></div>`).join('')+`<p class="note">Paws earned in total: <b>${S.total}</b></p>`;
 }
 
 /* ================= homework ================= */
@@ -1122,31 +1122,31 @@ const HW=()=>S.hw;
 function hwRender(){
  const h=HW();h.gaps=h.gaps||[];h.w=h.w||[];
  const answers=STORY.filter(x=>Array.isArray(x));let gi=0;
- const story=STORY.map(x=>{if(typeof x==='string')return esc(x);const k=gi++;return `<label class="sr" for="g${k}">Пропуск ${k+1}</label><input id="g${k}" data-g="${k}" value="${esc(h.gaps[k]||'')}" autocomplete="off" autocapitalize="off" spellcheck="false">`}).join('');
+ const story=STORY.map(x=>{if(typeof x==='string')return esc(x);const k=gi++;return `<label class="sr" for="g${k}">Gap ${k+1}</label><input id="g${k}" data-g="${k}" value="${esc(h.gaps[k]||'')}" autocomplete="off" autocapitalize="off" spellcheck="false">`}).join('');
  $('#hw').innerHTML=`
- <div class="card"><h3>1. Read and complete</h3><p class="lead">Прочитай историю про грозу в Pet House и впиши слова из рамки.</p>
+ <div class="card"><h3>1. Read and complete</h3><p class="lead">Read the story about a stormy night at Pet House and fill in the words from the box.</p>
   <div class="bank">${shuffle(answers.map(a=>a[0])).map(a=>`<span>${esc(a)}</span>`).join('')}</div>
   <div class="story" id="story">${story}</div>
-  <div class="row" style="margin-top:12px"><button class="btn mint" id="gchk">Проверить</button><span id="gres" style="font-weight:800"></span></div></div>
- <div class="card"><h3>2. Write about real people</h3><p class="lead">Напиши по одному предложению о себе или знакомых людях. В каждом используй слово урока.</p>
-  <div class="wq">${WRITE.map((x,k)=>`<label><span class="t">${esc(x[1])} <small>${esc(x[2])} · слово: ${esc(x[0])}</small></span><textarea data-w="${k}" rows="2">${esc(h.w[k]||'')}</textarea><span class="ck" id="ck${k}"></span></label>`).join('')}</div></div>
- <div class="card"><h3>3. Which pet are you most like?</h3><p class="lead">На кого из питомцев ты похож(а) больше всего и почему? Напиши 60–100 слов и используй минимум 4 слова урока.</p>
+  <div class="row" style="margin-top:12px"><button class="btn mint" id="gchk">Check</button><span id="gres" style="font-weight:800"></span></div></div>
+ <div class="card"><h3>2. Write about real people</h3><p class="lead">Write one sentence about yourself or people you know. Use the lesson word in each sentence.</p>
+  <div class="wq">${WRITE.map((x,k)=>`<label><span class="t">${esc(x[1])} <small>Use: ${esc(x[0])}</small></span><textarea data-w="${k}" rows="2">${esc(h.w[k]||'')}</textarea><span class="ck" id="ck${k}"></span></label>`).join('')}</div></div>
+ <div class="card"><h3>3. Which pet are you most like?</h3><p class="lead">Which pet are you most like, and why? Write 60–100 words and use at least 4 lesson words.</p>
   <textarea id="essay" rows="6" placeholder="I think I'm most like… because…">${esc(h.essay||'')}</textarea><p class="note" id="ecount"></p></div>
- <div class="card"><h3>4. Speaking</h3><p class="lead">Describe your best friend or someone in your family. What are they like? How do they usually feel? Говори около минуты и используй минимум 5 слов урока.</p>
-  <div class="row" style="gap:12px;margin-bottom:10px"><button class="btn round butter" id="tq" aria-label="Послушать задание">${I.spk}</button><span id="tmicbox"></span></div>
-  <textarea id="talk" rows="4" placeholder="Здесь появится текст твоего ответа, если микрофон доступен. Можно и напечатать.">${esc(h.talk||'')}</textarea>
-  <label class="row" style="margin-top:10px;gap:8px;font-weight:700"><input type="checkbox" id="voice" ${h.voice?'checked':''} style="width:22px;height:22px"> Я записал(а) голосовое сообщение и отправил(а) учителю</label><p class="note" id="tused"></p></div>
- <div class="card send"><h3>Отправить учителю</h3><p class="lead" style="color:var(--ink)">Домашка придёт учителю на почту вместе с твоими результатами в игре.</p>
-  <div class="row"><label class="sr" for="hname">Твоё имя</label><input type="text" class="inp" id="hname" placeholder="Твоё имя" value="${esc(h.name||'')}" style="font-size:18px"><button class="btn butter" id="hsend">Отправить учителю</button></div>
+ <div class="card"><h3>4. Speaking</h3><p class="lead">Describe your best friend or someone in your family. What are they like? How do they usually feel? Speak for about one minute and use at least 5 lesson words.</p>
+  <div class="row" style="gap:12px;margin-bottom:10px"><button class="btn round butter" id="tq" aria-label="Listen to the task">${I.spk}</button><span id="tmicbox"></span></div>
+  <textarea id="talk" rows="4" placeholder="Your answer will appear here if the microphone works. You can also type it.">${esc(h.talk||'')}</textarea>
+  <label class="row" style="margin-top:10px;gap:8px;font-weight:700"><input type="checkbox" id="voice" ${h.voice?'checked':''} style="width:22px;height:22px"> I recorded a voice message and sent it to my teacher</label><p class="note" id="tused"></p></div>
+ <div class="card send"><h3>Send to my teacher</h3><p class="lead" style="color:var(--ink)">Your homework will go to your teacher’s email together with your game results.</p>
+  <div class="row"><label class="sr" for="hname">Your name</label><input type="text" class="inp" id="hname" placeholder="Your name" value="${esc(h.name||'')}" style="font-size:18px"><button class="btn butter" id="hsend">Send to my teacher</button></div>
   <div class="sendres" id="hres" aria-live="polite"></div></div>`;
  const keep=()=>save();
  $('#story').oninput=e=>{const i=e.target.closest('[data-g]');if(i){h.gaps[i.dataset.g]=i.value;i.classList.remove('ok','no');keep()}};
- $('#gchk').onclick=()=>{let ok=0;answers.forEach((a,k)=>{const i=$('#g'+k),v=norm(i.value),good=a.some(x=>norm(x)===v||loose(x)===loose(v));i.classList.toggle('ok',good);i.classList.toggle('no',!good);if(good)ok++});$('#gres').textContent=`Верно: ${ok} из ${answers.length}`;if(ok===answers.length&&!h.storyPaw){h.storyPaw=1;addPaws(5,$('#gchk'));confetti(30)}h.score=ok;keep()};
- const ckW=k=>{const x=WRITE[k],v=h.w[k]||'',el=$('#ck'+k);if(!v.trim()){el.textContent='';el.className='ck';return}const ok=wordRe(byEn[x[0]]).test(v);el.textContent=ok?'Слово использовано':'Не вижу слово «'+x[0]+'»';el.className='ck'+(ok?' yes':'')};
+ $('#gchk').onclick=()=>{let ok=0;answers.forEach((a,k)=>{const i=$('#g'+k),v=norm(i.value),good=a.some(x=>norm(x)===v||loose(x)===loose(v));i.classList.toggle('ok',good);i.classList.toggle('no',!good);if(good)ok++});$('#gres').textContent=`Correct: ${ok} of ${answers.length}`;if(ok===answers.length&&!h.storyPaw){h.storyPaw=1;addPaws(5,$('#gchk'));confetti(30)}h.score=ok;keep()};
+ const ckW=k=>{const x=WRITE[k],v=h.w[k]||'',el=$('#ck'+k);if(!v.trim()){el.textContent='';el.className='ck';return}const ok=wordRe(byEn[x[0]]).test(v);el.textContent=ok?'The word is used':'I can’t see the word “'+x[0]+'”';el.className='ck'+(ok?' yes':'')};
  $$('#hw textarea[data-w]').forEach(t=>{const k=+t.dataset.w;ckW(k);t.oninput=()=>{h.w[k]=t.value;ckW(k);keep()}});
- const ec=()=>{const v=h.essay||'',n=(v.match(/[A-Za-z'’-]+/g)||[]).length,u=usedIn(v);$('#ecount').innerHTML=`Слов: <b>${n}</b> (нужно 60–100) · слов урока: <b>${u.length}</b>${u.length?' — '+esc(u.map(w=>w.en).join(', ')):''}`};
+ const ec=()=>{const v=h.essay||'',n=(v.match(/[A-Za-z'’-]+/g)||[]).length,u=usedIn(v);$('#ecount').innerHTML=`Words: <b>${n}</b> (you need 60–100) · lesson words: <b>${u.length}</b>${u.length?' — '+esc(u.map(w=>w.en).join(', ')):''}`};
  $('#essay').oninput=e=>{h.essay=e.target.value;ec();keep()};ec();
- const tu=()=>{const u=usedIn(h.talk||'');$('#tused').textContent=u.length?'Слова урока: '+u.map(w=>w.en).join(', '):''};
+ const tu=()=>{const u=usedIn(h.talk||'');$('#tused').textContent=u.length?'Lesson words: '+u.map(w=>w.en).join(', '):''};
  $('#talk').oninput=e=>{h.talk=e.target.value;tu();keep()};tu();
  $('#voice').onchange=e=>{h.voice=e.target.checked;keep()};
  $('#tq').onclick=()=>speak("Describe your best friend or someone in your family. What are they like? How do they usually feel?");
@@ -1154,18 +1154,18 @@ function hwRender(){
  hwMicNote();
  let warned=false;
  $('#hsend').onclick=()=>{
-  if(!(h.name||'').trim()){$('#hres').innerHTML='<p style="color:var(--bad);font-weight:800">Напиши своё имя, чтобы учитель знал, чья это домашка.</p>';$('#hname').focus();return}
+  if(!(h.name||'').trim()){$('#hres').innerHTML='<p style="color:var(--bad);font-weight:800">Write your name so your teacher knows whose homework it is.</p>';$('#hname').focus();return}
   const empty=[];if(!(h.gaps||[]).filter(Boolean).length)empty.push('1');if(!(h.w||[]).filter(x=>x&&x.trim()).length)empty.push('2');if(!(h.essay||'').trim())empty.push('3');if(!(h.talk||'').trim()&&!h.voice)empty.push('4');
-  if(empty.length&&!warned){warned=true;$('#hres').innerHTML=`<p style="font-weight:800">Не заполнены задания: ${empty.join(', ')}. Нажми ещё раз, если всё равно хочешь отправить.</p>`;$('#hsend').textContent='Отправить как есть';return}
+  if(empty.length&&!warned){warned=true;$('#hres').innerHTML=`<p style="font-weight:800">These tasks are empty: ${empty.join(', ')}. Tap again if you still want to send it.</p>`;$('#hsend').textContent='Send it anyway';return}
   sendHW();
  };
 }
 function hwMicNote(){
  const box=$('#tmicbox');if(!box)return;
- if(!MIC.mode){box.innerHTML=`<span class="muted" style="font-size:15px">${MIC.ready?'Микрофон здесь недоступен: запиши голосовое учителю и отметь галочку ниже.':'Проверяю микрофон…'}</span>`;return}
- box.innerHTML=`<button class="mic" id="tmic" aria-label="Записать ответ" style="width:60px;height:60px">${I.mic}</button><span class="muted" style="font-size:15px">Нажми и говори, текст появится ниже</span>`;
+ if(!MIC.mode){box.innerHTML=`<span class="muted" style="font-size:15px">${MIC.ready?'The microphone is not available here: record a voice message for your teacher and tick the box below.':'Checking the microphone…'}</span>`;return}
+ box.innerHTML=`<button class="mic" id="tmic" aria-label="Record your answer" style="width:60px;height:60px">${I.mic}</button><span class="muted" style="font-size:15px">Tap and speak, the text will appear below</span>`;
  const h=HW(),ta=$('#talk');let base='';
- const H={partial:t=>{ta.value=(base+' '+t).trim()},final:t=>{base=(base+' '+t).trim();ta.value=base;h.talk=base;save();const u=usedIn(base);$('#tused').textContent=u.length?'Слова урока: '+u.map(w=>w.en).join(', '):''},state:s=>{const m=$('#tmic');if(m)m.classList.toggle('on',s==='listening')},error:()=>{const m=$('#tmic');if(m)m.classList.remove('on');if(!MIC.mode)hwMicNote()}};
+ const H={partial:t=>{ta.value=(base+' '+t).trim()},final:t=>{base=(base+' '+t).trim();ta.value=base;h.talk=base;save();const u=usedIn(base);$('#tused').textContent=u.length?'Lesson words: '+u.map(w=>w.en).join(', '):''},state:s=>{const m=$('#tmic');if(m)m.classList.toggle('on',s==='listening')},error:()=>{const m=$('#tmic');if(m)m.classList.remove('on');if(!MIC.mode)hwMicNote()}};
  $('#tmic').onclick=()=>{if(MIC.on){micStop();return}base=ta.value.trim();micStart(H,true)};
 }
 function report(){
@@ -1176,40 +1176,40 @@ function report(){
  const weak=W.filter(w=>S.rep[w.i]).map(w=>w.en);
  const d=new Date(),date=d.toLocaleDateString('ru-RU')+' '+d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
  const f={
-  'Ученик':(h.name||'').trim(),'Дата':date,
-  '1. Текст с пропусками':`Верно ${ok} из ${answers.length}. ${gl.join(' · ')}`,
-  '2. Предложения':WRITE.map((x,k)=>`• [${x[0]}] ${((h.w||[])[k]||'').trim()||'—'}`).join('\n'),
-  '3. Мини-эссе':`(${en} слов, слов урока: ${eu.length}${eu.length?': '+eu.map(w=>w.en).join(', '):''})\n${essay.trim()||'—'}`,
-  '4. Устное задание':(talk?`Текст ответа (${tu.length} слов урока): ${talk}`:'Текст не записан.')+(h.voice?'\nОтметка: голосовое сообщение отправлено учителю.':''),
-  'Прогресс в игре':`Уровень: ${LEVELS[level(S.total)][1]} · лапок заработано: ${S.total} · наклеек: ${stickers()}/32 · отмечено «знаю»: ${Object.keys(S.known).length}/32 · раундов игр: ${S.games} · ответов вслух: ${S.spoken}`,
-  'Стоит повторить':weak.length?weak.join(', '):'—'
+  'Student':(h.name||'').trim(),'Date':date,
+  '1. Gap fill':`Correct: ${ok} of ${answers.length}. ${gl.join(' · ')}`,
+  '2. Sentences':WRITE.map((x,k)=>`• [${x[0]}] ${((h.w||[])[k]||'').trim()||'—'}`).join('\n'),
+  '3. Mini essay':`(${en} words, lesson words: ${eu.length}${eu.length?': '+eu.map(w=>w.en).join(', '):''})\n${essay.trim()||'—'}`,
+  '4. Speaking':(talk?`Answer text (${tu.length} lesson words): ${talk}`:'No text recorded.')+(h.voice?'\nNote: a voice message was sent to the teacher.':''),
+  'Game progress':`Level: ${LEVELS[level(S.total)][1]} · paws earned: ${S.total} · stickers: ${stickers()}/32 · marked “I know it”: ${Object.keys(S.known).length}/32 · game rounds: ${S.games} · spoken answers: ${S.spoken}`,
+  'Words to review':weak.length?weak.join(', '):'—'
  };
  const text=Object.entries(f).map(([k,v])=>`${k}:\n${v}`).join('\n\n');
  return {f,text};
 }
 async function sendHW(){
  const btn=$('#hsend'),res=$('#hres'),{f,text}=report();
- btn.disabled=true;btn.textContent='Отправляю…';res.innerHTML='';
+ btn.disabled=true;btn.textContent='Sending…';res.innerHTML='';
  let outcome='fail',msg='';
  try{
   const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),15000);
-  const r=await fetch('https://formsubmit.co/ajax/'+TEACHER,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(Object.assign({_subject:'Домашка Pet House: '+f['Ученик'],_template:'box',_captcha:'false'},f)),signal:ctl.signal});
+  const r=await fetch('https://formsubmit.co/ajax/'+TEACHER,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(Object.assign({_subject:'Pet House homework: '+f['Student'],_template:'box',_captcha:'false'},f)),signal:ctl.signal});
   clearTimeout(to);const j=await r.json().catch(()=>({}));msg=String(j.message||'');
   if(r.ok&&(j.success===true||j.success==='true'))outcome='ok';else if(/activat/i.test(msg))outcome='activate';
  }catch(e){outcome='fail'}
- btn.disabled=false;btn.textContent='Отправить учителю';
+ btn.disabled=false;btn.textContent='Send to my teacher';
  if(outcome==='ok'){
   const first=!S.sent;S.sent=(S.sent||0)+1;save();hud();
-  res.innerHTML=`<div class="card" style="background:var(--mint);display:flex;gap:14px;align-items:center"><div style="width:90px;flex:none">${petSvg('richie','joy')}</div><div><h3>Домашка отправлена!</h3><p>Учитель получит её на почту. ${first?'Бонус: +30 лапок.':''}</p></div></div>`;
+  res.innerHTML=`<div class="card" style="background:var(--mint);display:flex;gap:14px;align-items:center"><div style="width:90px;flex:none">${petSvg('richie','joy')}</div><div><h3>Homework sent!</h3><p>Your teacher will get it by email. ${first?'Bonus: +30 paws.':''}</p></div></div>`;
   if(first){addPaws(30,btn);confetti(70)}
   return;
  }
- const mailto='mailto:'+TEACHER+'?subject='+encodeURIComponent('Домашка Pet House: '+f['Ученик'])+'&body='+encodeURIComponent(text.slice(0,1800));
- res.innerHTML=`<div class="card"><h3>${outcome==='activate'?'Почта учителя ещё не подключена':'Не получилось отправить отсюда'}</h3>
-  <p style="margin:6px 0 12px">${outcome==='activate'?'Сервис отправки ждёт, пока учитель подтвердит свою почту. Домашка пока не дошла.':'Похоже, эта страница не может отправлять письма (например, она открыта внутри другого сайта или нет интернета). Домашка не отправлена.'} Скопируй ответы и пришли их учителю на почту <span class="mail">${TEACHER}</span> или в мессенджер.</p>
-  <div class="row"><button class="btn butter" id="hcopy">Скопировать домашку</button><a class="btn" href="${esc(mailto)}">Открыть почту</a></div>
+ const mailto='mailto:'+TEACHER+'?subject='+encodeURIComponent('Pet House homework: '+f['Student'])+'&body='+encodeURIComponent(text.slice(0,1800));
+ res.innerHTML=`<div class="card"><h3>${outcome==='activate'?'Your teacher’s email is not connected yet':'Couldn’t send it from here'}</h3>
+  <p style="margin:6px 0 12px">${outcome==='activate'?'The sending service is waiting for the teacher to confirm her email. Your homework has not arrived yet.':'It looks like this page can’t send emails (for example, it is open inside another website or there is no internet). Your homework was not sent.'} Copy your answers and send them to your teacher at <span class="mail">${TEACHER}</span> or in a messenger.</p>
+  <div class="row"><button class="btn butter" id="hcopy">Copy my homework</button><a class="btn" href="${esc(mailto)}">Open email</a></div>
   <textarea readonly id="hraw" rows="6" style="margin-top:12px;font-size:14px">${esc(text)}</textarea></div>`;
- $('#hcopy').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(text);b.textContent='Скопировано'}catch(err){const t=$('#hraw');t.focus();t.select();b.textContent='Выделено: нажми Ctrl+C'}};
+ $('#hcopy').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(text);b.textContent='Copied'}catch(err){const t=$('#hraw');t.focus();t.select();b.textContent='Selected: press Ctrl+C'}};
 }
 
 /* ================= start ================= */
