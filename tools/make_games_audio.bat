@@ -25,6 +25,11 @@ echo.
 %PY% make_games_audio.py %*
 echo.
 echo Упаковываю файлы для GitHub...
+if not exist "games-audio\*.mp3" (
+  echo Озвучка не создалась. Проверьте, что папка распакована из архива, и пришлите снимок этого окна в чат Claude.
+  pause
+  exit /b
+)
 powershell -NoProfile -Command "Compress-Archive -Force -Path 'games-audio\*' -DestinationPath 'games-audio.zip'; Compress-Archive -Force -Path '..\chitayu-site\audio\*' -DestinationPath 'chitayu-audio.zip'"
 echo Архивы games-audio.zip и chitayu-audio.zip готовы.
 echo.
