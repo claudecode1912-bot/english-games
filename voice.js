@@ -12,7 +12,7 @@
   function settings(){try{var r=JSON.parse(localStorage.getItem(KEY)||'{}');return r.set||{}}catch(e){return {}}}
   function rate(){var r=parseFloat(settings().rate);return r>0?r:0.85}
   function akey(t){t=String(t).replace(/\*/g,'').replace(/\s+/g,' ').trim();if(/^[A-Z]$/.test(t))return 'letter-'+t.toLowerCase();var n=t.toLowerCase(),h=0x811c9dc5;for(var c of n){h^=c.codePointAt(0);h=Math.imul(h,16777619)>>>0}var s=n.normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40);return (s||'x')+'-'+h.toString(36)}
-  try{fetch(BASE+'audio/manifest.json').then(function(r){return r.ok?r.json():{}}).then(function(j){AUD=j||{}}).catch(function(){})}catch(e){}
+  try{fetch(BASE+'audio/manifest.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():{}}).then(function(j){AUD=j||{}}).catch(function(){})}catch(e){}
   function pick(){
     if(!('speechSynthesis' in window))return;
     var vs=speechSynthesis.getVoices()||[];

@@ -1071,7 +1071,7 @@ if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pick
 const SAYMAP={a:'a pool',the:'the pool',live:'we live',does:'she does'};
 const sayable=w=>/^[a-z]$/i.test(w)&&w!=='a'?w.toUpperCase():(SAYMAP[w]||w);
 function akey(t){t=String(t).replace(/\*/g,'').replace(/\s+/g,' ').trim();if(/^[A-Z]$/.test(t))return 'letter-'+t.toLowerCase();const n=t.toLowerCase();let h=0x811c9dc5;for(const c of n){h^=c.codePointAt(0);h=Math.imul(h,16777619)>>>0}const s=n.normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40);return (s||'x')+'-'+h.toString(36)}
-fetch('audio/manifest.json').then(r=>r.ok?r.json():{}).then(j=>{AUD=j||{};if(Object.keys(AUD).length>50){weak=false;const vb=document.getElementById('vbanner');if(vb)vb.remove()}}).catch(()=>{});
+fetch('audio/manifest.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(j=>{AUD=j||{};if(Object.keys(AUD).length>50){weak=false;const vb=document.getElementById('vbanner');if(vb)vb.remove()}}).catch(()=>{});
 function stopAudio(){if(curA){curA.pause();curA=null}}
 function speak(text,rate,onend){
   const ak=akey(text);
