@@ -1,0 +1,46 @@
+name: Voice-over (Sonia, like the textbook)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "**/voice.json"
+      - "tools/voice_ci.py"
+      - ".github/workflows/voice.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: voice
+  cancel-in-progress: false
+
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --upgrade edge-tts
+      - name: Record missing clips
+        run: python tools/voice_ci.py
+      - name: Commit the clips
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add audio
+          if git diff --cached --quiet; then echo "No new clips"; exit 0; fi
+          git commit -m "Add Sonia voice clips (automatic)"
+          git pull --rebase origin main
+          git push
+      - name: Rebuild GitHub Pages
+        if: always()
+        run: |
+          curl -s -X POST -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/pages/builds" || true

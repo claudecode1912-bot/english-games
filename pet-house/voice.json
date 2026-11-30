@@ -1,0 +1,518 @@
+[
+[
+"friendly",
+"word"
+],
+[
+"easy-going",
+"word"
+],
+[
+"outgoing",
+"word"
+],
+[
+"reserved",
+"word"
+],
+[
+"shy",
+"word"
+],
+[
+"confident",
+"word"
+],
+[
+"insecure",
+"word"
+],
+[
+"sensitive",
+"word"
+],
+[
+"stubborn",
+"word"
+],
+[
+"reliable",
+"word"
+],
+[
+"thoughtful",
+"word"
+],
+[
+"supportive",
+"word"
+],
+[
+"laid-back",
+"word"
+],
+[
+"straightforward",
+"word"
+],
+[
+"short-tempered",
+"word"
+],
+[
+"restless",
+"word"
+],
+[
+"people-pleaser",
+"word"
+],
+[
+"overwhelmed",
+"word"
+],
+[
+"drained",
+"word"
+],
+[
+"anxious",
+"word"
+],
+[
+"annoyed",
+"word"
+],
+[
+"irritable",
+"word"
+],
+[
+"awkward",
+"word"
+],
+[
+"left out",
+"word"
+],
+[
+"thrilled",
+"word"
+],
+[
+"fed up",
+"word"
+],
+[
+"on edge",
+"word"
+],
+[
+"overthink",
+"word"
+],
+[
+"take something personally",
+"word"
+],
+[
+"get on someone's nerves",
+"word"
+],
+[
+"be hard on yourself",
+"word"
+],
+[
+"lose your temper",
+"word"
+],
+[
+"Richie is friendly — he says hello to every dog in the park.",
+"phrase"
+],
+[
+"Richie is easy-going: any game is fine with him.",
+"phrase"
+],
+[
+"Richie is outgoing. He loves parties and makes new friends in five minutes.",
+"phrase"
+],
+[
+"Nanochka is reserved. She doesn't show her feelings to strangers.",
+"phrase"
+],
+[
+"Tolik is shy. He hides under the sofa when guests arrive.",
+"phrase"
+],
+[
+"Vanechka is confident. He walks into every room like a king.",
+"phrase"
+],
+[
+"Tolik feels insecure next to the big dogs in the park.",
+"phrase"
+],
+[
+"Nanochka is sensitive. She gets upset if you raise your voice.",
+"phrase"
+],
+[
+"Vanechka is stubborn. If he wants the sunny spot, nobody can move him.",
+"phrase"
+],
+[
+"Nanochka is reliable: she wakes everyone up at seven every morning.",
+"phrase"
+],
+[
+"Nanochka is thoughtful. She brought Tolik her favourite toy when he was sad.",
+"phrase"
+],
+[
+"Richie is supportive. He stays next to Tolik during thunderstorms.",
+"phrase"
+],
+[
+"Richie is so laid-back — nothing can stress him out.",
+"phrase"
+],
+[
+"Vanechka is straightforward: if he doesn't like his dinner, he just walks away.",
+"phrase"
+],
+[
+"Vanechka is short-tempered. He hisses if you touch his tail.",
+"phrase"
+],
+[
+"Tolik is restless today. He can't sit still for a second.",
+"phrase"
+],
+[
+"Richie is a real people-pleaser. He does everything to make everyone happy.",
+"phrase"
+],
+[
+"Nanochka felt overwhelmed when ten guests came at once.",
+"phrase"
+],
+[
+"After the long walk, Richie was completely drained.",
+"phrase"
+],
+[
+"Tolik gets anxious before every trip to the vet.",
+"phrase"
+],
+[
+"Vanechka was annoyed because Tolik took his sunny spot.",
+"phrase"
+],
+[
+"Vanechka is always irritable before breakfast.",
+"phrase"
+],
+[
+"Richie felt awkward when he knocked over the Christmas tree.",
+"phrase"
+],
+[
+"Tolik felt left out when the cats played without him.",
+"phrase"
+],
+[
+"Tolik was thrilled when he saw snow for the first time.",
+"phrase"
+],
+[
+"Nanochka is fed up with Tolik's barking.",
+"phrase"
+],
+[
+"During the thunderstorm, Tolik was on edge all evening.",
+"phrase"
+],
+[
+"Nanochka overthinks everything — even which cushion to sleep on.",
+"phrase"
+],
+[
+"Don't take it personally, Tolik — Vanechka hisses at everyone.",
+"phrase"
+],
+[
+"Tolik's squeaky toy really gets on Vanechka's nerves.",
+"phrase"
+],
+[
+"Don't be so hard on yourself, Nanochka. Everybody misses a jump sometimes.",
+"phrase"
+],
+[
+"Vanechka lost his temper when the vacuum cleaner turned on.",
+"phrase"
+],
+[
+"Richie is friendly!",
+"phrase"
+],
+[
+"Richie is easy-going.",
+"phrase"
+],
+[
+"Richie is so outgoing!",
+"phrase"
+],
+[
+"Nanochka is reserved.",
+"phrase"
+],
+[
+"Tolik is shy.",
+"phrase"
+],
+[
+"Vanechka is confident.",
+"phrase"
+],
+[
+"Tolik feels insecure.",
+"phrase"
+],
+[
+"Nanochka is sensitive.",
+"phrase"
+],
+[
+"Vanechka is stubborn!",
+"phrase"
+],
+[
+"Nanochka is reliable.",
+"phrase"
+],
+[
+"Nanochka is thoughtful.",
+"phrase"
+],
+[
+"Richie is supportive.",
+"phrase"
+],
+[
+"Richie is laid-back.",
+"phrase"
+],
+[
+"Vanechka is straightforward.",
+"phrase"
+],
+[
+"Vanechka is short-tempered!",
+"phrase"
+],
+[
+"Tolik is restless!",
+"phrase"
+],
+[
+"Richie is a people-pleaser.",
+"phrase"
+],
+[
+"Nanochka feels overwhelmed.",
+"phrase"
+],
+[
+"Richie feels drained.",
+"phrase"
+],
+[
+"Tolik feels anxious.",
+"phrase"
+],
+[
+"Vanechka is annoyed!",
+"phrase"
+],
+[
+"Vanechka is irritable.",
+"phrase"
+],
+[
+"Richie feels awkward.",
+"phrase"
+],
+[
+"Tolik feels left out.",
+"phrase"
+],
+[
+"Tolik is thrilled!",
+"phrase"
+],
+[
+"Nanochka is fed up!",
+"phrase"
+],
+[
+"Tolik is on edge.",
+"phrase"
+],
+[
+"Don't overthink it, Nanochka!",
+"phrase"
+],
+[
+"Don't take it personally, Tolik!",
+"phrase"
+],
+[
+"Tolik gets on Vanechka's nerves!",
+"phrase"
+],
+[
+"Don't be hard on yourself, Nanochka!",
+"phrase"
+],
+[
+"Vanechka lost his temper!",
+"phrase"
+],
+[
+"Look at Tolik. How does he feel? Why do you think he feels like this? What can Richie say to help him?",
+"question"
+],
+[
+"What happened to Vanechka? Why is he so angry? Do you ever lose your temper?",
+"question"
+],
+[
+"Nanochka has too many things to do. How does she feel? What should she do?",
+"question"
+],
+[
+"Describe Richie's personality. Would he be a good friend? Why?",
+"question"
+],
+[
+"Tolik is sitting alone. How does he feel? What would you do?",
+"question"
+],
+[
+"Vanechka won't leave the sofa. What is he like? Describe his character.",
+"question"
+],
+[
+"Richie broke a vase. How does he feel? What would you say to him?",
+"question"
+],
+[
+"Compare Nanochka and Richie. How are they different?",
+"question"
+],
+[
+"Why is Tolik so happy? Tell me about a time you felt thrilled.",
+"question"
+],
+[
+"Nanochka is tired of something. What happened? What makes you feel fed up?",
+"question"
+],
+[
+"Are you more outgoing or reserved? Why?",
+"question"
+],
+[
+"Who is the most supportive person in your life?",
+"question"
+],
+[
+"What gets on your nerves?",
+"question"
+],
+[
+"When do you feel drained?",
+"question"
+],
+[
+"Do you overthink things? What about?",
+"question"
+],
+[
+"Are you a people-pleaser? Is it good or bad?",
+"question"
+],
+[
+"When did you last feel awkward?",
+"question"
+],
+[
+"What makes you feel thrilled?",
+"question"
+],
+[
+"Have you ever felt left out? What happened?",
+"question"
+],
+[
+"Are you stubborn? Give an example.",
+"question"
+],
+[
+"What do you do when you feel anxious?",
+"question"
+],
+[
+"When did you last lose your temper?",
+"question"
+],
+[
+"Do you take things personally? Why?",
+"question"
+],
+[
+"Are you hard on yourself? Why do you think so?",
+"question"
+],
+[
+"Which pet are you most like? Why?",
+"question"
+],
+[
+"Describe your best friend's character in three words.",
+"question"
+],
+[
+"What makes you feel overwhelmed?",
+"question"
+],
+[
+"Is it better to be straightforward or polite? Why?",
+"question"
+],
+[
+"Who is the most reliable person you know?",
+"question"
+],
+[
+"What makes you irritable?",
+"question"
+],
+[
+"Are you confident when you speak English? Why or why not?",
+"question"
+],
+[
+"Are you easy-going or short-tempered with your family?",
+"question"
+],
+[
+"Describe your best friend or someone in your family. What are they like? How do they usually feel?",
+"question"
+]
+]
