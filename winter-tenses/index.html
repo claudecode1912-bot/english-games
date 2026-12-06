@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Winter Tales: Tenses</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a cosy, sparkling winter evening for a teen learner — playful but tidy and clear
+   IDEA: a string of Christmas lights is the timeline; every tense lights its own pattern of bulbs
+   PICTURE: the garland over a snowy night, with a present marking NOW
+   COLOUR and TYPE: sapphire winter twilight; ice-blue, lilac, aurora-mint and cranberry bulbs; Comfortaa + Nunito
+   LAYOUT: garland hero, rules as cards, comparison pairs, then practice and speaking as tabbed stages */
+:root{color-scheme:dark;--bg:#15326b;--bg2:#1a3a78;--card:#21478a;--card2:#2a5299;--ink:#f3f8ff;--mut:#bfd1ef;--line:rgba(205,225,255,.26);
+--ps:#6cc8ff;--pc:#bca6ff;--pp:#5ce8c0;--ppc:#ff8fb8;--gold:#ffe08a;--ok:#74f0b4;--bad:#ff98a6}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Comfortaa,Nunito,sans-serif;line-height:1.12;margin:0;text-wrap:balance;font-weight:700}
+h2{font-size:clamp(28px,4.4vw,40px)}h3{font-size:21px}p{margin:0}b{font-weight:800}
+.wrap{max-width:1120px;margin:0 auto}.band{padding:clamp(30px,4.5vw,60px) max(4vw,16px)}
+.t-ps{--c:var(--ps)}.t-pc{--c:var(--pc)}.t-pp{--c:var(--pp)}.t-ppc{--c:var(--ppc)}
+.btn{font:700 16px/1.1 Nunito,sans-serif;color:var(--ink);background:var(--card2);border:1.5px solid var(--line);border-radius:999px;min-height:44px;padding:10px 18px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn:hover{border-color:rgba(210,230,255,.55)}.btn.pri{background:var(--gold);color:#17224a;border-color:transparent}.btn:disabled{opacity:.5;cursor:default}
+.btn svg{width:20px;height:20px;flex:none}.spk{width:44px;padding:0;flex:none}.muted{color:var(--mut)}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.okc{color:var(--ok)}.badc{color:var(--bad)}.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding-bottom:0;background:linear-gradient(180deg,#0f2558,var(--bg))}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.top h1{font-size:clamp(40px,7vw,64px);line-height:1.02;letter-spacing:-.01em}
+.top .sub{color:var(--mut);margin-top:10px;max-width:640px;font-size:18px}
+.gifts{display:flex;align-items:center;gap:10px;background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:10px 18px}
+.gifts svg{width:38px;height:38px}.gifts b{font:700 30px/1 Comfortaa,sans-serif;color:var(--gold)}.gifts span{color:var(--mut);font-size:14px;line-height:1.2;max-width:90px}
+.nav{display:flex;gap:8px;margin-top:22px;padding-bottom:14px}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:700;padding:10px 16px;border-radius:999px;border:1.5px solid var(--line);background:rgba(255,255,255,.03);min-height:44px;display:inline-flex;align-items:center}
+.nav a:hover{border-color:var(--gold)}
+@media(min-width:900px){.navbar{position:sticky;top:0;z-index:20;background:rgba(18,42,92,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}}
+</style>
+<header class="top band">
+  <div class="wrap hd">
+    <div>
+      <h1>Winter Tales</h1>
+      <p class="sub">Интерактивный урок: Past Simple, Past Continuous, Present Perfect и Present Perfect Continuous. Сначала учимся их различать, потом тренируемся и говорим — с лексикой о чувствах, еде, напитках и учёбе.</p>
+    </div>
+    <div class="gifts" aria-live="polite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="9.5" width="17" height="11.5" rx="2" fill="var(--ppc)"/><rect x="2.5" y="6.5" width="19" height="4" rx="1.5" fill="#ffc0d6"/><rect x="10.6" y="6.5" width="2.8" height="14.5" fill="var(--gold)"/><path d="M12 6.4C10 2.6 5.8 2.8 6.6 5.2 7.2 6.8 10.6 6.6 12 6.4zm0 0c2-3.8 6.2-3.6 5.4-1.2-.6 1.6-4 1.4-5.4 1.2z" fill="none" stroke="var(--gold)" stroke-width="1.7"/></svg><b id="gifts">0</b><span>подарков за ответы</span></div>
+  </div>
+</header>
+<div class="navbar"><nav class="nav wrap scroll" style="padding-inline:max(4vw,16px);margin-top:0;padding-top:12px" aria-label="Разделы урока"><a href="#rules">Правила</a><a href="#compare">Как различить</a><a href="#words">Слова</a><a href="#practice">Тренировка</a><a href="#speak">Speaking</a></nav></div>
+
+<style>
+.hero{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 70% 0%,#2d62b8 0%,var(--bg) 62%);padding-top:18px}
+.snow{position:absolute;inset:0;pointer-events:none}
+.snow i{position:absolute;top:-10px;border-radius:50%;background:#fff;opacity:.75;animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(30px,560px,0)}}
+.hero .lead{color:var(--mut);max-width:720px}
+.garland{position:relative;height:300px;margin-top:6px}#gar .tw{animation:tw 2.6s ease-in-out infinite}@keyframes tw{50%{opacity:.45}}.garland svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+@media(max-width:600px){.garland{height:250px}}
+.htabs{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 16px}
+.htab{font:800 16px/1.1 Nunito,sans-serif;color:var(--ink);background:rgba(255,255,255,.04);border:2px solid color-mix(in srgb,var(--c) 55%,transparent);border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.htab svg{width:16px;height:22px;color:var(--c)}.htab[aria-pressed=true]{background:var(--c);color:#0f2452;border-color:var(--c)}.htab[aria-pressed=true] svg{color:#0f2452}
+.cap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;background:rgba(20,46,100,.78);border:1.5px solid color-mix(in srgb,var(--c) 45%,transparent);border-radius:24px;padding:20px 22px}
+.cap .nm{font:700 15px/1.2 Comfortaa,sans-serif;color:var(--c)}.cap .fm{display:inline-block;margin-top:6px;padding:3px 12px;border-radius:999px;background:color-mix(in srgb,var(--c) 20%,transparent);font-weight:800}
+.cap .ex{font:700 clamp(21px,3vw,28px)/1.25 Comfortaa,sans-serif;margin:12px 0 4px}.cap .ex b{color:var(--c)}
+.cap .tip{border-left:3px solid var(--c);padding-left:14px;align-self:center}
+@media(max-width:700px){.cap{grid-template-columns:1fr}}
+</style>
+<section class="hero band" id="top" aria-labelledby="h-hero">
+  <div class="snow" id="snow" aria-hidden="true"></div>
+  <div class="wrap" style="position:relative">
+    <h2 id="h-hero" style="font-size:clamp(24px,3.4vw,32px)">Гирлянда времени</h2>
+    <p class="lead" style="margin-top:8px">Провод гирлянды — это время: слева прошлое, подарок — это «сейчас». Каждое время зажигает огоньки по-своему. Нажми на время и сравни.</p>
+    <div class="garland"><svg id="gar" role="img" aria-label="Гирлянда как линия времени"></svg></div>
+    <div class="htabs" id="htabs" role="group" aria-label="Выбери время"></div>
+    <div class="cap" id="hcap" aria-live="polite"></div>
+  </div>
+</section>
+
+<style>
+.sec-h{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}.sec-h p{color:var(--mut);max-width:640px;margin-top:8px}
+.matrix{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:34px}
+.matrix .hd2{color:var(--mut);font-weight:800;font-size:15px;padding:8px 4px;align-self:end}
+.matrix .rh{color:var(--mut);font-weight:800;font-size:15px;align-self:center;padding:4px}
+.mc{display:block;text-decoration:none;color:var(--ink);background:var(--card);border-radius:20px;padding:16px 18px;border:2px solid color-mix(in srgb,var(--c) 50%,transparent)}
+.mc:hover{background:var(--card2)}.mc .n{font:700 19px/1.15 Comfortaa,sans-serif;color:var(--c)}.mc .f{font-weight:800;margin:6px 0 4px}.mc .e{color:var(--mut);font-size:15px}
+@media(max-width:640px){.matrix{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.matrix .corner{display:none}.matrix .rh{grid-column:1/-1;padding-top:10px}.matrix .hd2{font-size:13px}}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,500px),1fr));gap:20px}
+.rc{background:var(--card);border-radius:26px;padding:22px;border-top:6px solid var(--c);position:relative}
+.rc h3{display:flex;align-items:center;gap:10px}.rc h3 svg{width:22px;height:32px;color:var(--c);filter:drop-shadow(0 0 8px var(--c))}
+.rc .ru{color:var(--mut);font-size:15px;margin:4px 0 14px}
+.form{width:100%;border-collapse:collapse;margin-bottom:16px;font-size:16px}
+.form td{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}.form td:first-child{width:42px;font-weight:800;color:var(--c);font-size:20px;text-align:center}
+.form b,.uses b{color:var(--c)}
+.uses{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:10px}
+.uses li{background:rgba(255,255,255,.04);border-radius:14px;padding:10px 12px}
+.uses .w{font-size:14px;color:var(--mut);font-weight:700}.uses .x{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:2px}
+.mks{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}.mks span{font-size:15px;font-weight:700;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--ink)}
+.tipbox{display:flex;gap:10px;background:color-mix(in srgb,var(--c) 12%,transparent);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.tipbox svg{width:22px;height:22px;flex:none;color:var(--c);margin-top:2px}
+.watch{border:1.5px dashed color-mix(in srgb,var(--bad) 60%,transparent);border-radius:14px;padding:12px 14px}
+.watch h4{margin:0 0 6px;color:var(--bad);font-size:16px}.watch ul{margin:0;padding-left:18px;display:grid;gap:6px;font-size:16px}
+s{color:var(--bad);text-decoration-thickness:2px}
+.src{color:var(--mut);font-size:14px;margin-top:16px}
+</style>
+<section class="band" id="rules" aria-labelledby="h-rules">
+  <div class="wrap">
+    <div class="sec-h"><div><h2 id="h-rules">Правила: четыре фонарика</h2><p>Главная подсказка — схема 2×2. Два вопроса: «Только прошлое или есть связь с “сейчас”?» и «Факт целиком или процесс?»</p></div></div>
+    <div class="matrix">
+      <div class="corner"></div>
+      <div class="hd2">Факт, действие целиком<br>(Simple)</div>
+      <div class="hd2">Процесс, длительность<br>(Continuous)</div>
+      <div class="rh">Только прошлое: время закончилось</div>
+      <a class="mc t-ps" href="#r-ps"><div class="n">Past Simple</div><div class="f">V2 / V-ed</div><div class="e">I skated yesterday.</div></a>
+      <a class="mc t-pc" href="#r-pc"><div class="n">Past Continuous</div><div class="f">was / were + V-ing</div><div class="e">I was skating at 5 pm.</div></a>
+      <div class="rh">Связь с «сейчас» (Perfect)</div>
+      <a class="mc t-pp" href="#r-pp"><div class="n">Present Perfect</div><div class="f">have / has + V3</div><div class="e">I’ve skated twice this week.</div></a>
+      <a class="mc t-ppc" href="#r-ppc"><div class="n">Present Perfect Continuous</div><div class="f">have / has been + V-ing</div><div class="e">I’ve been skating for an hour.</div></a>
+    </div>
+    <div class="cards" id="rcards"></div>
+  </div>
+</section>
+
+<style>
+#compare{background:linear-gradient(180deg,var(--bg),var(--bg2))}
+.algo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-bottom:28px}
+.step{background:var(--card);border-radius:22px;padding:18px 20px}.step .q{font:700 18px/1.3 Comfortaa,sans-serif;margin-bottom:12px}
+.step .a{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line)}.step .a b{color:var(--gold)}
+.pairs{display:grid;gap:20px}
+.pair{background:var(--card);border-radius:26px;padding:20px 22px}
+.pair h3{margin-bottom:14px}
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.pcol h4{margin:0 0 8px;font:700 16px/1.2 Comfortaa,sans-serif;color:var(--c)}
+.pex{background:rgba(255,255,255,.04);border-left:4px solid var(--c);border-radius:12px;padding:10px 12px;margin-bottom:10px}
+.pex .x{display:flex;justify-content:space-between;gap:10px;align-items:center}.pex b{color:var(--c)}.pex .g{color:var(--mut);font-size:15px}
+.pair .tip{margin-top:6px;color:var(--gold);font-weight:700}
+@media(max-width:640px){.pgrid{grid-template-columns:1fr}}
+.stative{margin-top:20px;background:rgba(255,224,138,.08);border:1.5px solid rgba(255,224,138,.35);border-radius:22px;padding:16px 20px}
+.stative .mks span{background:rgba(255,224,138,.16)}
+</style>
+<section class="band" id="compare" aria-labelledby="h-cmp">
+  <div class="wrap">
+    <div class="sec-h"><div><h2 id="h-cmp">Как различить: алгоритм и пары</h2><p>Если сомневаешься, пройди два шага. Потом посмотри на пары, которые чаще всего путают.</p></div></div>
+    <div class="algo">
+      <div class="step"><div class="q">Шаг 1. Время закончилось или есть связь с «сейчас»?</div>
+        <div class="a"><span>Есть <b>yesterday, last…, …ago, in 2020, When…?</b>, рассказ о прошлом</span></div>
+        <div class="a"><span>→ <b>Past Simple</b> или <b>Past Continuous</b></span></div>
+        <div class="a"><span>Результат виден сейчас, опыт «за жизнь», период ещё идёт, действие тянется до сих пор</span></div>
+        <div class="a"><span>→ <b>Present Perfect</b> или <b>Present Perfect Continuous</b></span></div></div>
+      <div class="step"><div class="q">Шаг 2. Важно действие целиком или процесс?</div>
+        <div class="a"><span>Целиком: что сделали, сколько, сколько раз, результат</span></div>
+        <div class="a"><span>→ <b>Simple</b>: Past Simple / Present Perfect</span></div>
+        <div class="a"><span>Процесс: шло в какой-то момент, фон, как долго, следы действия</span></div>
+        <div class="a"><span>→ <b>Continuous</b>: Past Continuous / Present Perfect Continuous</span></div></div>
+    </div>
+    <div class="pairs" id="pairs"></div>
+    <div class="stative"><h3 style="font-size:19px">Глаголы состояния не бывают в Continuous</h3>
+      <p class="muted" style="margin-top:6px">Они описывают не действие, а состояние: мысли, чувства, обладание. Вместо Continuous берём Simple.</p>
+      <div class="mks"><span>know</span><span>understand</span><span>believe</span><span>like</span><span>love</span><span>hate</span><span>want</span><span>need</span><span>prefer</span><span>have (= иметь)</span><span>belong</span><span>seem</span><span>see / hear</span></div>
+      <p>I <b>knew</b> the answer <span class="muted">(не <s>was knowing</s>)</span> · I’ve <b>known</b> her for years <span class="muted">(не <s>have been knowing</s>)</span></p></div>
+  </div>
+</section>
+
+<style>
+#words{background:linear-gradient(180deg,var(--bg2),var(--bg))}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px}
+.vc{background:var(--card);border-radius:20px;padding:16px;border-left:5px solid var(--c);display:flex;flex-direction:column;gap:8px}
+.vh{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.vword{font:700 21px/1.2 Comfortaa,sans-serif}.ipa{color:var(--mut);font-size:14px;margin-top:2px}
+.vru{font-weight:700}.vex{display:flex;justify-content:space-between;gap:8px;align-items:center;background:rgba(255,255,255,.06);border-radius:12px;padding:8px 10px;font-size:16px}.vex b{color:var(--c)}
+.vt{display:inline-flex;gap:5px;align-items:center;font-size:13px;font-weight:800;color:var(--c);white-space:nowrap}.vt svg{width:11px;height:16px}
+.vw{border-bottom:2px dotted var(--gold);cursor:help;border-radius:2px}.vw:hover,.vw:focus-visible{background:rgba(255,224,138,.18)}.letter .vw{border-bottom-color:#c9962e}
+.vtip{position:fixed;z-index:60;background:#fff;color:#16304f;border-radius:14px;padding:9px 13px;font-size:15px;line-height:1.4;box-shadow:0 10px 28px rgba(0,0,0,.35)}.vtip b{font-size:16px}.vtip span{color:#5a7291}
+.vch{--c:var(--gold)}.chk small{color:var(--mut);font-weight:600;margin-left:6px}.chk.on small{color:var(--ink)}.vch.on{background:var(--gold);color:#17224a;border-color:var(--gold)}.vch.on small{color:#3a4a7a}
+</style>
+<section class="band" id="words" aria-labelledby="h-words">
+  <div class="wrap">
+    <div class="sec-h"><div><h2 id="h-words">Слова урока</h2><p>Лексика из «Say it better» (темы 1, 4, 5, 6) и девять ключевых слов. Каждый пример построен в одном из четырёх времён — цвет полоски подсказывает, в каком. Эти слова встречаются в правилах, упражнениях и Speaking: слово, подчёркнутое пунктиром, можно нажать и увидеть перевод.</p></div></div>
+    <div class="tabs" id="vtabs" role="group" aria-label="Группы слов"></div>
+    <div class="vgrid" id="vgrid"></div>
+  </div>
+</section>
+
+<style>
+#practice{background:var(--bg2)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tab{font:800 15px/1.15 Nunito,sans-serif;color:var(--ink);background:rgba(255,255,255,.04);border:1.5px solid var(--line);border-radius:16px;padding:10px 14px;min-height:44px;cursor:pointer;text-align:left}
+.tab small{display:block;color:var(--mut);font-weight:700;font-size:13px}.tab[aria-pressed=true]{background:var(--gold);color:#17224a;border-color:var(--gold)}.tab[aria-pressed=true] small{color:#3a4a7a}
+.stage{background:var(--card);border-radius:28px;padding:clamp(18px,3vw,30px);min-height:360px}
+.qhead{display:flex;justify-content:space-between;color:var(--mut);font-weight:700;margin-bottom:10px}
+.qbig{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font:700 clamp(22px,3.2vw,30px)/1.3 Comfortaa,sans-serif;margin:8px 0 10px}
+.qbig b{color:var(--gold)}.qbig .mk{background:rgba(255,224,138,.12);border:2px dashed rgba(255,224,138,.5);padding:8px 18px;border-radius:18px}
+.lans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
+@media(max-width:700px){.lans{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lan{display:flex;flex-direction:column;align-items:center;gap:6px;font:800 15px/1.2 Nunito,sans-serif;color:var(--ink);background:rgba(255,255,255,.04);border:2px solid color-mix(in srgb,var(--c) 45%,transparent);border-radius:20px;padding:14px 8px;cursor:pointer;min-height:44px;text-align:center}
+.lan svg{width:24px;height:36px;color:#4a64a0;transition:color .2s,filter .2s}.lan:hover svg{color:var(--c)}
+.lan.on{background:color-mix(in srgb,var(--c) 22%,transparent);border-color:var(--c)}.lan.on svg{color:var(--c);filter:drop-shadow(0 0 10px var(--c))}
+.lan.no{border-color:var(--bad);opacity:.85}.lan:disabled{cursor:default}
+.fb{min-height:26px;margin:6px 0}
+.ws{margin:0;padding-left:0;list-style:none;display:grid;gap:12px;counter-reset:q}
+.ws>li{background:rgba(255,255,255,.04);border-radius:18px;padding:14px 16px;counter-increment:q}
+.ws>li::before{content:counter(q);float:left;width:30px;height:30px;margin:0 12px 6px 0;border-radius:50%;background:rgba(255,224,138,.16);color:var(--gold);display:grid;place-items:center;font-weight:800;font-size:15px}
+.sent{font-size:18px;line-height:1.6}.sent u{text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:4px}
+.gap{display:inline-block;min-width:70px;border-bottom:2px solid var(--gold);text-align:center;font-weight:800;color:var(--gold)}.gap.gok{color:var(--ok);border-color:var(--ok)}.gap.gno{color:var(--bad);border-color:var(--bad)}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;clear:both}
+.opt{font:700 16px/1.2 Nunito,sans-serif;color:var(--ink);background:var(--card2);border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;min-height:44px;cursor:pointer}
+.opt.on{background:rgba(116,240,180,.18);border-color:var(--ok)}.opt.no{background:rgba(255,152,166,.16);border-color:var(--bad)}.opt:disabled{cursor:default}
+.hintb{font:700 15px/1 Nunito,sans-serif;color:var(--gold);background:none;border:1.5px dashed rgba(255,224,138,.5);border-radius:14px;padding:10px 14px;min-height:44px;cursor:pointer}
+.hint{color:var(--gold);font-weight:700}
+.inp{font:700 17px/1.2 Nunito,sans-serif;color:var(--ink);background:#112a5e;border:2px solid var(--line);border-radius:10px;padding:7px 10px;width:min(100%,250px);min-height:42px;margin:2px 2px}
+.inp.ok{border-color:var(--ok);color:var(--ok)}.inp.no{border-color:var(--bad)}
+.vb{color:var(--mut);font-style:normal;font-weight:700}
+.score{margin-top:16px;font-size:18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}.score b{color:var(--gold)}
+.letter{background:#f4f8ff;color:#1a2a52;border-radius:20px;padding:clamp(18px,3vw,30px);font-size:18px;line-height:2;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.letter p{margin:0 0 12px}.letter select{font:700 16px Nunito,sans-serif;color:#1a2a52;background:#fff;border:2px solid #8fb1e6;border-radius:10px;padding:4px 6px;min-height:40px;max-width:100%}
+.letter select.ok{border-color:#1fa36a;background:#e4fbef}.letter select.no{border-color:#d9475e;background:#ffe9ec}
+.why{margin:14px 0 0;padding-left:20px;display:grid;gap:6px;color:var(--mut)}.why b{color:var(--ink)}
+.done{text-align:center;padding:30px 10px}.done svg{width:90px;height:90px;filter:drop-shadow(0 0 18px rgba(255,143,184,.6))}.done h3{margin:10px 0 6px;font-size:26px}
+</style>
+<section class="band" id="practice" aria-labelledby="h-pr">
+  <div class="wrap">
+    <div class="sec-h"><div><h2 id="h-pr">Тренировка</h2><p>Семь заданий от простого к сложному. За верный ответ — подарок, с подсказкой — подарок поменьше. После ответа можно послушать предложение.</p></div></div>
+    <div class="tabs" id="ptabs" role="group" aria-label="Упражнения"></div>
+    <div class="stage" id="pstage"></div>
+  </div>
+</section>
+
+<style>
+#speak{background:radial-gradient(100% 70% at 20% 0%,#2c5cb0 0%,var(--bg) 65%)}
+.spq{background:rgba(255,255,255,.04);border-radius:22px;padding:18px 20px;border-left:6px solid var(--c);margin-bottom:16px}
+.tag{display:inline-flex;align-items:center;gap:6px;font-weight:800;color:var(--c);font-size:15px}.tag svg{width:14px;height:20px}
+.qrow{display:flex;gap:12px;align-items:center;margin:10px 0}.qq{font:700 clamp(20px,2.8vw,26px)/1.3 Comfortaa,sans-serif;flex:1}
+details{margin-top:8px}summary{cursor:pointer;color:var(--gold);font-weight:800;min-height:32px;display:inline-flex;align-items:center}details p{margin-top:6px}
+.talk{background:rgba(10,28,68,.42);border:1.5px solid var(--line);border-radius:22px;padding:16px}
+.trow{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:12px}
+.mic{width:60px;height:60px;border-radius:50%;border:none;background:var(--ppc);color:#2a0f22;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 0 #b9567e}
+.mic svg{width:28px;height:28px}.mic.on{background:var(--ok);box-shadow:0 0 0 8px rgba(116,240,180,.25);animation:pulse 1.2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 14px rgba(116,240,180,.08)}}
+.timer{font:700 26px/1 Comfortaa,sans-serif;min-width:56px;text-align:center;color:var(--gold)}.timer.low{color:var(--bad)}
+.lamps{display:flex;gap:8px;margin-left:auto}
+.lmp{display:flex;flex-direction:column;align-items:center;font-size:12px;font-weight:800;color:var(--mut);width:46px}
+.lmp svg{width:20px;height:30px;color:#41598f;transition:color .3s,filter .3s}.lmp.on svg{color:var(--c);filter:drop-shadow(0 0 9px var(--c))}.lmp.on{color:var(--ink)}
+@media(max-width:560px){.lamps{margin-left:0;width:100%;justify-content:space-between}}
+textarea{width:100%;font:600 17px/1.5 Nunito,sans-serif;color:var(--ink);background:#112a5e;border:2px solid var(--line);border-radius:14px;padding:10px 12px;resize:vertical}
+.hl{min-height:28px;margin:10px 0;font-size:17px;line-height:1.8}
+.hl mark{background:color-mix(in srgb,var(--c) 26%,transparent);color:var(--ink);border-bottom:2px solid var(--c);border-radius:4px;padding:0 2px}
+.note{color:var(--mut);font-size:14px;margin-top:8px}
+.picw{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;margin-bottom:16px;align-items:start}
+@media(max-width:760px){.picw{grid-template-columns:1fr}}
+.pv svg{width:100%;height:auto;display:block;border-radius:22px}
+.pv.yest .now-only,.pv.now .yest-only{display:none}
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.chip{font:800 15px/1 Nunito,sans-serif;color:var(--ink);background:rgba(255,255,255,.05);border:1.5px solid var(--line);border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--gold);color:#17224a;border-color:var(--gold)}
+.chks{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chk{font:700 15px/1.1 Nunito,sans-serif;color:var(--ink);background:rgba(255,255,255,.04);border:1.5px dashed color-mix(in srgb,var(--c) 60%,transparent);border-radius:999px;padding:9px 14px;min-height:40px;cursor:pointer}
+.chk.on{background:color-mix(in srgb,var(--c) 28%,transparent);border-style:solid;border-color:var(--c)}
+.cardsx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0 16px}
+@media(max-width:700px){.cardsx{grid-template-columns:1fr}}
+.sc{border-radius:20px;padding:16px;background:linear-gradient(160deg,var(--card2),var(--card));border:1.5px solid var(--line);position:relative;overflow:hidden}
+.sc small{display:block;color:var(--gold);font-weight:800;font-size:13px;margin-bottom:6px}.sc p{font:700 19px/1.3 Comfortaa,sans-serif}
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin-bottom:16px}
+.plan div{border-left:4px solid var(--c);background:rgba(255,255,255,.04);border-radius:12px;padding:10px 12px;font-size:16px}.plan b{color:var(--c)}
+.win{margin-top:12px;padding:14px 16px;border-radius:16px;background:rgba(116,240,180,.14);border:1.5px solid var(--ok);font-weight:700}
+footer{color:var(--mut);font-size:14px;text-align:center}
+.pop{position:fixed;z-index:50;font:800 20px Comfortaa,sans-serif;color:var(--gold);pointer-events:none;animation:up .9s ease-out forwards;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+@keyframes up{to{transform:translateY(-46px);opacity:0}}
+</style>
+<section class="band" id="speak" aria-labelledby="h-sp">
+  <div class="wrap">
+    <div class="sec-h"><div><h2 id="h-sp">Speaking</h2><p>Отвечай вслух. Если микрофон доступен, текст появится сам, фонарики покажут, какие времена ты использовал(а), а слова урока подсветятся, когда ты их скажешь. Цель — зажечь всю гирлянду.</p></div></div>
+    <div class="tabs" id="stabs" role="group" aria-label="Задания на говорение"></div>
+    <div class="stage" id="sstage"></div>
+  </div>
+</section>
+
+<footer class="band">
+  <p>Правила собраны по учебникам Raymond Murphy «English Grammar in Use» (Units 5–14) и «Destination B2 Grammar &amp; Vocabulary» (Units 1 и 3). Лексика — из «Say it better B1–B2» (@sayli_lang), темы 1, 4, 5 и 6, плюс ключевые слова урока. Все примеры и упражнения — новые, на зимнюю тему.</p>
+</footer>
+
+<script>
+try{var vs=document.createElement('script');vs.src='../voice.js';vs.onerror=function(){var s2=document.createElement('script');s2.src='voice.js';s2.onerror=function(){};document.head.appendChild(s2)};document.head.appendChild(vs)}catch(e){}
+</script>
+
+<script id="data">
+const ORDER=['ps','pc','pp','ppc'];
+const T={
+ ps:{name:'Past Simple',ab:'PS',ru:'Простое прошедшее: что случилось и закончилось',formula:'V2 / V-ed',
+  form:[['+','I / you / he / she / we / they <b>decorated</b>, <b>went</b>'],['−','I <b>didn’t decorate</b>, she <b>didn’t go</b>'],['?','<b>Did</b> you <b>decorate</b>? <b>Did</b> she <b>go</b>?'],['be','I / he / she <b>was</b> · you / we / they <b>were</b>']],
+  uses:[['Законченное действие: время закончилось или понятно из контекста','I <b>treated myself</b> to a creamy hot chocolate yesterday.'],
+   ['Цепочка событий одно за другим — главные события истории','I <b>opened</b> the box, <b>saw</b> the skates and <b>screamed</b>.'],
+   ['Привычки и состояния в прошлом','When I was little, I <b>baked</b> gingerbread with Grandma every winter.'],
+   ['Факты о прошлом: человек или эпоха уже в прошлом','Charles Dickens <b>wrote</b> “A Christmas Carol” in 1843.']],  mk:['yesterday','last winter','two days ago','in 2020','when I was a child','then','after that','When…?','What time…?'],
+  hint:'Спроси себя: «Когда?» Если ответ — закрытое время (вчера, прошлой зимой, неделю назад), это Past Simple.',
+  watch:['Вопрос <b>When…?</b> — всегда Past Simple: <i>When <b>did</b> you <b>buy</b> it?</i> (не <s>have you bought</s>)','После <b>did / didn’t</b> глагол в первой форме: <i>Did you <b>go</b>?</i> (не <s>did you went</s>)']},
+ pc:{name:'Past Continuous',ab:'PC',ru:'Прошедшее длительное: что происходило в какой-то момент',formula:'was / were + V-ing',
+  form:[['+','I / he / she <b>was skating</b> · you / we / they <b>were skating</b>'],['−','I <b>wasn’t skating</b> · they <b>weren’t skating</b>'],['?','<b>Was</b> she <b>skating</b>? <b>Were</b> you <b>skating</b>?']],
+  uses:[['Процесс в конкретный момент прошлого','At midnight we <b>were sipping</b> cocoa and <b>watching</b> the fireworks.'],
+   ['Длинное действие, которое прервало короткое (Past Simple)','I <b>was revising</b> for my exam when Mum <b>came</b> in.'],
+   ['Два процесса одновременно, часто с while','Dad <b>was stirring</b> the soup while we <b>were decorating</b> the tree.'],
+   ['Фон, атмосфера в начале истории','Snow <b>was falling</b> and the lights <b>were twinkling</b>.'],
+   ['Временная ситуация в прошлом','That winter my cousin <b>was living</b> in Norway.']],  mk:['at 8 pm yesterday','at that moment','this time last year','while','when + Past Simple','all evening'],
+  hint:'Представь, что ты поставил(а) видео из прошлого на паузу. Что происходило в кадре? Это Past Continuous.',
+  watch:['Повторяющиеся действия в прошлом — Past Simple: <i>Last winter we <b>went</b> skating every Sunday</i> (не <s>were going</s>)','Сравни: <i>When Granny arrived, we <b>had</b> dinner</i> (пришла, потом ужин) и <i>When Granny arrived, we <b>were having</b> dinner</i> (ужин уже шёл)']},
+ pp:{name:'Present Perfect',ab:'PP',ru:'Настоящее совершённое: прошлое действие, которое важно сейчас',formula:'have / has + V3',
+  form:[['+','I / you / we / they <b>have (’ve) found</b> · he / she / it <b>has (’s) found</b>'],['−','I <b>haven’t found</b> · she <b>hasn’t found</b>'],['?','<b>Have</b> you <b>found</b>? <b>Has</b> she <b>found</b>?']],
+  uses:[['Результат важен сейчас: перчаток нет прямо сейчас','I’<b>ve lost</b> my gloves, so my hands are cold.'],
+   ['Опыт за всю жизнь, неважно когда','<b>Have</b> you ever <b>pulled an all-nighter</b>? I’<b>ve never been</b> to Lapland.'],
+   ['Свежие новости: just, already, yet','I’<b>ve just baked</b> a mouth-watering gingerbread house! <b>Have</b> you <b>bought</b> the presents yet?'],
+   ['Период ещё не закончился: today, this week, this winter, so far','We’<b>ve ordered in</b> three times this week.'],
+   ['Сколько? Сколько раз? (результат)','I’<b>ve finished</b> four assignments so far.'],
+   ['После It’s the first time…','It’s the first time I’<b>ve felt</b> such tranquillity.']],  mk:['ever','never','just','already','yet','so far','recently','today','this week','this winter','how many times','it’s the first time'],
+  hint:'Есть связь с «сейчас»: результат на виду, опыт «за жизнь» или период ещё идёт. А вот точного прошедшего времени нет!',
+  watch:['С закрытым временем нельзя: <i>I <b>saw</b> that film yesterday</i> (не <s>have seen</s>)','Новость — в Present Perfect, подробности — в Past Simple: <i>I’<b>ve broken</b> my sledge! — How <b>did</b> it <b>happen</b>? — I <b>hit</b> a tree.</i>','<i>She’<b>s gone</b> to the mountains</i> — она там. <i>She’<b>s been</b> to the mountains</i> — была и вернулась.']},
+ ppc:{name:'Present Perfect Continuous',ab:'PPC',ru:'Настоящее совершённое длительное: процесс тянется до сейчас',formula:'have / has been + V-ing',
+  form:[['+','I / you / we / they <b>have been skiing</b> · he / she / it <b>has been skiing</b>'],['−','I <b>haven’t been skiing</b> · she <b>hasn’t been skiing</b>'],['?','<b>Have</b> you <b>been skiing</b>? How long <b>has</b> it <b>been snowing</b>?']],
+  uses:[['Началось в прошлом и всё ещё идёт: как долго?','It’<b>s been snowing</b> for three hours.'],
+   ['Только что закончилось, видны следы','You look drained. <b>Have</b> you <b>been revising</b> all night?'],
+   ['Повторяется в последнее время','I’<b>ve been running on coffee</b> lately.'],
+   ['Важен процесс, а не результат','I’<b>ve been catching up on</b> my reading all morning.']],  mk:['for','since','how long','all day','all morning','lately','recently'],
+  hint:'Вопрос «Как долго?», и действие тянется до сих пор (или только что закончилось и видны следы) — это Present Perfect Continuous.',
+  watch:['С ever / never — только Present Perfect: <i>Have you ever <b>flown</b>?</i> (не <s>been flying</s>)','How long? — процесс (PPC). How many? — результат (PP): <i>I’<b>ve been baking</b> all day. I’<b>ve baked</b> 40 cookies.</i>']}
+};
+const HERO={
+ ps:{s:'It <b>snowed</b> a lot last night.',ru:'Снег шёл ночью — это уже закончилось, время известно.',tip:'Одна вспышка в прошлом. Есть закрытое время: last night, yesterday, ago.'},
+ pc:{s:'It <b>was snowing</b> when I woke up.',ru:'Снег шёл в тот момент — процесс на фоне. Короткое событие (I woke up) — в Past Simple.',tip:'Длинная полоска огоньков в прошлом и вспышка посередине.'},
+ pp:{s:'Look! It <b>has snowed</b> — the whole street is white.',ru:'Снег выпал, и результат видно прямо сейчас. Когда именно — неважно.',tip:'Огонёк в прошлом соединён проводом с подарком «сейчас»: важен результат.'},
+ ppc:{s:'It <b>has been snowing</b> since morning.',ru:'Снег начал идти утром и идёт до сих пор.',tip:'Огоньки горят без перерыва от начала до «сейчас»: важен процесс и длительность.'}};
+const PAIRS=[
+ {a:'ps',b:'pc',q:'Past Simple или Past Continuous: целое событие или процесс?',
+  rows:[[['We <b>walked</b> home after the party.','весь путь от начала до конца'],['We <b>were walking</b> home when it started to snow.','были в середине пути']],
+   [['When Granny arrived, we <b>had</b> dinner.','она пришла, потом поужинали'],['When Granny arrived, we <b>were having</b> dinner.','ужин уже шёл']]],
+  tip:'Past Simple — законченный кадр. Past Continuous — отрезок, который был в процессе.'},
+ {a:'ps',b:'pp',q:'Past Simple или Present Perfect: закрытое время или связь с «сейчас»?',
+  rows:[[['I <b>lost</b> my mittens yesterday, but Mum found them.','было и прошло'],['I’<b>ve lost</b> my mittens. My hands are cold!','варежек нет сейчас']],
+   [['<b>Did</b> you <b>see</b> Anna this morning?','сейчас уже вечер'],['<b>Have</b> you <b>seen</b> Anna this morning?','утро ещё не кончилось']],
+   [['I <b>lived</b> in Oslo from 2015 to 2020.','там больше не живу'],['I’<b>ve lived</b> here since 2020.','живу и сейчас']]],
+  tip:'Видишь yesterday, last…, …ago, in 2020 или When…? — только Past Simple.'},
+ {a:'pp',b:'ppc',q:'Present Perfect или Present Perfect Continuous: результат или процесс?',
+  rows:[[['I’<b>ve baked</b> 30 cookies.','результат: сколько?'],['I’<b>ve been baking</b> all afternoon — look at my hands!','процесс и следы']],
+   [['How many times <b>have</b> you <b>fallen</b>?','сколько раз'],['How long <b>have</b> you <b>been skating</b>?','как долго']],
+   [['Somebody <b>has eaten</b> all the chocolates. The box is empty.','результат'],['Tom <b>has been eating</b> too many sweets lately.','процесс, повторяется']]],
+  tip:'How many / сколько раз — Present Perfect. How long / all day / since — Present Perfect Continuous.'},
+ {a:'pc',b:'ppc',q:'Past Continuous или Present Perfect Continuous: тогда или до сих пор?',
+  rows:[[['We <b>were waiting</b> for the bus for forty minutes yesterday.','ждали тогда, всё закончилось'],['We’<b>ve been waiting</b> for forty minutes! Where is it?','ждём до сих пор']],
+   [['I <b>was feeling</b> overwhelmed during last year’s exams.','тогда, в прошлом году'],['I’<b>ve been feeling</b> overwhelmed lately.','в последнее время, и сейчас тоже']]],
+  tip:'Past Continuous живёт целиком в прошлом. Present Perfect Continuous тянется до «сейчас».'}];
+const MARK=[
+ {w:'yesterday',ok:['ps'],why:'Закрытое время — Past Simple. <i>We <b>went</b> sledging yesterday.</i>'},
+ {w:'three days ago',ok:['ps'],why:'…ago — точка в прошлом, Past Simple.'},
+ {w:'at 8 pm yesterday',ok:['pc'],why:'Конкретный момент в прошлом: что происходило в этот момент? <i>I <b>was skating</b>.</i>'},
+ {w:'ever / never',ok:['pp'],why:'Опыт за жизнь — Present Perfect. <i>Have you ever <b>seen</b> the Northern Lights?</i>'},
+ {w:'How long…?',ok:['ppc','pp'],why:'Обычно Present Perfect Continuous. С глаголами состояния — Present Perfect: <i>How long have you <b>known</b> her?</i>'},
+ {w:'last winter',ok:['ps'],why:'last … — закрытое время, Past Simple.'},
+ {w:'while',ok:['pc'],why:'Два процесса одновременно — Past Continuous. <i>While I <b>was skating</b>, Dad <b>was taking</b> photos.</i>'},
+ {w:'already / yet',ok:['pp'],why:'Новость или проверка результата — Present Perfect. <i>Have you <b>bought</b> the presents yet?</i>'},
+ {w:'for the last two hours',ok:['ppc','pp'],why:'Длительность до сейчас — чаще всего Present Perfect Continuous. С know, have и т. п. — Present Perfect.'},
+ {w:'this time last year',ok:['pc'],why:'Момент в прошлом — Past Continuous. <i>This time last year I <b>was living</b> in Riga.</i>'},
+ {w:'so far',ok:['pp'],why:'«На данный момент» + сколько успели — Present Perfect. <i>I’ve <b>written</b> five cards so far.</i>'},
+ {w:'When…?',ok:['ps'],why:'Вопрос о точном времени — Past Simple. <i>When <b>did</b> you <b>arrive</b>?</i>'},
+ {w:'It’s the first time…',ok:['pp'],why:'После этой фразы — Present Perfect. <i>It’s the first time I’<b>ve skied</b>.</i>'},
+ {w:'lately / recently',ok:['ppc','pp'],why:'Подходят оба: <i>I’ve <b>been feeling</b> tired lately. I haven’t <b>seen</b> Tom recently.</i>'}];
+const VOC=[
+ {g:'key',w:'convey',ipa:'/kənˈveɪ/',ru:'передавать, выражать (мысль, чувство)',f:'convey(?:s|ed|ing)?',ex:'Grandma’s card <b>conveyed</b> so much love that I almost cried.',t:'ps'},
+ {g:'key',w:'significant',ipa:'/sɪɡˈnɪfɪkənt/',ru:'значительный, важный',f:'significant(?:ly)?',ex:'There <b>has been</b> a significant drop in temperature since Monday.',t:'pp'},
+ {g:'key',w:'crave',ipa:'/kreɪv/',ru:'очень хотеть, испытывать тягу',f:'crav(?:e|es|ed|ing)',ex:'I’<b>ve been craving</b> hot chocolate all day.',t:'ppc'},
+ {g:'key',w:'impact',ipa:'/ˈɪmpækt/',ru:'влияние; влиять',f:'impact(?:s|ed|ing)?',ex:'The snowstorm <b>had</b> a huge impact on our holiday plans.',t:'ps'},
+ {g:'key',w:'seek',fm:'sought, sought',ipa:'/siːk/',ru:'искать, стремиться к чему-то',f:'seek(?:s|ing)?|sought',ex:'We <b>were seeking</b> shelter from the snow when we found a tiny café.',t:'pc'},
+ {g:'key',w:'tranquillity',ipa:'/træŋˈkwɪləti/',ru:'спокойствие, умиротворение',f:'tranquill?ity',ex:'I’<b>ve never felt</b> such tranquillity as in the forest after a snowfall.',t:'pp'},
+ {g:'key',w:'inspire',ipa:'/ɪnˈspaɪə/',ru:'вдохновлять',f:'inspir(?:e|es|ed|ing)',ex:'The first snow <b>inspired</b> me to write a poem.',t:'ps'},
+ {g:'key',w:'enrich',ipa:'/ɪnˈrɪtʃ/',ru:'обогащать',f:'enrich(?:es|ed|ing)?',ex:'Learning English <b>has</b> really <b>enriched</b> my life.',t:'pp'},
+ {g:'key',w:'take action',ipa:'/ˌteɪk ˈækʃən/',ru:'действовать, принимать меры',f:'(?:take|takes|taking|taken|took) action',ex:'We <b>took action</b> as soon as the pipes froze.',t:'ps'},
+ {g:'feel',w:'overwhelmed',ipa:'/ˌəʊvəˈwelmd/',ru:'перегруженный, подавленный',f:'overwhelmed',ex:'I <b>was</b> totally overwhelmed by exams last December.',t:'ps'},
+ {g:'feel',w:'drained',ipa:'/dreɪnd/',ru:'выжатый, без сил',f:'drained',ex:'I’m drained — I’<b>ve been revising</b> since 8 a.m.',t:'ppc'},
+ {g:'feel',w:'thrilled',ipa:'/θrɪld/',ru:'в восторге',f:'thrilled',ex:'We <b>were</b> thrilled when it <b>snowed</b> on Christmas Eve.',t:'ps'},
+ {g:'feel',w:'fed up',ipa:'/ˌfed ˈʌp/',ru:'сытый по горло',f:'fed up',ex:'I’m fed up with this cold. It’<b>s been snowing</b> for a week!',t:'ppc'},
+ {g:'feel',w:'anxious',ipa:'/ˈæŋkʃəs/',ru:'тревожный, встревоженный',f:'anxious(?:ly)?',ex:'I <b>was feeling</b> anxious while I <b>was waiting</b> for my results.',t:'pc'},
+ {g:'feel',w:'laid-back',ipa:'/ˌleɪd ˈbæk/',ru:'спокойный, расслабленный',f:'laid[- ]back',ex:'My dad <b>has</b> always <b>been</b> laid-back about holidays.',t:'pp'},
+ {g:'feel',w:'thoughtful',ipa:'/ˈθɔːtfəl/',ru:'заботливый, внимательный',f:'thoughtful',ex:'It <b>was</b> so thoughtful of you to bring me soup.',t:'ps'},
+ {g:'feel',w:'supportive',ipa:'/səˈpɔːtɪv/',ru:'поддерживающий',f:'supportive',ex:'My friends <b>have been</b> really supportive during exam season.',t:'pp'},
+ {g:'feel',w:'awkward',ipa:'/ˈɔːkwəd/',ru:'неловкий',f:'awkward(?:ly)?',ex:'There <b>was</b> an awkward silence when I <b>opened</b> the wrong present.',t:'ps'},
+ {g:'feel',w:'left out',ipa:'/ˌleft ˈaʊt/',ru:'лишний, исключённый',f:'left out',ex:'I <b>felt</b> left out when my friends <b>were planning</b> the party without me.',t:'pc'},
+ {g:'feel',w:'on edge',ipa:'/ˌɒn ˈedʒ/',ru:'на нервах',f:'on edge',ex:'Everyone <b>has been</b> on edge since the exam timetable came out.',t:'pp'},
+ {g:'feel',w:'overthink',ipa:'/ˌəʊvəˈθɪŋk/',ru:'накручивать себя, слишком много думать',f:'overthink(?:s|ing)?|overthought',ex:'You’<b>ve been overthinking</b> that message all evening!',t:'ppc'},
+ {g:'feel',w:'be hard on yourself',ipa:'/bi ˈhɑːd ɒn jəˌself/',ru:'быть слишком строгим к себе',f:'hard on (?:myself|yourself|himself|herself|ourselves|yourselves|themselves)',ex:'Don’t be so hard on yourself — you’<b>ve done</b> your best.',t:'pp'},
+ {g:'feel',w:'lose your temper',ipa:'/ˌluːz jə ˈtempə/',ru:'выйти из себя',f:'(?:lose|loses|losing|lost) (?:my|your|his|her|our|their) temper',ex:'I <b>lost my temper</b> when my brother <b>ate</b> the last gingerbread man.',t:'ps'},
+ {g:'food',w:'mouth-watering',ipa:'/ˈmaʊθ ˌwɔːtərɪŋ/',ru:'аппетитный, вызывающий слюнки',f:'mouth[- ]watering',ex:'Mum <b>has</b> just <b>baked</b> a mouth-watering apple pie.',t:'pp'},
+ {g:'food',w:'flavourful',ipa:'/ˈfleɪvəfəl/',ru:'насыщенный по вкусу',f:'flavou?rful',ex:'The soup Grandma <b>made</b> last night <b>was</b> so flavourful.',t:'ps'},
+ {g:'food',w:'bland',ipa:'/blænd/',ru:'пресный, безвкусный',f:'bland',ex:'The porridge <b>was</b> bland, so I <b>added</b> some cinnamon.',t:'ps'},
+ {g:'food',w:'spicy',ipa:'/ˈspaɪsi/',ru:'острый, пряный',f:'spic(?:y|ier|iest)',ex:'I’<b>ve</b> never <b>tried</b> such spicy gingerbread!',t:'pp'},
+ {g:'food',w:'creamy',ipa:'/ˈkriːmi/',ru:'сливочный, кремовый',f:'cream(?:y|ier|iest)',ex:'This is the creamiest hot chocolate I’<b>ve</b> ever <b>had</b>.',t:'pp'},
+ {g:'food',w:'crispy',ipa:'/ˈkrɪspi/',ru:'хрустящий',f:'crisp(?:y|ier|iest)',ex:'The potatoes <b>were</b> crispy outside and soft inside.',t:'ps'},
+ {g:'food',w:'filling',ipa:'/ˈfɪlɪŋ/',ru:'сытный',f:'filling',ex:'The stew <b>was</b> so filling that I <b>skipped</b> dinner.',t:'ps'},
+ {g:'food',w:'juicy',ipa:'/ˈdʒuːsi/',ru:'сочный',f:'juic(?:y|ier|iest)',ex:'The tangerines we <b>bought</b> yesterday are really juicy.',t:'ps'},
+ {g:'food',w:'bake',ipa:'/beɪk/',ru:'печь, запекать',f:'bak(?:e|es|ed|ing)',ex:'We’<b>ve been baking</b> cookies all afternoon.',t:'ppc'},
+ {g:'food',w:'stir',ipa:'/stɜː/',ru:'перемешивать',f:'stir(?:s|red|ring)?',ex:'I <b>was stirring</b> the cocoa when the doorbell <b>rang</b>.',t:'pc'},
+ {g:'food',w:'overcooked',ipa:'/ˌəʊvəˈkʊkt/',ru:'пережаренный, переваренный',f:'overcooked',ex:'The turkey <b>was</b> overcooked because we <b>forgot</b> about it.',t:'ps'},
+ {g:'food',w:'soggy',ipa:'/ˈsɒɡi/',ru:'размокший',f:'soggy',ex:'The fries <b>got</b> soggy while we <b>were chatting</b>.',t:'pc'},
+ {g:'food',w:'grab a bite',ipa:'/ˌɡræb ə ˈbaɪt/',ru:'быстро перекусить',f:'(?:grab|grabs|grabbed|grabbing) a bite',ex:'We <b>grabbed a bite</b> at the Christmas market after skating.',t:'ps'},
+ {g:'food',w:'order in',ipa:'/ˌɔːdər ˈɪn/',ru:'заказать еду с доставкой',f:'order(?:s|ed|ing)? in',ex:'We’<b>ve ordered in</b> three times this week — nobody wants to cook!',t:'pp'},
+ {g:'drink',w:'decaf',ipa:'/ˈdiːkæf/',ru:'без кофеина',f:'decaf',ex:'I’<b>ve switched</b> to decaf because I couldn’t sleep.',t:'pp'},
+ {g:'drink',w:'foam',ipa:'/fəʊm/',ru:'пенка',f:'foam',ex:'The barista <b>drew</b> a snowflake in the foam.',t:'ps'},
+ {g:'drink',w:'syrup',ipa:'/ˈsɪrəp/',ru:'сироп',f:'syrups?',ex:'I <b>added</b> gingerbread syrup to my latte.',t:'ps'},
+ {g:'drink',w:'oat milk',ipa:'/ˈəʊt mɪlk/',ru:'овсяное молоко',f:'oat milk',ex:'<b>Have</b> you ever <b>tried</b> cocoa with oat milk?',t:'pp'},
+ {g:'drink',w:'lukewarm',ipa:'/ˌluːkˈwɔːm/',ru:'чуть тёплый',f:'lukewarm',ex:'My tea <b>went</b> lukewarm while I <b>was revising</b>.',t:'pc'},
+ {g:'drink',w:'sip',ipa:'/sɪp/',ru:'потягивать, пить маленькими глотками',f:'sip(?:s|ped|ping)?',ex:'We <b>were sipping</b> cocoa by the fire when the lights <b>went</b> out.',t:'pc'},
+ {g:'drink',w:'brew',ipa:'/bruː/',ru:'заваривать, варить',f:'brew(?:s|ed|ing)?',ex:'I’<b>ve</b> just <b>brewed</b> some ginger tea — want a cup?',t:'pp'},
+ {g:'drink',w:'smooth',ipa:'/smuːð/',ru:'мягкий по вкусу',f:'smooth',ex:'This latte is so smooth! What <b>did</b> you <b>put</b> in it?',t:'ps'},
+ {g:'drink',w:'aftertaste',ipa:'/ˈɑːftəteɪst/',ru:'послевкусие',f:'aftertaste',ex:'The cinnamon tea <b>left</b> a sweet aftertaste.',t:'ps'},
+ {g:'drink',w:'go easy on the syrup',ipa:'/ˌɡəʊ ˈiːzi ɒn ðə ˈsɪrəp/',ru:'добавить поменьше сиропа',f:'(?:go|goes|went|going) easy on',ex:'I <b>asked</b> the barista to go easy on the syrup.',t:'ps'},
+ {g:'drink',w:'treat yourself to',ipa:'/ˈtriːt jəˌself tə/',ru:'побаловать себя',f:'(?:treat|treats|treated|treating) (?:myself|yourself|himself|herself|ourselves|yourselves|themselves)(?: to)?',ex:'After the exam I <b>treated myself</b> to a huge hot chocolate.',t:'ps'},
+ {g:'drink',w:'run on coffee',ipa:'/ˌrʌn ɒn ˈkɒfi/',ru:'жить на кофе, держаться на кофе',f:'(?:run|runs|ran|running) on (?:coffee|cocoa|caffeine|tea)',ex:'I’<b>ve been running on coffee</b> all week because of exams.',t:'ppc'},
+ {g:'drink',w:'cut down on caffeine',ipa:'/ˌkʌt ˈdaʊn ɒn ˈkæfiːn/',ru:'сократить кофеин',f:'(?:cut|cuts|cutting) down on',ex:'I’<b>ve cut down on</b> caffeine since November.',t:'pp'},
+ {g:'study',w:'focus',ipa:'/ˈfəʊkəs/',ru:'сосредоточиться',f:'focus(?:es|ed|ing|sed|sing)?',ex:'I couldn’t focus because the neighbours <b>were singing</b> carols.',t:'pc'},
+ {g:'study',w:'distracted',ipa:'/dɪˈstræktɪd/',ru:'отвлечённый',f:'distracted',ex:'I <b>got</b> distracted by the snow and <b>forgot</b> about my essay.',t:'ps'},
+ {g:'study',w:'productive',ipa:'/prəˈdʌktɪv/',ru:'продуктивный',f:'productive',ex:'I’<b>ve been</b> really productive today: three assignments done!',t:'pp'},
+ {g:'study',w:'procrastinate',ipa:'/prəˈkræstɪneɪt/',ru:'прокрастинировать, тянуть',f:'procrastinat(?:e|es|ed|ing)',ex:'Stop procrastinating! You’<b>ve been scrolling</b> for an hour.',t:'ppc'},
+ {g:'study',w:'deadline',ipa:'/ˈdedlaɪn/',ru:'дедлайн, срок',f:'deadlines?',ex:'The deadline <b>was</b> yesterday, and I <b>finished</b> just in time.',t:'ps'},
+ {g:'study',w:'workload',ipa:'/ˈwɜːkləʊd/',ru:'учебная или рабочая нагрузка',f:'workloads?',ex:'My workload <b>has grown</b> a lot since the winter term started.',t:'pp'},
+ {g:'study',w:'revise',ipa:'/rɪˈvaɪz/',ru:'повторять материал',f:'revis(?:e|es|ed|ing)|revision',ex:'I <b>was revising</b> for my history test at 10 p.m. last night.',t:'pc'},
+ {g:'study',w:'prioritise',ipa:'/praɪˈɒrətaɪz/',ru:'расставлять приоритеты',f:'prioriti[sz](?:e|es|ed|ing)',ex:'I’<b>ve</b> finally <b>prioritised</b> my tasks for the holidays.',t:'pp'},
+ {g:'study',w:'routine',ipa:'/ruːˈtiːn/',ru:'режим, распорядок',f:'routines?',ex:'Last winter I <b>had</b> a strict morning routine.',t:'ps'},
+ {g:'study',w:'demanding',ipa:'/dɪˈmɑːndɪŋ/',ru:'требующий много сил',f:'demanding',ex:'This term <b>has been</b> really demanding.',t:'pp'},
+ {g:'study',w:'fall behind',ipa:'/ˌfɔːl bɪˈhaɪnd/',ru:'отставать, не успевать',f:'(?:fall|falls|falling|fell|fallen) behind',ex:'I <b>fell behind</b> when I <b>was</b> ill in December.',t:'ps'},
+ {g:'study',w:'catch up on',ipa:'/ˌkætʃ ˈʌp ɒn/',ru:'наверстать',f:'(?:catch|catches|catching|caught) up(?: on)?',ex:'I’<b>ve been catching up on</b> my reading all weekend.',t:'ppc'},
+ {g:'study',w:'put off',ipa:'/ˌpʊt ˈɒf/',ru:'откладывать',f:'(?:put|puts|putting) (?:[a-z]+ ){0,2}off',ex:'I <b>put off</b> my project until the last minute again.',t:'ps'},
+ {g:'study',w:'pull an all-nighter',ipa:'/ˌpʊl ən ˌɔːlˈnaɪtə/',ru:'не спать всю ночь (за учёбой)',f:'(?:pull|pulls|pulled|pulling) an all[- ]nighter',ex:'<b>Have</b> you ever <b>pulled an all-nighter</b> before an exam?',t:'pp'},
+ {g:'study',w:'lose track of time',ipa:'/ˌluːz ˌtræk əv ˈtaɪm/',ru:'потерять счёт времени',f:'(?:lose|loses|losing|lost) track of time',ex:'We <b>were skating</b> and completely <b>lost track of time</b>.',t:'pc'}];
+const GROUPS=[['key','Ключевые слова'],['feel','Характер и чувства'],['food','Еда'],['drink','Напитки'],['study','Учёба'],['all','Все слова']];
+const GTOPIC={feel:1,food:4,drink:5,study:6};
+const WHICH=[
+ {s:'Look! Mum <b>has baked</b> a mouth-watering cake.',ok:['pp'],why:'Результат виден сейчас — Present Perfect.'},
+ {s:'I’<b>ve been craving</b> hot chocolate all day.',ok:['ppc'],why:'have been + V-ing, all day: желание тянется до сих пор.'},
+ {s:'I <b>was revising</b> when the lights went out.',ok:['pc'],why:'was + V-ing: процесс в момент, когда погас свет.'},
+ {s:'We <b>grabbed a bite</b> at the Christmas market last Saturday.',ok:['ps'],why:'V2 + last Saturday — закрытое время.'},
+ {s:'I’<b>ve never felt</b> such tranquillity.',ok:['pp'],why:'never — опыт за жизнь, have + V3.'},
+ {s:'We <b>were sipping</b> cocoa while Dad <b>was decorating</b> the tree.',ok:['pc'],why:'Два процесса одновременно, while.'},
+ {s:'I’m drained! I’<b>ve been catching up on</b> assignments since breakfast.',ok:['ppc'],why:'Процесс с утра до сих пор, видны последствия — have been + V-ing.'},
+ {s:'The first snow <b>inspired</b> me to write a song last year.',ok:['ps'],why:'V-ed + last year — Past Simple.'}];
+const CHOOSE=[
+ {s:'We ___ a bite at the Christmas market last Saturday.',o:['grabbed','have grabbed'],a:0,h:'Посмотри на last Saturday.',w:'last Saturday — закрытое время, поэтому Past Simple.'},
+ {s:'Have you ___ your assignments yet?',o:['caught up on','been catching up on'],a:0,h:'yet — проверяем результат.',w:'yet спрашивает о результате — Present Perfect Simple.'},
+ {s:'When the lights went out, I ___ for my history test.',o:['revised','was revising'],a:1,h:'Что уже происходило, когда погас свет?',w:'Повторение шло, его прервало короткое событие — Past Continuous.'},
+ {s:'I ___ Lisa since we were six — she’s always so supportive.',o:['have been knowing','have known'],a:1,h:'know — глагол состояния.',w:'know не бывает в Continuous — Present Perfect.'},
+ {s:'You look drained! How long ___ for this exam?',o:['have you been revising','did you revise'],a:0,h:'Человек всё ещё готовится.',w:'How long + процесс до сих пор — Present Perfect Continuous.'},
+ {s:'Have you ever ___ an all-nighter?',o:['pulled','been pulling'],a:0,h:'ever',w:'ever — опыт за жизнь, только Present Perfect Simple.'},
+ {s:'Last winter we ___ to a café every Sunday to treat ourselves to cocoa.',o:['went','were going'],a:0,h:'every Sunday — это повторение.',w:'Повторяющиеся действия в прошлом — Past Simple, не Past Continuous.'},
+ {s:'I ___ all morning, and I still haven’t finished the first chapter!',o:['revised','have been revising'],a:1,h:'still haven’t finished',w:'Процесс тянется до сих пор — Present Perfect Continuous.'},
+ {s:'It’s the first time I ___ such a mouth-watering cake!',o:['see','saw','have seen'],a:2,h:'It’s the first time…',w:'После It’s the first time… — Present Perfect.'},
+ {s:'While Mum was stirring the cocoa, Dad ___ the lights.',o:['was hanging','has hung'],a:0,h:'while — два процесса одновременно.',w:'Два действия шли одновременно — оба в Past Continuous.'},
+ {s:'“I’ve overcooked the turkey!” “Oh no! How ___?”',o:['did it happen','has it happened'],a:0,h:'Новость уже прозвучала, теперь — подробности.',w:'Подробности о новости — Past Simple.'},
+ {s:'I ___ three assignments so far — I feel so productive!',o:['was finishing','have finished'],a:1,h:'so far + сколько штук',w:'so far и количество — Present Perfect.'},
+ {s:'The snowstorm ___ a huge impact on our trip last January.',o:['had','has had'],a:0,h:'last January',w:'last January — закрытое время — Past Simple.'},
+ {s:'Your kitchen smells mouth-watering! What ___?',o:['have you been baking','did you bake'],a:0,h:'Запах — след недавнего действия.',w:'Следы недавнего процесса — Present Perfect Continuous.'}];
+const OPEN=[
+ {s:'You look drained. How long {0} (you / revise)?',a:[['have you been revising']],f:'You look drained. How long have you been revising?',h:'How long + ты всё ещё занимаешься.',w:'Процесс до сих пор — Present Perfect Continuous.'},
+ {s:'I {0} (lose) track of time. Is it really midnight?',a:[['have lost']],f:'I’ve lost track of time. Is it really midnight?',h:'Результат сейчас: не понимаю, который час.',w:'Результат сейчас — Present Perfect.'},
+ {s:'Nobody wanted to cook yesterday, so we {0} (order) in.',a:[['ordered']],f:'Nobody wanted to cook yesterday, so we ordered in.',h:'yesterday',w:'Закрытое время — Past Simple.'},
+ {s:'At ten o’clock last night I {0} (sip) cocoa by the fire.',a:[['was sipping']],f:'At ten o’clock last night I was sipping cocoa by the fire.',h:'Конкретный момент в прошлом.',w:'Процесс в момент прошлого — Past Continuous. Не забудь удвоить p: sipping.'},
+ {s:'Ben is drained and his eyes are red. He {0} (revise) all night.',a:[['has been revising']],f:'Ben is drained and his eyes are red. He’s been revising all night.',h:'Видны следы.',w:'Следы недавнего процесса — Present Perfect Continuous.'},
+ {s:'I {0} (not / prioritise) my tasks yet, so I feel overwhelmed.',a:[['have not prioritised','have not prioritized']],f:'I haven’t prioritised my tasks yet, so I feel overwhelmed.',h:'yet',w:'yet в отрицании — Present Perfect.'},
+ {s:'It {0} (snow) when we {1} (grab) a bite at the market.',a:[['was snowing'],['grabbed']],f:'It was snowing when we grabbed a bite at the market.',h:'Фон и короткое событие.',w:'Фон — Past Continuous, короткое событие — Past Simple: grab → grabbed.'},
+ {s:'{0} (you / ever / crave) something sweet at midnight?',a:[['have you ever craved']],f:'Have you ever craved something sweet at midnight?',h:'ever',w:'Опыт за жизнь — Present Perfect.'},
+ {s:'Grandpa {0} (take) action when the pipes froze last week.',a:[['took']],f:'Grandpa took action when the pipes froze last week.',h:'last week; take — неправильный.',w:'Закрытое время — Past Simple: take → took.'},
+ {s:'We {0} (bake) cookies for three hours, and the flat smells mouth-watering!',a:[['have been baking']],f:'We’ve been baking cookies for three hours, and the flat smells mouth-watering!',h:'for three hours + запах чувствуется сейчас.',w:'Длительность до сейчас и следы — Present Perfect Continuous.'},
+ {s:'How many assignments {0} (you / finish) today?',a:[['have you finished']],f:'How many assignments have you finished today?',h:'How many + today',w:'Сколько штук, день ещё не закончился — Present Perfect.'},
+ {s:'I {0} (stir) the cocoa when I {1} (see) a fox in the garden.',a:[['was stirring'],['saw']],f:'I was stirring the cocoa when I saw a fox in the garden.',h:'Длинное действие и короткое, которое его прервало.',w:'Процесс — Past Continuous (stirring — удвой r), короткое событие — Past Simple.'}];
+const ERR=[
+ {s:'I <u>have treated</u> myself to a huge hot chocolate yesterday.',ok:false,fix:'I <b>treated</b> myself to a huge hot chocolate yesterday.',w:'yesterday — закрытое время, только Past Simple.'},
+ {s:'Kate is drained because she <u>has been revising</u> all day.',ok:true,fix:'Kate is drained because she has been revising all day.',w:'Процесс весь день, видны последствия — всё верно.'},
+ {s:'When I was a child, I <u>was baking</u> gingerbread with Grandma every December.',ok:false,fix:'When I was a child, I <b>baked</b> gingerbread with Grandma every December.',w:'Повторяющееся действие в прошлом — Past Simple.'},
+ {s:'Have you ever <u>been feeling</u> such tranquillity?',ok:false,fix:'Have you ever <b>felt</b> such tranquillity?',w:'С ever — Present Perfect Simple, не Continuous.'},
+ {s:'It <u>has stopped</u> snowing, so we can grab a bite at the market now.',ok:true,fix:'It has stopped snowing, so we can grab a bite at the market now.',w:'Результат сейчас — всё верно.'},
+ {s:'I <u>have been knowing</u> about the deadline for weeks.',ok:false,fix:'I <b>have known</b> about the deadline for weeks.',w:'know — глагол состояния, без Continuous.'},
+ {s:'What <u>were you doing</u> when you lost your temper?',ok:true,fix:'What were you doing when you lost your temper?',w:'Процесс в момент, когда ты вышел(а) из себя — всё верно.'},
+ {s:'Look! Somebody <u>has been eating</u> all the crispy cookies — the jar is empty.',ok:false,fix:'Look! Somebody <b>has eaten</b> all the crispy cookies — the jar is empty.',w:'Важен результат (банка пустая) — Present Perfect Simple.'},
+ {s:'Which film <u>has inspired</u> you most when you were a child?',ok:false,fix:'Which film <b>inspired</b> you most when you were a child?',w:'when you were a child — закрытый период в прошлом — Past Simple.'},
+ {s:'My workload <u>has grown</u> a lot since September.',ok:true,fix:'My workload has grown a lot since September.',w:'since September и до сих пор — Present Perfect, всё верно.'}];
+const LETTER=[['Dear Mia,'],
+ ['Thanks for your card! You asked about my winter break, so here’s the news. I ',['have been','was being','have being'],' really productive this week: I ',['have already caught up on','already was catching up on','already catch up on'],' all my assignments! I ',['have been running','ran','run'],' on cocoa instead of coffee since Monday, and I feel great.'],
+ ['Yesterday was amazing. In the morning we ',['went','have gone','were going'],' to the ice rink in the park. While I ',['was skating','have been skating','have skated'],', I ',['saw','was seeing','have seen'],' Leo from our class. He ',['was sipping','has sipped','has been sipping'],' creamy hot chocolate by the rink. Then something funny ',['happened','was happening','has happened'],': Leo slipped, and his hot chocolate flew all over the ice! It’s the funniest thing I ',['have ever seen','was ever seeing','had ever been seeing'],'!'],
+ ['Right now I’m in a cosy café near my house. I ',['have been sitting','sat','was sitting'],' here for an hour, just enjoying the tranquillity. The snow outside really inspires me. Oh, and I’ve just finished your present — I hope it conveys how much I miss you!'],
+ ['Love,<br>Alisa']];
+const LWHY=['this week ещё не закончилась — Present Perfect.','already — результат к настоящему моменту — Present Perfect.','since Monday, и до сих пор — Present Perfect Continuous (run on cocoa — «держаться на какао»).','yesterday morning — закрытое время — Past Simple.','while: процесс, на фоне которого что-то произошло — Past Continuous.','Короткое событие на фоне процесса — Past Simple.','Что происходило в тот момент (фон) — Past Continuous.','Событие в цепочке рассказа — Past Simple.','Превосходная степень + ever: the funniest thing I’ve ever seen — Present Perfect.','for an hour + сижу до сих пор — Present Perfect Continuous.'];
+const QS=[
+ {t:'ps',q:'What did you do last New Year’s Eve? Did anything inspire you?',st:'Last New Year’s Eve I… / We grabbed a bite at… / Something that inspired me was…',u:['inspire','thrilled','grab a bite','treat yourself to']},
+ {t:'pc',q:'What were you doing at midnight on the 31st of December? How were you feeling?',st:'At midnight I was… / I was feeling thrilled (anxious, laid-back) because…',u:['thrilled','anxious','sip','laid-back']},
+ {t:'pp',q:'What is the most mouth-watering winter dish you’ve ever tried?',st:'The most mouth-watering dish I’ve ever tried is… It was so creamy (spicy, filling)…',u:['mouth-watering','creamy','spicy','filling','flavourful']},
+ {t:'ppc',q:'What have you been craving lately? Food, a drink, or maybe some tranquillity?',st:'Lately I’ve been craving… because I’ve been…',u:['crave','tranquillity','run on coffee','drained']},
+ {t:'ps',q:'Think of a time you fell behind with your studies. What did you do?',st:'Last term I fell behind because… So I took action: I…',u:['fall behind','take action','prioritise','catch up on']},
+ {t:'pc',q:'Remember a day when you lost track of time. What were you doing?',st:'I was… and I completely lost track of time. / I was so focused that…',u:['lose track of time','focus','distracted','procrastinate']},
+ {t:'pp',q:'Who has had a significant impact on your life? How have they inspired you?',st:'… has had a significant impact on me. They’ve inspired me to… / They’ve enriched my life by…',u:['significant','impact','inspire','enrich','supportive']},
+ {t:'ppc',q:'What have you been doing lately to stay calm and productive?',st:'Lately I’ve been… I’ve also been seeking tranquillity by… I’ve stopped being so hard on myself.',u:['seek','tranquillity','productive','routine','be hard on yourself']}];
+const PIC={
+ y:{q:'Look at the picture. What was happening yesterday at five o’clock?',ru:'Говори в Past Continuous: <i>It was… / The children were… / Mum was…</i>',
+  it:[{t:'pc',k:'the snow',say:'Yesterday at five o’clock it was snowing.',re:/\b(was|were)\s+(snowing|falling)\b/},
+   {t:'pc',k:'the children',say:'Two children were building a snowman.',re:/\b(were|was)\s+(building|making|rolling|playing)\b/},
+   {t:'pc',k:'Mum',say:'Mum was carrying a box of Christmas lights.',re:/\b(was|were)\s+(carrying|holding|bringing|taking)\b/},
+   {t:'pc',k:'the cat',say:'A cat was sitting on the roof.',re:/\b(was|were)\s+(sitting|sleeping|lying|watching)\b/}]},
+ n:{q:'Now look at the same garden today. What has changed? Why is Tim so tired?',ru:'Изменения — Present Perfect: <i>It has stopped… / Someone has…</i> Следы — Present Perfect Continuous: <i>Tim has been…</i>',
+  it:[{t:'pp',k:'the snow',say:'It has stopped snowing.',re:/\b(has|'s)\s+(just\s+)?stopped\b/},
+   {t:'pp',k:'the snowman',say:'The children have finished the snowman. It has got a hat and a carrot nose.',re:/\b(have|'ve|has|'s)\s+(just\s+|already\s+)?(finished|built|made|got)\b/},
+   {t:'pp',k:'the tree',say:'Someone has decorated the tree.',re:/\b(have|'ve|has|'s)\s+(just\s+|already\s+)?(decorated|put|hung)\b/},
+   {t:'pp',k:'the cat',say:'The cat has gone.',re:/\b(has|'s)\s+(gone|left|disappeared|run\s+away|jumped)\b/},
+   {t:'ppc',k:'Tim',say:'Tim has been sledging for hours, so he’s drained and he’s craving hot chocolate.',re:/\b(has|'s|have|'ve)\s+been\s+(sledging|sledding|sliding|running|playing|riding|tobogganing|climbing)\b/}]}};
+const STORY={
+ where:['in a cosy café on a snowy evening','at a busy Christmas market','on a train in a snowstorm','in Grandma’s kitchen','at the ice rink','in a quiet forest at night'],
+ boom:['the lights suddenly went out','a stranger asked you for help','you got a message that changed everything','the ice started to crack','you found a mysterious present','you spilt hot chocolate on someone'],
+ since:['What has changed since then?','What have you been doing since then?','How has it impacted your life?','What have you learnt from it?'],
+ use:['convey','significant','crave','impact','seek','tranquillity','inspire','enrich','take action'],
+ model:'It was a snowy evening, and I was sipping hot chocolate in a cosy café. I was seeking a bit of tranquillity after a demanding week. Suddenly the lights went out! A little girl started to cry, so I took action: I switched on my phone torch and told her a story. Since then I have felt much more confident, and I have been reading stories to my little cousins every weekend. That evening has really inspired me.'};
+const strip=h=>String(h).replace(/<br\s*\/?>/gi,' ').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
+function letterText(){return LETTER.map(p=>p.map(x=>Array.isArray(x)?x[0]:x).join('')).map(strip).join(' ')}
+function speakables(){
+ const out=[];const add=(t,k)=>{t=strip(t);if(t&&!out.some(x=>x[0]===t))out.push([t,k])};
+ ORDER.forEach(t=>{add(HERO[t].s,'phrase');T[t].uses.forEach(u=>add(u[1],'phrase'))});
+ PAIRS.forEach(p=>p.rows.forEach(r=>r.forEach(c=>add(c[0],'phrase'))));
+ WHICH.forEach(x=>add(x.s,'phrase'));
+ CHOOSE.forEach(x=>add(x.s.replace('___',x.o[x.a]),'phrase'));
+ OPEN.forEach(x=>add(x.f,'phrase'));ERR.forEach(x=>add(x.fix,'phrase'));
+ add(letterText(),'text');
+ QS.forEach(x=>add(x.q,'question'));
+ ['y','n'].forEach(k=>{add(PIC[k].q,'question');PIC[k].it.forEach(i=>add(i.say,'phrase'))});
+ add(STORY.model,'text');
+ VOC.forEach(v=>{add(v.w,'word');add(v.ex,'phrase')});
+ return out;
+}
+</script>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const IC={
+ spk:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.6 8.6 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+ mic:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4M9 21h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+ r:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ l:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ flake:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 2 3-2M9 20l3-2 3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+ clock:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 9v4l3 2M9 2h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+ bulb:'<svg viewBox="0 0 20 30" aria-hidden="true"><rect x="6.5" y="0" width="7" height="8" rx="1.6" fill="#7d8db4"/><path d="M10 6.5c5.2 0 7.5 6.5 7.5 11.5a7.5 7.5 0 0 1-15 0C2.5 13 4.8 6.5 10 6.5z" fill="currentColor"/><path d="M6.5 15c.4-2.4 1.4-4.3 2.8-5" stroke="#fff" stroke-opacity=".55" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>',
+ gift:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="9.5" width="17" height="11.5" rx="2" fill="var(--ppc)"/><rect x="2.5" y="6.5" width="19" height="4" rx="1.5" fill="#ffc0d6"/><rect x="10.6" y="6.5" width="2.8" height="14.5" fill="var(--gold)"/><path d="M12 6.4C10 2.6 5.8 2.8 6.6 5.2 7.2 6.8 10.6 6.6 12 6.4zm0 0c2-3.8 6.2-3.6 5.4-1.2-.6 1.6-4 1.4-5.4 1.2z" fill="none" stroke="var(--gold)" stroke-width="1.7"/></svg>'};
+
+/* ---------- state ---------- */
+const KEY='winter-tenses-v1';const S={g:0,best:{},got:{}};
+try{const r=JSON.parse(localStorage.getItem(KEY)||'{}');if(r&&typeof r==='object'){S.g=+r.g||0;S.best=r.best||{};S.got=r.got||{}}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const hud=()=>{$('#gifts').textContent=S.g};
+function gift(n,el){S.g+=n;save();hud();try{const r=(el||$('#gifts')).getBoundingClientRect();const p=document.createElement('span');p.className='pop';p.textContent='+'+n;p.style.left=(r.left+r.width/2-12)+'px';p.style.top=(r.top-6)+'px';document.body.appendChild(p);setTimeout(()=>p.remove(),950)}catch(e){}}
+function best(id,sc,n){if(!S.best[id]||S.best[id][0]<sc)S.best[id]=[sc,n];save();ptabs()}
+
+/* ---------- voice: "our" voice (voice.js, Sonia clips) or the browser's British voice ---------- */
+let gbV=null;
+function pickV(){try{const vs=speechSynthesis.getVoices()||[];const gb=vs.filter(v=>/en[-_]GB/i.test(v.lang));gbV=gb.find(v=>/(sonia|libby|maisie|natural|online|neural)/i.test(v.name))||gb.find(v=>/google/i.test(v.name))||gb[0]||vs.find(v=>/^en/i.test(v.lang))||null}catch(e){}}
+if('speechSynthesis' in window){pickV();try{speechSynthesis.addEventListener('voiceschanged',pickV)}catch(e){}}
+function speak(t){t=strip(t);if(window.VOICE&&typeof VOICE.speak==='function'){try{VOICE.speak(t);return}catch(e){}}
+ try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);if(gbV)u.voice=gbV;u.lang=gbV?gbV.lang:'en-GB';u.rate=.88;speechSynthesis.speak(u)}catch(e){}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)speak(b.dataset.say)});
+const say=(t,cls='')=>`<button class="btn spk ${cls}" data-say="${esc(strip(t))}" aria-label="Послушать">${IC.spk}</button>`;
+
+/* ---------- vocabulary: highlight + translation tip ---------- */
+const VRE=new RegExp("\\b(?:"+VOC.map(v=>'('+v.f+')').join('|')+")\\b","gi");
+const VRX=VOC.map(v=>new RegExp('\\b(?:'+v.f+')\\b','i'));
+function vmark(h){return String(h).split(/(<[^>]+>)/).map(p=>p.charAt(0)==='<'?p:p.replace(VRE,(m,...g)=>{let i=-1;for(let k=0;k<VOC.length;k++)if(g[k]!==undefined){i=k;break}return i<0?m:`<span class="vw" tabindex="0" role="button" data-v="${i}">${m}</span>`})).join('')}
+const tip=document.createElement('div');tip.className='vtip';tip.hidden=true;tip.setAttribute('role','tooltip');document.body.appendChild(tip);
+function showTip(el){const v=VOC[+el.dataset.v];if(!v)return;tip.innerHTML=`<b>${esc(v.w)}</b> <span>${esc(v.ipa)}</span><br>${esc(v.ru)}`;tip.hidden=false;const r=el.getBoundingClientRect(),tw=Math.min(300,innerWidth-16);tip.style.maxWidth=tw+'px';tip.style.left=Math.max(8,Math.min(innerWidth-tw-8,r.left))+'px';const top=r.bottom+8;tip.style.top=(top+70>innerHeight?r.top-78:top)+'px'}
+document.addEventListener('click',e=>{const w=e.target.closest('.vw');if(w){showTip(w);return}if(!e.target.closest('.vtip'))tip.hidden=true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')tip.hidden=true;else if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('vw')){e.preventDefault();showTip(e.target)}});
+window.addEventListener('scroll',()=>{tip.hidden=true},{passive:true});
+function vchips(root,key){const chips=[...root.querySelectorAll('.vch')];
+ const mark=c=>{if(c.classList.contains('on'))return;c.classList.add('on');c.setAttribute('aria-pressed','true');const k=key+c.dataset.vi;if(!S.got[k]){S.got[k]=1;gift(1,c)}};
+ chips.forEach(c=>c.onclick=()=>mark(c));
+ return text=>{const low=String(text).replace(/[’‘]/g,"'");chips.forEach(c=>{if(VRX[+c.dataset.vi].test(low))mark(c)})}}
+const vchipHtml=(list,label)=>{const ids=list.map(w=>VOC.findIndex(v=>v.w===w)).filter(i=>i>=0);return `<p style="font-weight:800;margin:12px 0 4px">${label}</p><div class="chks">${ids.map(i=>`<button class="chk vch" data-vi="${i}" aria-pressed="false">${esc(VOC[i].w)}<small>${esc(VOC[i].ru)}</small></button>`).join('')}</div>`};
+
+/* ---------- snow ---------- */
+(function(){const sn=$('#snow');let h='';for(let i=0;i<46;i++){const s=(1.5+Math.random()*3.5).toFixed(1);h+=`<i style="left:${(Math.random()*100).toFixed(1)}%;width:${s}px;height:${s}px;animation-duration:${(7+Math.random()*9).toFixed(1)}s;animation-delay:-${(Math.random()*16).toFixed(1)}s;opacity:${(.35+Math.random()*.55).toFixed(2)}"></i>`}sn.innerHTML=h})();
+
+/* ---------- garland ---------- */
+const PAT={ps:{on:[4],burst:4,lab:[[4,'last night',0]]},
+ pc:{on:[2,3,4,5,6,7],burst:5,span:[2,7,'was snowing'],lab:[[5,'I woke up',1]]},
+ pp:{on:[5],link:5,lab:[[5,'when? — неважно',0]],now:'result now'},
+ ppc:{on:[6,7,8,9,10,11],link:6,span:[6,11.6,'since morning'],now:'still going'}};
+let GT='ps';
+function drawG(){
+ const s=$('#gar');const W=s.clientWidth||900,H=s.clientHeight||300,sm=W<560;
+ const hy=22,sag=H*(sm?.26:.3),axY=H-(sm?50:58),nowX=W*.76,R=Math.max(6,Math.min(11,W/85));
+ const c=`var(--${GT})`,p=PAT[GT];const hooks=[0,.25,.5,.75,1].map(f=>f*W);
+ let wire='',B=[];
+ for(let i=0;i<4;i++){const x0=hooks[i],x1=hooks[i+1],xm=(x0+x1)/2,cy=hy+sag*2;wire+=`M${x0} ${hy}Q${xm} ${cy} ${x1} ${hy}`;
+  for(const t of [.14,.38,.62,.86]){const x=x0+(x1-x0)*t,y=(1-t)*(1-t)*hy+2*(1-t)*t*cy+t*t*hy,ang=Math.atan2(4*sag*(1-2*t),x1-x0)*180/Math.PI;B.push({x,y,ang})}}
+ const wy=x=>{const i=Math.min(3,Math.floor(x/(W/4))),t=(x-hooks[i])/(W/4);return (1-t)*(1-t)*hy+2*(1-t)*t*(hy+sag*2)+t*t*hy};
+ let g=`<defs><radialGradient id="gl"><stop offset="0" style="stop-color:${c};stop-opacity:.75"/><stop offset="1" style="stop-color:${c};stop-opacity:0"/></radialGradient></defs>`;
+ g+=`<path d="${wire}" fill="none" stroke="#3f6f63" stroke-width="3"/><path d="${wire}" fill="none" stroke="#9cc7b4" stroke-width="1" stroke-opacity=".7"/>`;
+ hooks.forEach(x=>{g+=`<circle cx="${x}" cy="${hy}" r="4" fill="#9cc7b4"/>`});
+ if(p.link!=null){const pts=[];for(let x=B[p.link].x;x<nowX;x+=5)pts.push([x,wy(x)]);pts.push([nowX,wy(nowX)]);
+  g+=`<polyline points="${pts.map(q=>q.map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".9" style="filter:drop-shadow(0 0 6px ${c})"/>`}
+ B.forEach((b,i)=>{const on=p.on.includes(i),fut=b.x>nowX;
+  g+=`<g transform="translate(${b.x.toFixed(1)} ${b.y.toFixed(1)}) rotate(${(b.ang*.35).toFixed(1)})" opacity="${fut?.35:1}">`+
+   (on?`<circle cy="${R*1.9}" r="${R*3}" fill="url(#gl)" class="tw" style="animation-delay:${(i*.17).toFixed(2)}s"/>`:'')+
+   `<rect x="${-R*.45}" y="0" width="${R*.9}" height="${R*.9}" rx="2" fill="#6a84b8"/>`+
+   `<path d="M0 ${R*.7}C${R} ${R*.7} ${R*1.05} ${R*2} ${R*1.05} ${R*2.5}A${R*1.05} ${R*1.05} 0 0 1 ${-R*1.05} ${R*2.5}C${-R*1.05} ${R*2} ${-R} ${R*.7} 0 ${R*.7}Z" fill="${on?c:'#33528f'}" stroke="${on?'#fff':'#4a6aa6'}" stroke-opacity="${on?.6:1}" stroke-width="1"/>`+
+   (on?`<path d="M${-R*.45} ${R*2.1}C${-R*.4} ${R*1.5} ${-R*.2} ${R*1.15} ${R*.05} ${R*1}" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".8"/>`:'')+`</g>`});
+ if(p.burst!=null){const b=B[p.burst],cx=b.x,cy=b.y+R*2.2;let rays='';for(let k=0;k<8;k++){const a=k*Math.PI/4,r1=R*1.9,r2=R*3.1;rays+=`M${(cx+Math.cos(a)*r1).toFixed(1)} ${(cy+Math.sin(a)*r1).toFixed(1)}L${(cx+Math.cos(a)*r2).toFixed(1)} ${(cy+Math.sin(a)*r2).toFixed(1)}`}g+=`<path d="${rays}" stroke="#fff" stroke-width="2" stroke-linecap="round" class="tw"/>`}
+ g+=`<line x1="12" y1="${axY}" x2="${W-14}" y2="${axY}" stroke="#7f95c4" stroke-width="2"/><path d="M${W-22} ${axY-6}L${W-12} ${axY}L${W-22} ${axY+6}" fill="none" stroke="#7f95c4" stroke-width="2"/>`;
+ g+=`<text x="12" y="${axY+22}" fill="#a9bfe3" font-size="13" font-weight="700">past</text><text x="${W-14}" y="${axY+22}" fill="#6d80ab" font-size="13" font-weight="700" text-anchor="end">future</text>`;
+ const gw=sm?26:34,gx=nowX-gw/2,gy=axY-gw-4,lit=!!p.now;
+ g+=`<line x1="${nowX}" y1="${wy(nowX)}" x2="${nowX}" y2="${gy}" stroke="#ffe08a" stroke-opacity=".5" stroke-dasharray="4 5"/>`;
+ if(lit)g+=`<circle cx="${nowX}" cy="${gy+gw/2}" r="${gw*1.3}" fill="url(#gl)"/>`;
+ g+=`<g transform="translate(${gx} ${gy})"><rect y="${gw*.3}" width="${gw}" height="${gw*.7}" rx="3" fill="${lit?c:'#ff8fb8'}"/><rect x="-2" y="${gw*.16}" width="${gw+4}" height="${gw*.22}" rx="2" fill="#ffc0d6"/><rect x="${gw*.42}" y="${gw*.16}" width="${gw*.16}" height="${gw*.84}" fill="#ffe08a"/><path d="M${gw/2} ${gw*.16}c-3-6-10-6-8-2s6 2 8 2zm0 0c3-6 10-6 8-2s-6 2-8 2z" fill="none" stroke="#ffe08a" stroke-width="2"/></g>`;
+ g+=`<text x="${nowX}" y="${axY+22}" fill="#ffe08a" font-size="14" font-weight="800" text-anchor="middle">NOW</text>`;
+ const tx=(x,y,t,col,anc='middle')=>{const xx=Math.max(40,Math.min(W-40,x));return `<text x="${xx.toFixed(1)}" y="${y}" fill="${col}" font-size="${sm?12:14}" font-weight="800" text-anchor="${anc}">${esc(t)}</text>`};
+ if(p.span){const x1=B[p.span[0]].x,x2=p.span[1]>11?nowX-6:B[p.span[1]].x,yb=axY-8;g+=`<path d="M${x1} ${yb}V${yb-8}H${x2}V${yb}" fill="none" stroke="${c}" stroke-width="2"/>`+tx((x1+x2)/2,axY-22,p.span[2],c)}
+ (p.lab||[]).forEach(([i,t,k])=>{g+=tx(B[i].x,Math.min(axY-34,B[i].y+R*4.4+14),t,k?'#fff':c)});
+ if(lit)g+=tx(nowX,gy-10,p.now,c);
+ s.innerHTML=g;
+}
+const garRO=new ResizeObserver(()=>drawG());garRO.observe($('#gar'));
+function heroSel(t){GT=t;
+ $('#htabs').innerHTML=ORDER.map(k=>`<button class="htab t-${k}" data-t="${k}" aria-pressed="${k===t}">${IC.bulb}${T[k].name}</button>`).join('');
+ const h=HERO[t];$('#hcap').className='cap t-'+t;
+ $('#hcap').innerHTML=`<div><div class="nm">${T[t].name}</div><span class="fm">${esc(T[t].formula)}</span><div class="row" style="flex-wrap:nowrap;align-items:flex-start"><p class="ex">${h.s}</p><span style="margin-top:12px">${say(h.s)}</span></div><p class="muted">${h.ru}</p></div><p class="tip">${h.tip}</p>`;
+ drawG()}
+$('#htabs').onclick=e=>{const b=e.target.closest('[data-t]');if(b)heroSel(b.dataset.t)};
+heroSel('ps');
+
+/* ---------- rules & pairs ---------- */
+$('#rcards').innerHTML=ORDER.map(t=>{const r=T[t];return `<article class="rc t-${t}" id="r-${t}">
+ <h3>${IC.bulb}${r.name}</h3><p class="ru">${r.ru}</p>
+ <table class="form"><tbody>${r.form.map(f=>`<tr><td>${f[0]}</td><td>${f[1]}</td></tr>`).join('')}</tbody></table>
+ <ul class="uses">${r.uses.map(u=>`<li><div class="w">${u[0]}</div><div class="x"><span>${vmark(u[1])}</span>${say(u[1])}</div></li>`).join('')}</ul>
+ <div class="muted" style="font-weight:800;font-size:15px">Слова-подсказки</div><div class="mks">${r.mk.map(m=>`<span>${esc(m)}</span>`).join('')}</div>
+ <div class="tipbox">${IC.flake}<p><b>Подсказка.</b> ${r.hint}</p></div>
+ <div class="watch"><h4>Осторожно!</h4><ul>${r.watch.map(w=>`<li>${w}</li>`).join('')}</ul></div></article>`}).join('');
+$('#pairs').innerHTML=PAIRS.map(p=>`<article class="pair"><h3>${p.q}</h3><div class="pgrid">${[p.a,p.b].map((t,ci)=>`<div class="pcol t-${t}"><h4>${T[t].name}</h4>${p.rows.map(r=>`<div class="pex"><div class="x"><span>${vmark(r[ci][0])}</span>${say(r[ci][0])}</div><div class="g">${r[ci][1]}</div></div>`).join('')}</div>`).join('')}</div><p class="tip">${IC.flake.replace('<svg','<svg style="width:18px;height:18px;vertical-align:-3px;margin-right:6px"')}${p.tip}</p></article>`).join('');
+
+/* ---------- words ---------- */
+let VG='key';
+function vocab(){
+ $('#vtabs').innerHTML=GROUPS.map(([g,n])=>{const c=g==='all'?VOC.length:VOC.filter(v=>v.g===g).length;return `<button class="tab" data-g="${g}" aria-pressed="${g===VG}">${n}<small>${GTOPIC[g]?'тема '+GTOPIC[g]+' · ':''}${c} слов</small></button>`}).join('');
+ $('#vgrid').innerHTML=VOC.filter(v=>VG==='all'||v.g===VG).map(v=>`<article class="vc t-${v.t}"><div class="vh"><div><div class="vword">${esc(v.w)}${v.fm?` <span class="muted" style="font:600 15px Nunito,sans-serif">(${esc(v.fm)})</span>`:''}</div><div class="ipa">${esc(v.ipa)}</div></div>${say(v.w)}</div><p class="vru">${esc(v.ru)}</p><div class="vex"><span>${vmark(v.ex)}</span>${say(v.ex)}</div><span class="vt">${IC.bulb}${T[v.t].name}</span></article>`).join('')}
+$('#vtabs').onclick=e=>{const b=e.target.closest('[data-g]');if(b){VG=b.dataset.g;vocab()}};
+vocab();
+
+/* ---------- practice ---------- */
+const EX=[['voc','Слова урока','перевод → слово'],['mk','Слова-маркеры','разминка'],['which','Какой фонарик?','узнай время'],['choose','Выбери форму','14 предложений'],['open','Раскрой скобки','впиши сам(а)'],['err','Найди ошибку','верно или нет'],['letter','Зимнее письмо','текст']];
+let PX='voc';
+function ptabs(){$('#ptabs').innerHTML=EX.map(([id,n,s])=>{const b=S.best[id];return `<button class="tab" data-x="${id}" aria-pressed="${id===PX}">${n}<small>${b?`лучший результат ${b[0]}/${b[1]}`:s}</small></button>`}).join('')}
+$('#ptabs').onclick=e=>{const b=e.target.closest('[data-x]');if(b)openEx(b.dataset.x)};
+function openEx(id){PX=id;ptabs();({voc:vocQuiz,mk:()=>lanQuiz('mk',MARK,false),which:()=>lanQuiz('which',WHICH,true),choose:exChoose,open:exOpen,err:exErr,letter:exLetter})[id]()}
+function nextEx(){const i=EX.findIndex(x=>x[0]===PX);return EX[i+1]?EX[i+1][0]:null}
+function finish(id,sc,n,again){best(id,sc,n);const nx=nextEx();
+ $('#pstage').innerHTML=`<div class="done">${IC.gift}<h3>${sc===n?'Идеально!':sc>=n*.7?'Отлично!':'Хорошая попытка!'}</h3><p class="muted">Верно: ${sc} из ${n}. ${sc<n?'Загляни в правила и попробуй ещё раз.':'Все фонарики горят.'}</p>
+ <div class="row" style="justify-content:center;margin-top:16px"><button class="btn" id="fa">Ещё раз</button>${nx?`<button class="btn pri" id="fn">Следующее задание ${IC.r}</button>`:`<a class="btn pri" href="#speak">К Speaking ${IC.r}</a>`}</div></div>`;
+ $('#fa').onclick=again;if(nx)$('#fn').onclick=()=>openEx(nx)}
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function vocQuiz(){const items=shuffle(VOC).slice(0,12);let k=0,sc=0;const st=$('#pstage');
+ const q=()=>{const v=items[k],opts=shuffle([v,...shuffle(VOC.filter(x=>x.g===v.g&&x!==v)).slice(0,3)]);let done=false;
+  st.innerHTML=`<div class="qhead"><span>${k+1} / ${items.length}</span><span>Верно: ${sc}</span></div><p class="muted">Как это по-английски?</p><div class="qbig"><span class="mk">${esc(v.ru)}</span></div>
+  <div class="opts" id="vo">${opts.map((o,j)=>`<button class="opt" data-j="${j}">${esc(o.w)}</button>`).join('')}</div><div class="fb" id="qfb" aria-live="polite"></div><div class="row"><button class="btn pri" id="qn" hidden>Дальше ${IC.r}</button></div>`;
+  $('#vo').onclick=e=>{const b=e.target.closest('.opt');if(!b||done)return;done=true;const ok=opts[+b.dataset.j]===v;
+   st.querySelectorAll('#vo .opt').forEach((x,xi)=>{x.disabled=true;if(opts[xi]===v)x.classList.add('on');else if(x===b)x.classList.add('no')});
+   if(ok){sc++;gift(1,b)}speak(v.w);
+   $('#qfb').innerHTML=`<b class="${ok?'okc':'badc'}">${ok?'Верно!':'Правильно: '+esc(v.w)+'.'}</b> <span class="muted">${esc(v.ipa)}</span><div class="row t-${v.t}" style="flex-wrap:nowrap;margin-top:8px"><span>${vmark(v.ex)} <span class="vt">${IC.bulb}${T[v.t].name}</span></span>${say(v.ex)}</div>`;const n=$('#qn');n.hidden=false;n.focus()};
+  $('#qn').onclick=()=>{k++;if(k<items.length)q();else finish('voc',sc,items.length,vocQuiz)}};
+ q()}
+function lanQuiz(id,src,sent){const items=shuffle(src);let k=0,sc=0;const st=$('#pstage');
+ const q=()=>{const it=items[k];let done=false;
+  st.innerHTML=`<div class="qhead"><span>${k+1} / ${items.length}</span><span>Верно: ${sc}</span></div>
+  <div class="qbig">${sent?`<span>${vmark(it.s)}</span>${say(it.s)}`:`<span class="mk">${esc(it.w)}</span>`}</div>
+  <p class="muted">${sent?'Какое это время? Зажги нужный фонарик.':'С каким временем чаще всего встречается это слово? Зажги фонарик.'}</p>
+  <div class="lans">${ORDER.map(t=>`<button class="lan t-${t}" data-t="${t}">${IC.bulb}<span>${T[t].name}</span></button>`).join('')}</div>
+  <div class="fb" id="qfb" aria-live="polite"></div><div class="row"><button class="btn pri" id="qn" hidden>Дальше ${IC.r}</button></div>`;
+  st.querySelector('.lans').onclick=e=>{const b=e.target.closest('.lan');if(!b||done)return;done=true;const ok=it.ok.includes(b.dataset.t);
+   st.querySelectorAll('.lan').forEach(x=>{if(it.ok.includes(x.dataset.t))x.classList.add('on');else if(x===b)x.classList.add('no');x.disabled=true});
+   if(ok){sc++;gift(1,b)}
+   $('#qfb').innerHTML=`<b class="${ok?'okc':'badc'}">${ok?'Верно!':'Не совсем.'}</b> ${it.why}`;const n=$('#qn');n.hidden=false;n.focus()};
+  $('#qn').onclick=()=>{k++;if(k<items.length)q();else finish(id,sc,items.length,()=>lanQuiz(id,src,sent))}};
+ q()}
+function wsScore(id,sc,done,n,again){$('#wsc').innerHTML=`Верно: <b>${sc}</b> из ${n}`+(done===n?` <button class="btn" id="wa">Ещё раз</button>${nextEx()?`<button class="btn pri" id="wn">Следующее задание ${IC.r}</button>`:''}`:'');
+ if(done===n){best(id,sc,n);$('#wa').onclick=again;const w=$('#wn');if(w)w.onclick=()=>openEx(nextEx())}}
+function exChoose(){const st=$('#pstage');let sc=0,done=0;const n=CHOOSE.length;
+ st.innerHTML=`<p class="muted" style="margin-bottom:14px">Выбери правильную форму. «Подсказка» покажет, на что смотреть.</p><ol class="ws">${CHOOSE.map((it,i)=>`<li data-i="${i}"><div class="sent">${vmark(esc(it.s)).replace('___','<span class="gap">?</span>')}</div><div class="opts">${it.o.map((o,j)=>`<button class="opt" data-j="${j}">${esc(o)}</button>`).join('')}<button class="hintb" data-h="1">Подсказка</button></div><div class="fb"></div></li>`).join('')}</ol><div class="score" id="wsc"></div>`;
+ st.querySelector('.ws').onclick=e=>{const li=e.target.closest('li');if(!li)return;const it=CHOOSE[li.dataset.i];
+  if(e.target.closest('[data-h]')){li.dataset.hint=1;li.querySelector('.fb').innerHTML=`<span class="hint">${esc(it.h)}</span>`;return}
+  const b=e.target.closest('.opt');if(!b||li.dataset.done)return;li.dataset.done=1;done++;const ok=+b.dataset.j===it.a;
+  li.querySelectorAll('.opt').forEach((x,xi)=>{x.disabled=true;if(xi===it.a)x.classList.add('on');else if(x===b)x.classList.add('no')});
+  const hb=li.querySelector('.hintb');if(hb)hb.remove();const gp=li.querySelector('.gap');gp.textContent=it.o[it.a];gp.classList.add(ok?'gok':'gno');
+  li.querySelector('.fb').innerHTML=`<div class="row" style="flex-wrap:nowrap"><span><b class="${ok?'okc':'badc'}">${ok?'Верно!':'Правильно: '+esc(it.o[it.a])+'.'}</b> ${it.w}</span>${say(it.s.replace('___',it.o[it.a]))}</div>`;
+  if(ok){sc++;gift(li.dataset.hint?1:2,b)}wsScore('choose',sc,done,n,exChoose)};
+ wsScore('choose',sc,done,n,exChoose)}
+const nrm=s=>String(s).toLowerCase().replace(/[’‘`´]/g,"'").replace(/[.!?,;:"“”]/g,' ').replace(/\bwon't\b/g,'will not').replace(/\bcan't\b/g,'cannot').replace(/n't\b/g,' not').replace(/'ve\b/g,' have').replace(/'s been\b/g,' has been').replace(/'m\b/g,' am').replace(/'re\b/g,' are').replace(/'d\b/g,' had').replace(/\s+/g,' ').trim();
+function okAns(v,list){v=nrm(v);return list.some(a=>{a=nrm(a);if(v===a)return true;if(v.endsWith(' '+a)){const extra=v.slice(0,v.length-a.length).trim().split(' ');return extra.length<=2&&!/^(have|has|did|was|were)$/.test(extra[0])}return false})}
+function exOpen(){const st=$('#pstage');let sc=0,done=0;const n=OPEN.length;
+ st.innerHTML=`<p class="muted" style="margin-bottom:14px">Впиши глагол в правильной форме. Можно с сокращениями: I’ve, haven’t, he’s been… Нажми «Проверить» или Enter.</p><ol class="ws">${OPEN.map((it,i)=>`<li data-i="${i}"><div class="sent">${vmark(esc(it.s).replace(/\{(\d)\}/g,(m,b)=>`<input class="inp" data-b="${b}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Ответ ${i+1}">`).replace(/\(([^)]+)\)/g,'<i class="vb">($1)</i>'))}</div><div class="opts"><button class="opt" data-c="1">Проверить</button></div><div class="fb"></div></li>`).join('')}</ol><div class="score" id="wsc"></div>`;
+ const check=li=>{if(li.dataset.done)return;const it=OPEN[li.dataset.i],ins=[...li.querySelectorAll('.inp')];if(ins.some(x=>!x.value.trim())){ins.find(x=>!x.value.trim()).focus();return}
+  const res=ins.map(x=>okAns(x.value,it.a[+x.dataset.b]));ins.forEach((x,j)=>x.classList.toggle('ok',res[j]));ins.forEach((x,j)=>x.classList.toggle('no',!res[j]));
+  const tries=(+li.dataset.t||0)+1;li.dataset.t=tries;const fb=li.querySelector('.fb');
+  if(res.every(Boolean)){li.dataset.done=1;done++;sc++;gift(tries===1?2:1,li.querySelector('[data-c]'));ins.forEach(x=>x.readOnly=true);li.querySelector('[data-c]').remove();
+   fb.innerHTML=`<div class="row" style="flex-wrap:nowrap"><span><b class="okc">Верно!</b> ${it.w}</span>${say(it.f)}</div>`}
+  else if(tries===1){fb.innerHTML=`<span class="hint">Пока нет. Подсказка: ${esc(it.h)}</span>`;ins.find((x,j)=>!res[j]).focus()}
+  else{li.dataset.done=1;done++;ins.forEach(x=>x.readOnly=true);li.querySelector('[data-c]').remove();
+   fb.innerHTML=`<div class="row" style="flex-wrap:nowrap"><span><b class="badc">Правильно: ${esc(it.a.map(x=>x[0]).join(' … '))}.</b> ${it.w}</span>${say(it.f)}</div>`}
+  wsScore('open',sc,done,n,exOpen)};
+ st.querySelector('.ws').onclick=e=>{const b=e.target.closest('[data-c]');if(b)check(b.closest('li'))};
+ st.querySelector('.ws').onkeydown=e=>{if(e.key==='Enter'&&e.target.classList.contains('inp')){e.preventDefault();check(e.target.closest('li'))}};
+ wsScore('open',sc,done,n,exOpen)}
+function exErr(){const st=$('#pstage');let sc=0,done=0;const n=ERR.length;
+ st.innerHTML=`<p class="muted" style="margin-bottom:14px">Подчёркнутая часть верная или в ней ошибка?</p><ol class="ws">${ERR.map((it,i)=>`<li data-i="${i}"><div class="sent">${vmark(it.s)}</div><div class="opts"><button class="opt" data-v="1">Верно</button><button class="opt" data-v="0">Есть ошибка</button></div><div class="fb"></div></li>`).join('')}</ol><div class="score" id="wsc"></div>`;
+ st.querySelector('.ws').onclick=e=>{const b=e.target.closest('.opt');if(!b)return;const li=b.closest('li');if(li.dataset.done)return;li.dataset.done=1;done++;const it=ERR[li.dataset.i],ok=(b.dataset.v==='1')===it.ok;
+  li.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if((x.dataset.v==='1')===it.ok)x.classList.add('on');else if(x===b)x.classList.add('no')});
+  if(ok){sc++;gift(2,b)}
+  li.querySelector('.fb').innerHTML=`<div class="row" style="flex-wrap:nowrap"><span><b class="${ok?'okc':'badc'}">${ok?'Верно!':'Не совсем.'}</b> ${it.ok?'':`Правильно: <i>${vmark(it.fix)}</i> `}${it.w}</span>${say(it.fix)}</div>`;
+  wsScore('err',sc,done,n,exErr)};
+ wsScore('err',sc,done,n,exErr)}
+function exLetter(){const st=$('#pstage');let gi=0;
+ const body=LETTER.map(p=>`<p>${p.map(x=>{if(!Array.isArray(x))return vmark(x);const i=gi++;const opts=shuffle(x);return `<label class="sr" for="lg${i}">Пропуск ${i+1}</label><select id="lg${i}" data-i="${i}"><option value="">(${i+1}) …</option>${opts.map(o=>`<option>${esc(o)}</option>`).join('')}</select>`}).join('')}</p>`).join('');
+ const ans=LETTER.flatMap(p=>p.filter(Array.isArray).map(x=>x[0]));
+ st.innerHTML=`<p class="muted" style="margin-bottom:14px">Алиса пишет подруге о зимних каникулах. Выбери в каждом пропуске правильную форму, потом нажми «Проверить письмо».</p><div class="letter">${body}</div><div class="row" style="margin-top:16px"><button class="btn pri" id="lc">Проверить письмо</button><button class="btn" id="ll" hidden>${IC.spk} Послушать письмо</button></div><div id="lres"></div>`;
+ $('#ll').onclick=()=>speak(letterText());
+ $('#lc').onclick=()=>{const sels=[...st.querySelectorAll('.letter select')];const empty=sels.find(s=>!s.value);if(empty){$('#lres').innerHTML='<p class="hint" style="margin-top:12px">Заполни все пропуски.</p>';empty.focus();return}
+  let sc=0;sels.forEach((s,i)=>{const ok=s.value===ans[i];s.classList.toggle('ok',ok);s.classList.toggle('no',!ok);if(ok)sc++});
+  const first=!st.dataset.checked;st.dataset.checked=1;$('#ll').hidden=false;if(first&&sc)gift(sc,$('#lc'));best('letter',sc,ans.length);
+  $('#lres').innerHTML=`<div class="score">Верно: <b>${sc}</b> из ${ans.length}${sc<ans.length?' · исправь красные пропуски и проверь ещё раз':''}</div><ol class="why">${ans.map((a,i)=>`<li><b>${esc(a)}</b> — ${LWHY[i]}</li>`).join('')}</ol>`};
+}
+ptabs();openEx('voc');
+
+/* ---------- tense detector (hint for speaking) ---------- */
+const PPI='gone|come|seen|got|gotten|made|taken|given|eaten|drunk|bought|found|had|been|done|written|told|said|felt|known|thought|left|met|sat|stood|run|won|lost|sent|spent|slept|woken|worn|fallen|broken|brought|caught|taught|begun|sung|swum|flown|thrown|ridden|driven|built|kept|put|cut|heard|paid|sold|understood|forgotten|become|chosen|frozen|shaken|stolen|hidden|lit|hung|slid|grown|read|drawn|blown|ridden|forgiven|risen|shown';
+const PSI='went|came|saw|got|made|took|gave|ate|drank|bought|found|had|did|wrote|told|said|felt|knew|thought|left|met|sat|stood|ran|won|lost|sent|spent|slept|woke|wore|fell|broke|brought|caught|taught|began|sang|swam|flew|threw|rode|drove|built|kept|heard|paid|sold|understood|forgot|became|chose|froze|shook|stole|hid|lit|hung|slid|grew|drew|blew|rose|showed|hit';
+const ADJ_ING=new Set('amazing interesting boring exciting relaxing surprising tiring annoying freezing charming disappointing frightening terrifying embarrassing confusing shocking satisfying refreshing inspiring fascinating amusing touching stunning missing everything nothing something anything morning evening thing during king ring sing bring spring string wing swing ceiling'.split(' '));
+const ADJ_ED=new Set('tired excited bored interested surprised scared worried frightened pleased amazed annoyed used supposed red bed need seed speed feed shed sled hundred naked wicked delighted disappointed exhausted relaxed confused embarrassed shed sacred'.split(' '));
+const AUX=new Set("have has had having is are was were be been being am get got gets getting feel felt i'm you're we're they're he's she's it's i've you've we've they've so very really too quite pretty more most a an the".split(' '));
+const H="(?:have|has|haven't|hasn't|i've|you've|we've|they've|who've)",HS="(?:[a-z]+'s)",SJ="\\s+(?:i|you|we|they|he|she|it|anyone|everyone|someone|somebody|(?:the|your|my)\\s+[a-z]+)",ADV="(?:\\s+(?:not|never|ever|just|already|recently|always|really|also|finally|only|still|all))*";
+const RX={
+ ppc1:new RegExp(`\\b(?:${H}|${HS})${ADV}\\s+been\\s+[a-z]+ing\\b`,'g'),
+ ppc2:new RegExp(`\\b(?:have|has|haven't|hasn't)${SJ}${ADV}\\s+been\\s+[a-z]+ing\\b`,'g'),
+ pp1:new RegExp(`\\b${H}${ADV}\\s+(?:${PPI}|[a-z]{2,}ed)\\b`,'g'),
+ pp2:new RegExp(`\\b${HS}${ADV}\\s+(?:${PPI})\\b`,'g'),
+ pp3:new RegExp(`\\b(?:have|has|haven't|hasn't)${SJ}${ADV}\\s+(?:${PPI}|[a-z]{2,}ed)\\b`,'g'),
+ pc:new RegExp(`\\b(?:was|were|wasn't|weren't)(?:\\s+(?:i|you|we|they|he|she|it))?${ADV}\\s+([a-z]{2,}ing)\\b`,'g'),
+ did:/\b(?:did|didn't)\b/g,be:/\b(?:was|were|wasn't|weren't)\b/g,
+ irr:new RegExp(`\\b(?:${PSI})\\b`,'g'),ed:/\b[a-z]{3,}ed\b/g};
+function detect(raw){
+ const text=String(raw||''),low=text.toLowerCase().replace(/[’‘`]/g,"'");const R=[];
+ const free=(s,e)=>R.every(r=>e<=r.s||s>=r.e);
+ const add=(re,t,test)=>{re.lastIndex=0;let m;while((m=re.exec(low))){const s=m.index,e=s+m[0].length;if((!test||test(m,s))&&free(s,e))R.push({s,e,t})}};
+ add(RX.ppc1,'ppc');add(RX.ppc2,'ppc');add(RX.pp1,'pp');add(RX.pp2,'pp');add(RX.pp3,'pp');
+ add(RX.pc,'pc',m=>!ADJ_ING.has(m[1]));add(RX.did,'ps');add(RX.be,'ps');
+ add(RX.irr,'ps',(m,s)=>!/\b(?:have|has|had|i've|you've|we've|they've|to)\s+$/.test(low.slice(Math.max(0,s-14),s)));
+ add(RX.ed,'ps',(m,s)=>{if(ADJ_ED.has(m[0]))return false;const pw=(low.slice(0,s).match(/([a-z']+)\s*$/)||[])[1]||'';return !AUX.has(pw)});
+ R.sort((a,b)=>a.s-b.s);const f={ps:0,pc:0,pp:0,ppc:0};R.forEach(r=>f[r.t]++);return {R,f,text}}
+function hl(d){let h='',p=0;d.R.forEach(r=>{h+=esc(d.text.slice(p,r.s))+`<mark class="t-${r.t}" title="${T[r.t].name}">${esc(d.text.slice(r.s,r.e))}</mark>`;p=r.e});return h+esc(d.text.slice(p))}
+window.__detect=detect;
+
+/* ---------- microphone ---------- */
+const MIC={mode:null,d:null,SR:null,rec:null,on:false,ready:false,h:null};
+async function micInit(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(window.claude&&typeof claude.use==='function'){try{const d=await claude.use('dictation');if(d){MIC.d=d;MIC.mode='claude';
+  d.onPartial(({text})=>MIC.h&&MIC.h.partial(text||''));d.onFinal(({text})=>MIC.h&&MIC.h.final(text||''));d.onState(({state})=>{MIC.on=state==='listening';MIC.h&&MIC.h.state(state)})}}catch(e){}}
+ if(!MIC.mode&&SR&&!window.claude){MIC.SR=SR;MIC.mode='web'}
+ MIC.ready=true;const tx=$('#tx');if(!tx||!tx.value.trim())renderSpeak()}
+function micStart(h){MIC.h=h;
+ if(MIC.mode==='claude'){MIC.on=true;h.state('listening');MIC.d.start().catch(e=>{const s=String(e&&(e.code||e.message||e));if(s.includes('not_granted'))MIC.mode=null;MIC.on=false;h.state('idle');h.error(s)});return}
+ if(MIC.mode==='web'){try{const r=new MIC.SR();r.lang='en-GB';r.interimResults=true;r.continuous=true;
+  r.onresult=e=>{let inter='';for(let i=e.resultIndex;i<e.results.length;i++){const res=e.results[i];if(res.isFinal)h.final(res[0].transcript);else inter+=res[0].transcript}h.partial(inter)};
+  r.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed')MIC.mode=null;h.error(e.error)};
+  r.onend=()=>{MIC.on=false;MIC.rec=null;h.state('idle')};r.start();MIC.rec=r;MIC.on=true;h.state('listening')}catch(e){h.error(String(e))}}}
+function micStop(){try{if(MIC.mode==='claude'&&MIC.d&&MIC.on)MIC.d.stop().catch(()=>{})}catch(e){}try{if(MIC.rec)MIC.rec.stop()}catch(e){}MIC.on=false}
+const micNote=()=>MIC.mode?'Фонарики загораются, когда в ответе есть нужное время. Проверка автоматическая и иногда ошибается — последнее слово за учителем.':MIC.ready?'Микрофон здесь недоступен: отвечай вслух, а если хочешь проверить времена — напечатай ответ. Распознавание речи лучше всего работает в Chrome или Edge.':'Проверяю микрофон…';
+let cleanup=null;
+function timer(sec,el,onEnd){let t=sec;el.textContent=t;el.classList.remove('low');const id=setInterval(()=>{t--;el.textContent=Math.max(0,t);el.classList.toggle('low',t<=10);if(t<=0){clearInterval(id);onEnd&&onEnd()}},1000);return()=>clearInterval(id)}
+function talkBox(el,o){const secs=o.secs||60;let stopT=null,selfDone=false;
+ el.innerHTML=`<div class="talk"><div class="trow">${MIC.mode?`<button class="mic" id="tmic" aria-label="Говорить в микрофон" aria-pressed="false">${IC.mic}</button>`:''}<button class="btn" id="tgo">${IC.clock} Старт: ${secs} секунд</button><span class="timer" id="tt">${secs}</span>
+  <span class="lamps">${ORDER.map(t=>`<span class="lmp t-${t}" data-t="${t}" title="${T[t].name}">${IC.bulb}${T[t].ab}</span>`).join('')}</span></div>
+  <label class="sr" for="tx">Твой ответ</label><textarea id="tx" rows="3" placeholder="${MIC.mode?'Нажми на микрофон и говори — текст появится здесь. Можно и напечатать.':'Напечатай свой ответ, чтобы проверить времена.'}"></textarea>
+  <div class="hl" id="th" aria-live="polite"></div>
+  <div class="row">${MIC.mode?'':'<button class="btn" id="tself">Я ответил(а) вслух</button>'}<button class="btn" id="tclr">Стереть</button></div><p class="note">${micNote()}</p></div>`;
+ const tx=$('#tx'),th=$('#th'),m=$('#tmic');
+ const upd=partial=>{const d=detect(tx.value);th.innerHTML=hl(d)+(partial?` <i class="muted">${esc(partial)}</i>`:'');ORDER.forEach(t=>el.querySelector(`.lmp[data-t="${t}"]`).classList.toggle('on',d.f[t]>0));o.onUpdate&&o.onUpdate(d.f,tx.value)};
+ tx.oninput=()=>upd();$('#tclr').onclick=()=>{tx.value='';upd()};
+ const H={partial:p=>upd(p),final:t=>{if(t&&t.trim()){tx.value=(tx.value.trim()+' '+t.trim()).trim();upd()}},state:s=>{if(m){m.classList.toggle('on',s==='listening');m.setAttribute('aria-pressed',s==='listening')}},
+  error:er=>{if(m&&!MIC.mode){m.remove();el.querySelector('.note').textContent='Микрофон не разрешён. Отвечай вслух или печатай ответ.'}}};
+ const go=()=>{if(m&&!MIC.on)micStart(H)};
+ if(m)m.onclick=()=>{if(MIC.on){micStop();return}go()};
+ $('#tgo').onclick=()=>{if(stopT)stopT();go();stopT=timer(secs,$('#tt'),()=>{stopT=null;micStop()})};
+ const sb=$('#tself');if(sb)sb.onclick=()=>{if(selfDone)return;selfDone=true;sb.disabled=true;gift(1,sb);o.onSelf&&o.onSelf()};
+ cleanup=()=>{if(stopT)stopT();micStop()};upd()}
+
+/* ---------- speaking ---------- */
+const SPX=[['me','Вопросы о тебе','8 вопросов'],['pic','Вчера и сегодня','опиши картинку'],['story','История-гирлянда','все 4 времени']];
+const SP={mode:'me',k:0,pic:'y',deal:null};
+function stabs(){$('#stabs').innerHTML=SPX.map(([id,n,s])=>`<button class="tab" data-s="${id}" aria-pressed="${id===SP.mode}">${n}<small>${s}</small></button>`).join('')}
+$('#stabs').onclick=e=>{const b=e.target.closest('[data-s]');if(b){SP.mode=b.dataset.s;renderSpeak()}};
+function renderSpeak(){if(cleanup){try{cleanup()}catch(e){}cleanup=null}stabs();({me:spMe,pic:spPic,story:spStory})[SP.mode]()}
+function spMe(){const n=QS.length,i=((SP.k%n)+n)%n,q=QS[i],t=q.t,key='me'+i;
+ $('#sstage').innerHTML=`<div class="spq t-${t}"><div class="row" style="justify-content:space-between"><span class="tag">${IC.bulb} Цель: ${T[t].name}</span><span class="muted">Вопрос ${i+1} из ${n}</span></div>
+  <div class="qrow"><p class="qq">${vmark(esc(q.q))}</p>${say(q.q)}</div>
+  <details><summary>Подсказка: как начать</summary><p>${vmark(esc(q.st))}</p></details>${vchipHtml(q.u||[],'Слова урока, которые сюда подойдут:')}</div><div id="tbox"></div><div class="fb" id="sfb" aria-live="polite"></div>
+  <div class="row"><button class="btn" id="spv">${IC.l} Назад</button><button class="btn pri" id="snx">Следующий вопрос ${IC.r}</button></div>`;
+ const fb=$('#sfb');if(S.got[key])fb.innerHTML=`<span class="okc">Этот фонарик ты уже зажигал(а).</span>`;
+ const vck=vchips($('#sstage'),'vu'+i+'-');
+ talkBox($('#tbox'),{secs:60,onUpdate:(f,text)=>{vck(text);if(f[t]>0){fb.innerHTML=`<b class="okc">Фонарик «${T[t].name}» горит!</b> Добавь ещё 1–2 предложения.`;if(!S.got[key]){S.got[key]=1;gift(3,$('#tbox'))}}}});
+ $('#spv').onclick=()=>{SP.k--;renderSpeak()};$('#snx').onclick=()=>{SP.k++;renderSpeak()}}
+const kid=(x,g,coat,hat,o={})=>`<g transform="translate(${x} ${g})"><rect x="-6" y="-16" width="5" height="16" rx="2" fill="#24305a"/><rect x="1" y="-16" width="5" height="16" rx="2" fill="#24305a"/>
+ <rect x="-12" y="-44" width="24" height="31" rx="10" fill="${coat}"/>${o.arms||'<path d="M-11 -36l-9 12M11 -36l9 12" stroke="'+coat+'" stroke-width="6" stroke-linecap="round"/>'}
+ <circle cy="-54" r="10" fill="#f5d4bf"/><path d="M-10 -56a10 10 0 0 1 20 0z" fill="${hat}"/><circle cy="-67" r="3.5" fill="#fff"/><rect x="-11" y="-46" width="22" height="5" rx="2" fill="#ffe08a"/>
+ <circle cx="-3.5" cy="-53" r="1.3" fill="#1a2550"/><circle cx="3.5" cy="-53" r="1.3" fill="#1a2550"/>${o.red?'<circle cx="-6" cy="-49" r="2.8" fill="#ff6f8f" opacity=".85"/><circle cx="6" cy="-49" r="2.8" fill="#ff6f8f" opacity=".85"/>':''}</g>`;
+function scene(){let flakes='',stars='';for(let i=0;i<70;i++){const x=(i*97)%640,y=(i*53)%270,r=1.2+((i*7)%3);flakes+=`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity=".85"/>`}
+  const lights=[[372,176,'var(--ps)'],[392,190,'var(--ppc)'],[412,178,'var(--pp)'],[360,208,'var(--pc)'],[385,222,'var(--ps)'],[410,212,'var(--ppc)'],[436,226,'var(--pp)'],[352,246,'var(--ppc)'],[378,258,'var(--pp)'],[404,250,'var(--pc)'],[430,262,'var(--ps)'],[448,246,'var(--ppc)']];
+ return `<svg viewBox="0 0 640 380" role="img" aria-label="Двор зимой: дом, ёлка, снеговик, горка"><defs><linearGradient id="sy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f86c6"/><stop offset="1" stop-color="#bccbe9"/></linearGradient><linearGradient id="sn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fbff0"/><stop offset="1" stop-color="#d9f0ff"/></linearGradient></defs>
+ <rect class="yest-only" width="640" height="380" fill="url(#sy)"/><rect class="now-only" width="640" height="380" fill="url(#sn)"/>
+ <g class="now-only"><circle cx="560" cy="62" r="40" fill="#fff3b0" opacity=".45"/><circle cx="560" cy="62" r="24" fill="#ffe07a"/><ellipse cx="150" cy="60" rx="46" ry="14" fill="#fff" opacity=".85"/><ellipse cx="185" cy="52" rx="30" ry="12" fill="#fff" opacity=".85"/><ellipse cx="420" cy="90" rx="38" ry="11" fill="#fff" opacity=".7"/></g>
+ <path d="M470 300Q560 170 640 190V380H470Z" fill="#dce8ff"/><path d="M0 292Q200 268 420 296T640 300V380H0Z" fill="#eef5ff"/>
+ <g class="now-only"><path d="M600 205Q560 240 525 292" stroke="#b9cbef" stroke-width="3" fill="none"/><path d="M612 210Q572 246 540 294" stroke="#b9cbef" stroke-width="3" fill="none"/></g>
+ <rect x="52" y="170" width="150" height="112" fill="#4b63a8"/><rect x="158" y="118" width="18" height="40" fill="#2a3a72"/><polygon points="36,178 127,110 218,178" fill="#2a3a72"/><path d="M36 178L127 110L218 178" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+ <rect x="72" y="200" width="46" height="40" rx="3" fill="#ffe08a"/><path d="M95 200v40M72 220h46" stroke="#4b63a8" stroke-width="4"/><rect x="146" y="218" width="36" height="64" rx="3" fill="#2a3a72"/><circle cx="174" cy="252" r="2.5" fill="#ffe08a"/>
+ <g class="yest-only"><g transform="translate(96 133)"><path d="M14 -2c10 -2 14 8 6 10" stroke="#1b244a" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cy="-6" rx="11" ry="9" fill="#1b244a"/><circle cx="-6" cy="-17" r="7" fill="#1b244a"/><path d="M-12 -21l2 -8 4 6zM-4 -23l3 -7 2 7z" fill="#1b244a"/><circle cx="-8" cy="-18" r="1.4" fill="#ffe08a"/></g></g>
+ <rect x="393" y="262" width="14" height="24" fill="#4a3a5a"/><polygon points="400,150 350,215 450,215" fill="#1f5f6b"/><polygon points="400,180 342,248 458,248" fill="#1d5763"/><polygon points="400,212 334,276 466,276" fill="#1a4f5b"/>
+ <path d="M362 212q20 6 38 0q20 6 46 0M352 245q24 7 48 0q24 7 52 0M344 273q28 7 56 0q28 7 60 0" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".85"/>
+ <g class="now-only">${lights.map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="9" fill="${c}" opacity=".35"/><circle cx="${x}" cy="${y}" r="4.5" fill="${c}"/>`).join('')}<path d="M400 132l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#ffe08a"/></g>
+ <circle cx="252" cy="262" r="30" fill="#fff" stroke="#c9d8f5" stroke-width="2"/>
+ <g class="now-only"><circle cx="252" cy="212" r="22" fill="#fff" stroke="#c9d8f5" stroke-width="2"/><circle cx="252" cy="176" r="15" fill="#fff" stroke="#c9d8f5" stroke-width="2"/><rect x="240" y="148" width="24" height="16" rx="2" fill="#1b244a"/><rect x="234" y="162" width="36" height="5" rx="2" fill="#1b244a"/><circle cx="247" cy="174" r="2" fill="#1b244a"/><circle cx="257" cy="174" r="2" fill="#1b244a"/><path d="M252 178l14 4-14 3z" fill="#ff9a3c"/><rect x="236" y="190" width="32" height="7" rx="3" fill="var(--ppc)"/><path d="M231 210l-22-14M273 210l22-14" stroke="#6b4a3a" stroke-width="3" stroke-linecap="round"/><circle cx="252" cy="210" r="2" fill="#1b244a"/><circle cx="252" cy="222" r="2" fill="#1b244a"/></g>
+ <g class="yest-only">${kid(212,292,'#4fa8e0','#ff8fb8')}<circle cx="300" cy="276" r="16" fill="#fff" stroke="#c9d8f5" stroke-width="2"/>${kid(324,294,'#9d84f0','#5ce8c0')}${kid(122,284,'#d9577f','#2a3a72',{arms:'<rect x="-16" y="-38" width="32" height="18" rx="3" fill="#8f7be8"/><circle cx="-8" cy="-29" r="3" fill="#ffe08a"/><circle cx="1" cy="-29" r="3" fill="#5ce8c0"/><circle cx="10" cy="-29" r="3" fill="#ff8fb8"/>'})}${flakes}</g>
+ <g class="now-only"><path d="M488 300h56l8-10" stroke="#d9577f" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="490" y="290" width="54" height="7" rx="3" fill="#d9577f"/>${kid(565,304,'#4fa8e0','#ff8fb8',{red:1})}<circle cx="586" cy="244" r="5" fill="#fff" opacity=".8"/><circle cx="596" cy="236" r="3.5" fill="#fff" opacity=".6"/><path d="M548 238q-4 6 0 10" stroke="#9fd4ff" stroke-width="2" fill="none"/></g>
+ <text class="yest-only" x="620" y="30" text-anchor="end" font-size="18" font-weight="800" fill="#fff" font-family="Nunito,sans-serif">Yesterday, 5 pm</text><text class="now-only" x="20" y="30" font-size="18" font-weight="800" fill="#16304f" font-family="Nunito,sans-serif">Today</text></svg>`}
+function spPic(){const y=SP.pic==='y',P=PIC[SP.pic];
+ $('#sstage').innerHTML=`<div class="picw"><div class="pv ${y?'yest':'now'}">${scene()}</div><div>
+  <div class="seg" role="group" aria-label="Время"><button class="chip" data-p="y" aria-pressed="${y}">Yesterday, 5 pm</button><button class="chip" data-p="n" aria-pressed="${!y}">Today</button></div>
+  <div class="qrow"><p class="qq" style="font-size:21px">${vmark(esc(P.q))}</p>${say(P.q)}</div><p class="muted">${P.ru}</p>
+  <p style="margin-top:12px;font-weight:800">Расскажи про всё на картинке:</p><div class="chks">${P.it.map((it,i)=>`<button class="chk t-${it.t}" data-i="${i}" aria-pressed="false">${esc(it.k)}</button>`).join('')}</div>
+  <details><summary>Примеры ответов</summary>${P.it.map(it=>`<div class="row" style="flex-wrap:nowrap;margin-top:6px"><span>${vmark(esc(it.say))}</span>${say(it.say)}</div>`).join('')}</details></div></div><div id="tbox"></div>`;
+ const chips=[...document.querySelectorAll('.chk')];const mark=(i,src)=>{const c=chips[i];if(c.classList.contains('on'))return;c.classList.add('on');c.setAttribute('aria-pressed','true');const k='pic'+SP.pic+i;if(!S.got[k]){S.got[k]=1;gift(1,c)}};
+ $('.seg').onclick=e=>{const b=e.target.closest('[data-p]');if(b){SP.pic=b.dataset.p;renderSpeak()}};
+ $('.chks').onclick=e=>{const b=e.target.closest('.chk');if(b)mark(+b.dataset.i)};
+ talkBox($('#tbox'),{secs:90,onUpdate:(f,text)=>{const low=text.toLowerCase().replace(/[’‘]/g,"'");P.it.forEach((it,i)=>{if(it.re.test(low))mark(i)})}})}
+function spStory(){if(!SP.deal)SP.deal=[0,0,0].map((_,i)=>Math.floor(Math.random()*[STORY.where,STORY.boom,STORY.since][i].length));const d=SP.deal,key='st'+d.join('-');
+ $('#sstage').innerHTML=`<p class="muted" style="margin-bottom:6px">Придумай короткую историю по трём карточкам (1–2 минуты). Цель — зажечь все четыре фонарика.</p>
+  <div class="cardsx"><div class="sc"><small>Where?</small><p>${esc(STORY.where[d[0]])}</p></div><div class="sc"><small>Suddenly…</small><p>${esc(STORY.boom[d[1]])}</p></div><div class="sc"><small>And now…</small><p>${esc(STORY.since[d[2]])}</p></div></div>
+  <div class="plan"><div class="t-pc"><b>Фон</b> — Past Continuous<br><i>It was snowing. I was walking…</i></div><div class="t-ps"><b>События</b> — Past Simple<br><i>Suddenly… Then we ran…</i></div><div class="t-pp"><b>Что изменилось</b> — Present Perfect<br><i>Since then I have never…</i></div><div class="t-ppc"><b>Что делаешь с тех пор</b> — PPC<br><i>I have been … ever since.</i></div></div>
+  <div class="row" style="margin-bottom:14px"><button class="btn" id="sdeal">Новые карточки</button><details style="margin:0"><summary>Пример истории</summary><div class="row" style="flex-wrap:nowrap;margin-top:6px"><p>${vmark(esc(STORY.model))}</p>${say(STORY.model)}</div></details></div>
+  ${vchipHtml(STORY.use,'Ключевые слова — постарайся вставить хотя бы три:')}
+  <div id="tbox"></div><div id="swin" aria-live="polite"></div>`;
+ $('#sdeal').onclick=()=>{SP.deal=null;renderSpeak()};
+ const vck=vchips($('#sstage'),'vs-');
+ talkBox($('#tbox'),{secs:120,onUpdate:(f,text)=>{vck(text);if(ORDER.every(t=>f[t]>0)){$('#swin').innerHTML=`<div class="win">Вся гирлянда горит! Ты использовал(а) все четыре времени.${S.got[key]?'':' +10 подарков.'}</div>`;if(!S.got[key]){S.got[key]=1;gift(10,$('#swin'))}}}})}
+hud();renderSpeak();micInit();
+}
+</script>
+</body>
+</html>
