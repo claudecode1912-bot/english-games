@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snow Day lesson</title>
+<meta name="claude:search" content="An interactive English lesson based on a winter cartoon episode compilation. Learners watch the episodes, study twenty winter words and phrases with British voice-over, practise them with flashcards, a memory pairs game, a listening quiz and gap-fill, then read a short story with tasks and write homework. Looks like a snowy comic strip with ink-outlined panels and speech balloons.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Balsamiq+Sans:wght@400;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning for a young learner: bright, playful, but tidy and calm to work in
+   IDEA a Sunday comic strip about a snow day: ink-outlined panels, caption boxes and speech balloons
+   PICTURE a three-panel winter strip (sled on the hill, the ice rink, nested Christmas boxes) linking to the episodes
+   COLOUR pure white page, sky blue fields, ink black outlines, cherry red and sunny yellow accents; night sky in dark mode
+   TYPE Balsamiq Sans (hand-lettered comic) + Nunito, both with Cyrillic
+   LAYOUT title and snowflake score across the top, the strip full width beneath; on a phone the strip scrolls sideways */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1a2e);--ink:light-dark(#1b1d24,#eef4ff);--mut:light-dark(#596173,#a9b9d6);--line:light-dark(#1b1d24,#c9d7ee);
+--sky:light-dark(#4fa6e6,#1d4d8c);--sky2:light-dark(#bfe3fb,#3473ba);--snow:light-dark(#ffffff,#e4edf9);--shade:light-dark(#d4e7f6,#9db5d8);--ice:light-dark(#e2f3ff,#bcd8f3);
+--band:light-dark(#eaf5fd,#132440);--card:light-dark(#ffffff,#172a47);--red:#e5483d;--yel:#ffd23f;--wall:light-dark(#ffeab0,#3a2d55);--floor:light-dark(#efbd86,#58406a);
+--ok:light-dark(#178a4a,#63e3a0);--bad:light-dark(#cc3328,#ff8f86);--okbg:light-dark(#dff6e8,#173f2e);--badbg:light-dark(#ffe3e0,#4a2226)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Balsamiq Sans",Nunito,sans-serif;font-weight:700;line-height:1.08;margin:0;text-wrap:balance}h2{font-size:clamp(30px,4.4vw,42px)}h3{font-size:22px}p{margin:0}
+.wrap{max-width:1180px;margin:0 auto}.band{padding:clamp(28px,4vw,56px) max(4vw,16px)}.muted{color:var(--mut)}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{font:700 16px/1.1 Nunito,sans-serif;color:var(--ink);background:var(--card);border:2.5px solid var(--line);border-radius:14px;box-shadow:0 3px 0 var(--line);min-height:44px;padding:9px 16px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}.btn.pri{background:var(--yel);color:#1b1d24}.btn.red{background:var(--red);color:#fff}.btn:disabled{opacity:.45;cursor:default}.btn svg{width:20px;height:20px;flex:none}
+.spk{width:44px;padding:0;flex:none}.spk.sm{width:36px;min-height:36px;border-radius:10px;box-shadow:0 2px 0 var(--line)}.spk.sm svg{width:17px;height:17px}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}.okc{color:var(--ok)}.badc{color:var(--bad)}.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="flk" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 2v20M3.4 7l17.2 10M3.4 17l17.2-10"/><path d="M9.2 3.6 12 6.2l2.8-2.6M9.2 20.4 12 17.8l2.8 2.6M3.2 10.2l3.6-.9-1-3.6M20.8 13.8l-3.6.9 1 3.6M5.8 18.3l1-3.6-3.6-.9M18.2 5.7l-1 3.6 3.6.9"/></g></symbol>
+  <symbol id="pine" viewBox="0 0 60 100"><path d="M30 3 52 40H41l17 30H35v26h-10V70H2l17-30H8z" fill="#2f8a5f" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M30 3l10 18q-10 6-20 0z" fill="#fff"/></symbol>
+</svg>
+
+<style>
+.top{padding-bottom:18px}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap}
+.top h1{font-size:clamp(42px,7vw,66px);letter-spacing:-.01em}
+.top .sub{margin-top:8px;max-width:680px;color:var(--mut);font-size:18px}.top .sub a{color:inherit;font-weight:700}
+.score{display:flex;align-items:center;gap:10px;border:2.5px solid var(--line);border-radius:16px;box-shadow:0 3px 0 var(--line);padding:8px 16px;background:var(--card)}
+.score svg{width:34px;height:34px;color:var(--sky)}.score b{font:700 30px/1 "Balsamiq Sans",sans-serif}.score span{font-size:14px;line-height:1.2;color:var(--mut);max-width:96px}
+.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.pn{display:block;position:relative;border:3px solid var(--line);border-radius:8px;overflow:hidden;color:var(--line);text-decoration:none;background:var(--sky2);aspect-ratio:4/3}
+.pn svg{display:block;width:100%;height:100%}.pn .cap{position:absolute;left:0;top:0;background:var(--yel);color:#1b1d24;font:700 15px/1.2 "Balsamiq Sans",sans-serif;padding:5px 10px 6px;border:0 solid #1b1d24;border-width:0 3px 3px 0;border-bottom-right-radius:6px}
+.pn:hover{transform:translateY(-2px)}.pn{transition:transform .15s}
+.bal text{font:700 20px "Balsamiq Sans",sans-serif;fill:#1b1d24}
+@media(max-width:600px){.strip{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:84%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.pn{scroll-snap-align:start}}
+.navbar{border-block:2.5px solid var(--line);background:var(--bg)}
+.nav{display:flex;gap:8px;padding:10px max(4vw,16px)}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:700;padding:8px 15px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center;border:2px solid transparent}
+.nav a:hover{border-color:var(--line)}
+@media(min-width:900px){.navbar{position:sticky;top:0;z-index:30}}
+</style>
+<header class="band top">
+  <div class="wrap">
+    <div class="hd">
+      <div>
+        <h1>Snow Day</h1>
+        <p class="sub">Урок по видео <a href="https://www.youtube.com/watch?v=J2GAAN24TUc" target="_blank" rel="noopener">The Snoopy Show: Winter Wonderland Adventure</a>. Смотрим пять зимних историй, учим 20 слов и фраз, запоминаем их в играх и читаем рассказ по мотивам мультика.</p>
+      </div>
+      <div class="score" aria-live="polite"><svg aria-hidden="true"><use href="#flk"/></svg><b id="flakes">0</b><span>снежинок за ответы</span></div>
+    </div>
+    <div class="strip">
+      <a class="pn" href="https://www.youtube.com/watch?v=J2GAAN24TUc&amp;t=15s" target="_blank" rel="noopener" aria-label="Эпизод 1 на YouTube: санки и горка">
+        <svg viewBox="0 0 400 300" aria-hidden="true">
+          <defs><linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky)"/><stop offset="1" style="stop-color:var(--sky2)"/></linearGradient></defs>
+          <rect width="400" height="300" fill="url(#gs)"/>
+          <g class="fl" data-n="24" data-box="0 0 400 300"></g>
+          <path d="M0 205Q70 150 150 178Q250 210 400 150V300H0z" fill="var(--shade)"/>
+          <path d="M0 112C60 108 120 130 190 185S330 268 400 272V300H0z" fill="var(--snow)"/>
+          <path d="M0 112C60 108 120 130 190 185S330 268 400 272" fill="none" stroke="currentColor" stroke-width="3"/>
+          <path d="M70 120C118 128 160 152 200 186M62 128C110 136 150 160 190 194" fill="none" stroke="var(--sky)" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round" opacity=".6"/>
+          <path d="M34 111V64" stroke="currentColor" stroke-width="3"/><path d="M34 64l30 9-30 10z" fill="var(--red)" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+          <g stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M178 160l-26-15M170 182l-30-17M190 140l-18-10"/></g>
+          <g transform="translate(238 196) rotate(31)">
+            <path d="M-46 14H34q14 0 16-12" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M-30 14V4M18 14V4" stroke="currentColor" stroke-width="3"/>
+            <rect x="-44" y="-7" width="80" height="12" rx="4" fill="var(--red)" stroke="currentColor" stroke-width="3"/><path d="M36-2q20-14 4-26" fill="none" stroke="var(--yel)" stroke-width="3.5" stroke-linecap="round"/>
+          </g>
+          <g class="bal"><path d="M222 20h160a14 14 0 0 1 14 14v30a14 14 0 0 1-14 14H272l-26 22 6-22h-30a14 14 0 0 1-14-14V34a14 14 0 0 1 14-14z" fill="#fff" stroke="#1b1d24" stroke-width="3"/><text x="302" y="56" text-anchor="middle">I'll give it a try!</text></g>
+        </svg>
+        <span class="cap">Episode 1 · 0:15</span>
+      </a>
+      <a class="pn" href="https://www.youtube.com/watch?v=J2GAAN24TUc&amp;t=288s" target="_blank" rel="noopener" aria-label="Эпизод 3 на YouTube: каток">
+        <svg viewBox="0 0 400 300" aria-hidden="true">
+          <rect width="400" height="300" fill="url(#gs)"/>
+          <g class="fl" data-n="22" data-box="0 0 400 300"></g>
+          <path d="M0 168Q200 146 400 166V300H0z" fill="var(--snow)" stroke="currentColor" stroke-width="3"/>
+          <use href="#pine" x="6" y="96" width="56" height="94"/><use href="#pine" x="62" y="112" width="42" height="72"/><use href="#pine" x="300" y="80" width="62" height="104"/><use href="#pine" x="356" y="104" width="42" height="72"/>
+          <ellipse cx="200" cy="234" rx="180" ry="50" fill="var(--ice)" stroke="currentColor" stroke-width="3"/>
+          <g fill="none" stroke="#8cc3e6" stroke-width="3" stroke-linecap="round"><path d="M64 238C104 204 168 206 188 232s84 34 122 0-20-32-58-18"/><path d="M104 254c40 16 104 14 132-4"/></g>
+          <g transform="translate(244 198)"><path d="M6 0h24v22q0 8 14 10t14 12H6z" fill="var(--red)" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M14 8h10M14 15h10" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><path d="M14 44v10M50 44v10" stroke="currentColor" stroke-width="3"/><path d="M2 54h60q4 0 4-5" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></g>
+          <g class="bal"><path d="M134 22h118a14 14 0 0 1 14 14v28a14 14 0 0 1-14 14h-46l14 24-34-24h-52a14 14 0 0 1-14-14V36a14 14 0 0 1 14-14z" fill="#fff" stroke="#1b1d24" stroke-width="3"/><text x="193" y="58" text-anchor="middle" style="font-size:23px">Game on!</text></g>
+        </svg>
+        <span class="cap">Episode 3 · 4:48</span>
+      </a>
+      <a class="pn" href="https://www.youtube.com/watch?v=J2GAAN24TUc&amp;t=508s" target="_blank" rel="noopener" aria-label="Эпизод 5 на YouTube: подарки">
+        <svg viewBox="0 0 400 300" aria-hidden="true">
+          <defs><clipPath id="win"><rect x="34" y="34" width="150" height="122" rx="6"/></clipPath></defs>
+          <rect width="400" height="300" fill="var(--wall)"/>
+          <rect x="34" y="34" width="150" height="122" rx="6" fill="#16305e"/>
+          <g clip-path="url(#win)"><g class="fl" data-n="16" data-box="34 34 150 122"></g><path d="M34 140q40-16 80-4t70-6v26H34z" fill="#e4edf9"/></g>
+          <rect x="34" y="34" width="150" height="122" rx="6" fill="none" stroke="currentColor" stroke-width="4"/><path d="M109 34v122M34 95h150" stroke="currentColor" stroke-width="4"/>
+          <rect x="26" y="156" width="166" height="10" rx="3" fill="var(--snow)" stroke="currentColor" stroke-width="3"/>
+          <path d="M200 26q96 40 196-6" fill="none" stroke="currentColor" stroke-width="2.5"/>
+          <g stroke="currentColor" stroke-width="2"><circle cx="276" cy="50" r="6" fill="var(--yel)"/><circle cx="306" cy="50" r="6" fill="var(--sky)"/><circle cx="342" cy="44" r="6" fill="var(--yel)"/><circle cx="378" cy="30" r="6" fill="var(--sky)"/></g>
+          <g transform="translate(212 34) scale(.82)"><path d="M2 20h32v42q0 8 8 10l14 4q10 4 6 16t-16 6L14 88Q2 84 2 72z" fill="var(--red)" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><rect x="0" y="8" width="36" height="14" rx="5" fill="#fff" stroke="currentColor" stroke-width="3"/></g>
+          <rect y="236" width="400" height="64" fill="var(--floor)"/><path d="M0 236h400" stroke="currentColor" stroke-width="3"/>
+          <g stroke="currentColor" stroke-width="3" stroke-linejoin="round">
+            <rect x="290" y="112" width="30" height="36" rx="2" fill="var(--red)"/><path d="M305 112v36" stroke="var(--yel)" stroke-width="4"/>
+            <rect x="268" y="142" width="74" height="48" rx="2" fill="var(--yel)"/><path d="M268 142l-16-14 30 2 6 12zM342 142l16-14-30 2-6 12z" fill="var(--yel)"/>
+            <rect x="244" y="180" width="122" height="58" rx="2" fill="var(--sky)"/><path d="M244 180l-24-20 44 4 8 16zM366 180l24-20-44 4-8 16z" fill="var(--sky2)"/>
+          </g>
+          <g class="bal"><path d="M34 176h146a12 12 0 0 1 12 12v6l20 8-20 6v8a12 12 0 0 1-12 12H34a12 12 0 0 1-12-12v-28a12 12 0 0 1 12-12z" fill="#fff" stroke="#1b1d24" stroke-width="3"/><text x="107" y="209" text-anchor="middle">Worth the wait!</text></g>
+        </svg>
+        <span class="cap">Episode 5 · 8:28</span>
+      </a>
+    </div>
+  </div>
+</header>
+<div class="navbar"><nav class="nav wrap scroll" aria-label="Разделы урока"><a href="#video">Смотрим</a><a href="#words">Слова</a><a href="#memo">Запоминаем</a><a href="#read">Читаем</a><a href="#hw">Домашка</a></nav></div>
+
+<style>
+#video{background:var(--band)}
+.vg{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;margin-top:20px;align-items:start}
+@media(max-width:860px){.vg{grid-template-columns:minmax(0,1fr)}}
+.player{border:3px solid var(--line);border-radius:10px;overflow:hidden;aspect-ratio:16/9;background:#0e1a2e;position:relative}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.poster{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#fff;text-decoration:none;background:radial-gradient(120% 90% at 50% 0%,#3473ba,#0e1a2e);text-align:center;padding:16px}
+.poster .play{width:78px;height:78px;border-radius:50%;background:var(--red);border:3px solid #fff;display:grid;place-items:center}.poster .play svg{width:34px;height:34px;margin-left:5px}
+.poster b{font:700 22px/1.2 "Balsamiq Sans",sans-serif}
+.eps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ep{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;background:var(--card);border:2.5px solid var(--line);border-radius:12px;padding:10px 12px}
+.tm{font:700 16px "Balsamiq Sans",sans-serif;background:var(--yel);color:#1b1d24;border:2.5px solid #1b1d24;border-radius:10px;min-width:64px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer;white-space:nowrap}
+.ep b{display:block;font-size:17px}.ep .muted{font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{font:700 14px/1 Nunito,sans-serif;color:var(--ink);background:transparent;border:2px solid var(--line);border-radius:999px;padding:7px 10px;cursor:pointer;min-height:34px}
+.chip:hover{background:var(--band)}.chip.on{background:var(--ink);color:var(--bg)}
+.tip1{margin-top:14px;font-size:15px}
+</style>
+<section class="band" id="video" aria-labelledby="h-video">
+  <div class="wrap">
+    <h2 id="h-video">Смотрим видео</h2>
+    <p class="muted" style="margin-top:6px;max-width:720px">В мультике мало слов, поэтому каждое важно. Перед каждым эпизодом нажми на слова в его карточке, чтобы услышать их, а во время просмотра лови их на слух.</p>
+    <div class="vg">
+      <div><div class="player" id="player"></div><p class="tip1 muted">Субтитры на YouTube: значок CC → English. Они созданы автоматически, поэтому иногда ошибаются: например, вместо <i>lie in the snow</i> там написано <i>line the snow</i>.</p></div>
+      <ol class="eps" id="eps"></ol>
+    </div>
+  </div>
+</section>
+
+<style>
+.grp{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.wg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.wc{background:var(--card);border:2.5px solid var(--line);border-radius:14px;padding:14px 14px 12px;display:flex;flex-direction:column;gap:6px;position:relative}
+.wc .en{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.wc .en b{font:700 24px/1.1 "Balsamiq Sans",sans-serif}
+.wc .ipa{color:var(--mut);font-size:15px}
+.wc .ru{font-weight:800}.wc .note{font-size:14px;color:var(--mut)}
+.wc .ex{display:flex;gap:8px;align-items:flex-start;border-top:2px dashed var(--shade);padding-top:8px;margin-top:auto;font-size:15px}
+.wc .epb{position:absolute;right:12px;top:-12px;background:var(--sky);color:#fff;font:700 12px/1 Nunito,sans-serif;border:2px solid var(--line);border-radius:999px;padding:4px 8px}
+.wc.known{border-color:var(--ok)}.wc.known::after{content:"знаю";position:absolute;left:12px;top:-12px;background:var(--ok);color:var(--bg);font:800 12px/1 Nunito,sans-serif;border-radius:999px;padding:4px 8px}
+</style>
+<section class="band" id="words" aria-labelledby="h-words">
+  <div class="wrap">
+    <h2 id="h-words">20 слов и фраз из мультика</h2>
+    <p class="muted" style="margin-top:6px;max-width:720px">Послушай каждое слово и пример. Транскрипция британская. Цветная метка показывает, в каком эпизоде звучит слово.</p>
+    <div class="grp" id="grp" role="group" aria-label="Темы"></div>
+    <div class="wg" id="wg"></div>
+  </div>
+</section>
+
+<style>
+#memo{background:var(--band)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 16px}
+.tab{font:700 17px/1.1 "Balsamiq Sans",sans-serif;color:var(--ink);background:var(--card);border:2.5px solid var(--line);border-radius:12px;padding:10px 16px;min-height:46px;cursor:pointer}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.stage{background:var(--card);border:3px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,28px);min-height:380px}
+.stage h3{margin-bottom:4px}.how{color:var(--mut);margin-bottom:16px;max-width:680px}
+.fcw{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,300px);gap:24px;align-items:center}
+@media(max-width:760px){.fcw{grid-template-columns:minmax(0,1fr)}}
+.fc{perspective:1200px;height:270px;cursor:pointer}
+.fci{position:relative;height:100%;transition:transform .5s;transform-style:preserve-3d}.fc.flip .fci{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:3px solid var(--line);border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:18px;text-align:center;background:#bfe3fb;color:#1b1d24}
+.face.back{transform:rotateY(180deg);background:var(--yel)}
+.face .big{font:700 clamp(30px,5vw,44px)/1.1 "Balsamiq Sans",sans-serif}.face .sm{font-size:16px;max-width:460px}
+.face .hint{position:absolute;bottom:10px;font-size:13px;opacity:.7}
+.side{display:grid;gap:10px}.bar{height:14px;border:2.5px solid var(--line);border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+.seg{display:flex;border:2.5px solid var(--line);border-radius:12px;overflow:hidden}.seg button{flex:1;font:700 15px Nunito,sans-serif;background:var(--card);color:var(--ink);border:0;min-height:42px;cursor:pointer}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.mg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:760px}
+@media(max-width:520px){.mg{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tile{min-height:92px;border:2.5px solid var(--line);border-radius:12px;background:var(--sky);color:#fff;font:700 16px/1.2 Nunito,sans-serif;cursor:pointer;padding:8px;display:grid;place-items:center;text-align:center;box-shadow:0 3px 0 var(--line)}
+.tile svg{width:34px;height:34px;opacity:.85}.tile.open{background:var(--card);color:var(--ink)}.tile.en{font-family:"Balsamiq Sans",sans-serif;font-size:18px}
+.tile.ok{background:var(--okbg);color:var(--ok);border-color:var(--ok);box-shadow:none;cursor:default}
+.lq{display:grid;gap:16px;max-width:640px}
+.bigplay{width:96px;height:96px;border-radius:50%;background:var(--red);color:#fff;border:3px solid var(--line);box-shadow:0 4px 0 var(--line);cursor:pointer;display:grid;place-items:center}.bigplay svg{width:42px;height:42px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}@media(max-width:480px){.opts{grid-template-columns:minmax(0,1fr)}}
+.opt{font:700 17px/1.25 Nunito,sans-serif;color:var(--ink);background:var(--card);border:2.5px solid var(--line);border-radius:12px;min-height:56px;padding:10px 14px;cursor:pointer;text-align:left;box-shadow:0 3px 0 var(--line)}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}.opt.no{background:var(--badbg);border-color:var(--bad)}
+.gq{font:700 clamp(21px,3vw,27px)/1.6 "Balsamiq Sans",sans-serif;max-width:820px}
+.gq input{font:700 21px "Balsamiq Sans",sans-serif;color:var(--ink);background:var(--bg);border:0;border-bottom:3px solid var(--line);width:9em;max-width:100%;padding:0 6px;text-align:center}
+.gq input.ok{border-color:var(--ok);color:var(--ok)}.gq input.no{border-color:var(--bad);animation:shk .35s}
+@keyframes shk{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}.dot{width:34px;height:34px;border-radius:50%;border:2.5px solid var(--line);background:var(--card);color:var(--ink);font:700 14px Nunito,sans-serif;cursor:pointer}
+.dot.cur{background:var(--yel);color:#1b1d24}.dot.done{background:var(--ok);color:var(--bg);border-color:var(--ok)}
+.fb{min-height:28px;margin-top:10px;font-weight:700}
+.done-card{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.done-card svg{width:64px;height:64px;color:var(--sky)}
+</style>
+<section class="band" id="memo" aria-labelledby="h-memo">
+  <div class="wrap">
+    <h2 id="h-memo">Запоминаем</h2>
+    <div class="tabs" role="tablist" aria-label="Игры на запоминание">
+      <button class="tab" role="tab" id="t-fc" aria-controls="p-fc" aria-selected="true">Карточки</button>
+      <button class="tab" role="tab" id="t-mem" aria-controls="p-mem" aria-selected="false">Найди пары</button>
+      <button class="tab" role="tab" id="t-lis" aria-controls="p-lis" aria-selected="false">Послушай и выбери</button>
+      <button class="tab" role="tab" id="t-gap" aria-controls="p-gap" aria-selected="false">Вспомни слово</button>
+    </div>
+    <div class="stage" role="tabpanel" id="p-fc" aria-labelledby="t-fc">
+      <h3>Карточки</h3><p class="how">Посмотри на слово, вспомни перевод и переверни карточку. «Знаю» убирает карточку из колоды, «Ещё повторю» отправляет её в конец.</p>
+      <div class="fcw">
+        <div class="fc" id="fc" tabindex="0" role="button" aria-label="Перевернуть карточку"></div>
+        <div class="side">
+          <div class="seg" role="group" aria-label="Сторона карточки"><button id="dEn" aria-pressed="true">EN → RU</button><button id="dRu" aria-pressed="false">RU → EN</button></div>
+          <div class="row"><button class="btn" id="fcFlip">Перевернуть</button><button class="btn spk" id="fcSay" aria-label="Послушать слово"></button></div>
+          <div class="row"><button class="btn pri" id="fcKnow">Знаю</button><button class="btn" id="fcAgain">Ещё повторю</button></div>
+          <p id="fcCount" class="muted"></p><div class="bar"><i id="fcBar"></i></div>
+          <button class="btn" id="fcReset" style="justify-self:start">Начать заново</button>
+        </div>
+      </div>
+    </div>
+    <div class="stage" role="tabpanel" id="p-mem" aria-labelledby="t-mem" hidden>
+      <h3>Найди пары</h3><p class="how">Открывай по две карточки и ищи пару: английское слово и его перевод. Английское слово звучит, когда ты его открываешь.</p>
+      <div class="mg" id="mg"></div>
+      <div class="row" style="margin-top:16px"><button class="btn pri" id="memNew">Новая партия</button><span id="memInfo" class="muted"></span></div>
+    </div>
+    <div class="stage" role="tabpanel" id="p-lis" aria-labelledby="t-lis" hidden>
+      <h3>Послушай и выбери</h3><p class="how">Нажми на красную кнопку, послушай слово и выбери перевод. Можно слушать сколько угодно раз. Всего 10 слов.</p>
+      <div class="lq" id="lq"></div>
+    </div>
+    <div class="stage" role="tabpanel" id="p-gap" aria-labelledby="t-gap" hidden>
+      <h3>Вспомни слово</h3><p class="how">Впиши слово из урока. Подсказка покажет перевод и первую букву. Когда ответ верный, предложение прозвучит целиком.</p>
+      <div class="dots" id="gdots"></div>
+      <div id="gbox"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.rg{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(250px,1fr);gap:24px;margin-top:18px;align-items:start}
+@media(max-width:860px){.rg{grid-template-columns:minmax(0,1fr)}}
+.story{background:var(--card);border:3px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,30px)}
+.story h3{font-size:20px;margin:18px 0 6px;display:flex;align-items:center;gap:8px}.story h3:first-child{margin-top:0}
+.story h3 span{font:700 12px/1 Nunito,sans-serif;background:var(--sky);color:#fff;border:2px solid var(--line);border-radius:999px;padding:4px 8px}
+.story p{font-size:18px;line-height:1.75;max-width:68ch}
+.sn{cursor:pointer;border-radius:6px;padding:1px 2px;transition:background .15s}.sn:hover{background:var(--band)}
+.sn.cur{background:color-mix(in srgb,var(--sky) 30%,transparent)}.sn.you{background:color-mix(in srgb,var(--yel) 55%,transparent)}
+.vw{font:inherit;font-weight:800;line-height:inherit;background:none;color:inherit;border:0;border-bottom:3px solid var(--red);border-radius:0;cursor:help;padding:0 1px;margin:0}.vw:hover{background:color-mix(in srgb,var(--red) 14%,transparent)}
+.story.tr .vw::after{content:" (" attr(data-ru) ")";font-weight:600;font-size:14px;color:var(--mut)}
+.tools{display:grid;gap:12px}@media(min-width:861px){.tools{position:sticky;top:90px}}
+.tbox{background:var(--band);border:2.5px solid var(--line);border-radius:14px;padding:14px}
+.tbox h3{font-size:18px;margin-bottom:8px}.tbox p{font-size:15px}
+.chk{display:flex;gap:10px;align-items:center;font-weight:700;min-height:44px;cursor:pointer}.chk input{width:22px;height:22px;accent-color:var(--red)}
+.gl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 10px;font-size:15px;margin:0}.gl dt{font-weight:800}.gl dd{margin:0;color:var(--mut)}
+#tip{position:absolute;z-index:60;background:var(--card);border:2.5px solid var(--line);border-radius:12px;box-shadow:0 4px 0 var(--line);padding:10px 12px;display:none;gap:10px;align-items:center;max-width:280px}
+#tip b{font:700 19px "Balsamiq Sans",sans-serif;display:block}#tip span{font-size:15px}
+.tasks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:24px}@media(max-width:860px){.tasks{grid-template-columns:minmax(0,1fr)}}
+.task{background:var(--card);border:3px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,24px)}
+.task h3{margin-bottom:4px}
+.tf{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.tf li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 10px;align-items:center;border-bottom:2px dashed var(--shade);padding-bottom:8px}
+.tfb{display:flex;gap:6px}.tfb button{font:700 15px Nunito,sans-serif;min-width:58px;min-height:40px;border:2.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer}
+.tfb button.ok{background:var(--okbg);border-color:var(--ok)}.tfb button.no{background:var(--badbg);border-color:var(--bad)}
+.tf .why{grid-column:1/-1;font-size:14px;font-weight:700}
+.pool,.picked{display:grid;gap:8px;margin-top:12px}
+.ev{font:700 15px/1.3 Nunito,sans-serif;text-align:left;color:var(--ink);background:var(--band);border:2.5px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;cursor:pointer}
+.picked .ev{background:var(--card);cursor:default;display:flex;gap:10px}.picked .ev i{font-style:normal;font-family:"Balsamiq Sans",sans-serif;min-width:20px}
+.picked .ev.ok{background:var(--okbg);border-color:var(--ok)}.picked .ev.no{background:var(--badbg);border-color:var(--bad)}
+.picked:empty::before{content:"Здесь появится твой порядок";color:var(--mut);font-size:15px;border:2.5px dashed var(--shade);border-radius:10px;padding:12px}
+</style>
+<section class="band" id="read" aria-labelledby="h-read">
+  <div class="wrap">
+    <h2 id="h-read">Читаем: A Winter Full of Surprises</h2>
+    <p class="muted" style="margin-top:6px;max-width:760px">Рассказ по мотивам видео. Нажми на любое предложение, чтобы его послушать. Подчёркнутые слова из урока: нажми, и появится перевод.</p>
+    <div class="rg">
+      <article class="story" id="story" aria-live="off"></article>
+      <aside class="tools">
+        <div class="tbox">
+          <h3>Слушаем</h3>
+          <div class="row"><button class="btn pri" id="playAll">Слушать всё</button><button class="btn" id="shadow">Слушай и повторяй</button></div>
+          <p class="muted" style="margin-top:8px">В режиме «Слушай и повторяй» после каждого предложения есть пауза: предложение подсвечивается жёлтым, и ты читаешь его вслух сам(а).</p>
+          <label class="chk"><input type="checkbox" id="showTr"> Показать перевод слов из урока</label>
+        </div>
+        <div class="tbox">
+          <h3>Ещё полезные слова</h3>
+          <dl class="gl" id="gloss"></dl>
+        </div>
+      </aside>
+    </div>
+    <div class="tasks">
+      <div class="task">
+        <h3>True or False?</h3><p class="muted">Верно или нет? Отвечай по рассказу.</p>
+        <ul class="tf" id="tf"></ul><p class="fb" id="tfScore"></p>
+      </div>
+      <div class="task">
+        <h3>Put the events in order</h3><p class="muted">Нажимай на события в том порядке, в котором они происходят в рассказе.</p>
+        <div class="pool" id="pool"></div>
+        <div class="picked" id="picked"></div>
+        <div class="row" style="margin-top:12px"><button class="btn pri" id="ordCheck">Проверить</button><button class="btn" id="ordReset">Сбросить</button></div>
+        <p class="fb" id="ordFb"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+#hw{background:var(--band)}
+.hwg{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(240px,1fr);gap:24px;margin-top:18px;align-items:start}@media(max-width:860px){.hwg{grid-template-columns:minmax(0,1fr)}}
+.form{background:var(--card);border:3px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,26px);display:grid;gap:16px}
+.form label{font-weight:800;display:grid;gap:6px}.form label small{font-weight:600;color:var(--mut);font-size:14px}
+.form input,.form textarea{font:16px/1.5 Nunito,sans-serif;color:var(--ink);background:var(--bg);border:2.5px solid var(--line);border-radius:12px;padding:10px 12px;width:100%}
+.form textarea{resize:vertical;min-height:170px}
+.used .chip{cursor:default}.used .chip.on{background:var(--ok);border-color:var(--ok);color:var(--bg)}
+.mail{font-weight:800;overflow-wrap:anywhere}
+</style>
+<section class="band" id="hw" aria-labelledby="h-hw">
+  <div class="wrap">
+    <h2 id="h-hw">Домашнее задание</h2>
+    <div class="hwg">
+      <form class="form" id="hwForm" autocomplete="off">
+        <label for="hwName">Как тебя зовут?<input id="hwName" maxlength="60"></label>
+        <label for="hwText">1. My snow day <small>Напиши 5–8 предложений: как ты провёл(а) снежный или просто зимний выходной? Что ты делал(а), что почувствовал(а)? Используй минимум 5 слов из урока: они загорятся зелёным справа.</small><textarea id="hwText" placeholder="Last winter we had a snow day..."></textarea></label>
+        <label for="hwFav">2. Which story did you like most? Why? <small>1–2 предложения по-английски.</small><textarea id="hwFav" style="min-height:90px" placeholder="I liked the story about..."></textarea></label>
+        <div class="row"><button class="btn pri" type="submit" id="hwSend">Отправить учителю</button><span class="muted" id="hwCount"></span></div>
+        <div id="hwRes"></div>
+      </form>
+      <div class="tbox">
+        <h3>Слова из урока в твоём тексте</h3>
+        <div class="chips used" id="used"></div>
+        <p class="muted" style="margin-top:12px">Вместе с текстом учитель получит твои результаты: сколько карточек ты знаешь, сколько слов вспомнил(а) и какие слова стоит повторить.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<div id="tip" role="dialog" aria-label="Перевод слова"></div>
+
+<script src="../voice.js"></script>
+<script>
+{
+/*DATA*/
+const G=["Снег и лёд","Чувства и друзья","Рождество","Фразы"];
+const W=[
+ {id:"snowday",g:0,ep:1,en:"snow day",ipa:"ˈsnəʊ deɪ",ru:"снежный выходной",note:"день, когда из-за снега нет уроков",ex:"It's a snow day, so there's no school today.",m:/snow ?days?/},
+ {id:"angel",g:0,ep:1,en:"snow angel",ipa:"ˈsnəʊ ˌeɪndʒəl",ru:"снежный ангел",note:"ложишься в снег и машешь руками и ногами",ex:"Pigpen made the dirtiest snow angel in the world.",m:/snow ?angels?/},
+ {id:"layer",g:0,ep:1,en:"layer",ipa:"ˈleɪə",ru:"слой (одежды)",note:"",ex:"Marcie is wearing three layers, but she still feels cold.",m:/\blayers?\b/},
+ {id:"waterproof",g:0,ep:1,en:"waterproof",ipa:"ˈwɔːtəpruːf",ru:"непромокаемый",note:"",ex:"Only two of her layers are waterproof.",m:/waterproof/},
+ {id:"sled",g:0,ep:1,en:"sled",ipa:"sled",ru:"санки",note:"в Британии чаще говорят sledge /sledʒ/",ex:"Rerun's sled slid down the hill without him.",m:/\bsled(s|ge|ges|ging)?\b/},
+ {id:"mount",g:0,ep:1,en:"mountaineer",ipa:"ˌmaʊntɪˈnɪə",ru:"альпинист",note:"",ex:"Snoopy is a famous mountaineer. He climbs the highest hills.",m:/mountaineers?/},
+ {id:"rink",g:0,ep:3,en:"ice rink",ipa:"ˈaɪs rɪŋk",ru:"каток",note:"",ex:"Snoopy invited all his friends to his ice rink.",m:/\brinks?\b/},
+ {id:"disap",g:1,ep:1,en:"disappointing",ipa:"ˌdɪsəˈpɔɪntɪŋ",ru:"разочаровывающий",note:"так Charlie Brown назвал своего снежного ангела",ex:"We didn't raise much money. That's disappointing.",m:/disappointing/},
+ {id:"impressive",g:1,ep:1,en:"impressive",ipa:"ɪmˈpresɪv",ru:"впечатляющий",note:"",ex:"Your snow angel is huge. It's really impressive!",m:/impressive/},
+ {id:"shame",g:1,ep:3,en:"it's a shame",ipa:"ɪts ə ˈʃeɪm",ru:"жаль",note:"It's a shame you can't come. — Жаль, что ты не сможешь прийти.",ex:"It's a shame Snoopy couldn't go to France.",m:/\bshame\b/},
+ {id:"proud",g:1,ep:5,en:"proud of",ipa:"ˈpraʊd əv",ru:"гордиться (кем-то)",note:"I'm proud of you. — Я тобой горжусь.",ex:"I'm proud of you for waiting, Snoopy.",m:/\bproud\b/},
+ {id:"support",g:1,ep:3,en:"support",ipa:"səˈpɔːt",ru:"поддержка",note:"и глагол: поддерживать",ex:"It's nice to have the support of so many friends.",m:/\bsupport/},
+ {id:"stocking",g:2,ep:4,en:"stocking",ipa:"ˈstɒkɪŋ",ru:"рождественский носок",note:"в него кладут подарки",ex:"Woodstock hung his stocking on his nest.",m:/stockings?/},
+ {id:"snuggle",g:2,ep:4,en:"snuggled up",ipa:"ˌsnʌɡəld ˈʌp",ru:"уютно укутавшись",note:"to snuggle up — устроиться уютно, прижаться",ex:"The little bird was snuggled up warm in his bed.",m:/snuggl/},
+ {id:"creative",g:2,ep:5,en:"creative",ipa:"kriˈeɪtɪv",ru:"творческий",note:"",ex:"Your art is so creative!",m:/creative/},
+ {id:"worth",g:2,ep:5,en:"worth the wait",ipa:"ˌwɜːθ ðə ˈweɪt",ru:"стоило подождать",note:"",ex:"The present was definitely worth the wait.",m:/worth the wait/},
+ {id:"try",g:3,ep:1,en:"give it a try",ipa:"ˌɡɪv ɪt ə ˈtraɪ",ru:"попробовать",note:"",ex:"I don't like the cold, but okay, I'll give it a try.",m:/g[ia]ve it a try/},
+ {id:"raise",g:3,ep:2,en:"raise money",ipa:"ˌreɪz ˈmʌni",ru:"собирать деньги",note:"",ex:"The kids tried to raise money for Snoopy's trip.",m:/rais(e|ed|es|ing)\b.{0,12}money/},
+ {id:"gameon",g:3,ep:3,en:"Game on!",ipa:"ˌɡeɪm ˈɒn",ru:"Игра началась!",note:"так говорят перед игрой или соревнованием",ex:"Game on, Snoopy! Let's play!",m:/game on/},
+ {id:"dontmind",g:3,ep:3,en:"Don't mind if I do.",ipa:"dəʊnt ˈmaɪnd ɪf aɪ ˈduː",ru:"С удовольствием, не откажусь.",note:"так отвечают, когда что-то предлагают",ex:"Hot chocolate? Don't mind if I do!",m:/mind if i do/}
+];
+const E=[
+ {t:0,s:15,n:"Snowy activities",ru:"Горка, санки и снежные ангелы",w:["snowday","sled","mount","angel","disap","impressive","layer","waterproof","try"]},
+ {t:96,s:96,n:"Fundraising for Snoopy",ru:"Деньги на поездку во Францию",w:["raise","disap"]},
+ {t:288,s:288,n:"Support and skating",ru:"Поддержка друзей и каток",w:["support","shame","rink","gameon","dontmind"]},
+ {t:447,s:447,n:"'Twas the night before",ru:"Ночь перед Рождеством",w:["stocking","snuggle"]},
+ {t:508,s:508,n:"Christmas presents",ru:"Подарки",w:["creative","proud","worth"]}
+];
+const STORY=[
+ {h:"On the hill",ep:1,s:[
+  "It was a {snow day|snowday}, so there was no school, and all the kids were playing outside.",
+  "Little Rerun was crying, because his {sled|sled} slid down the hill without him.",
+  "Snoopy turned into a world-famous {mountaineer|mount} and climbed up to get it back."]},
+ {h:"Snow angels",ep:1,s:[
+  "Then the friends lay down in the snow and made {snow angels|angel}.",
+  "One friend called his angel Archangel Michael the Mighty.",
+  "When he asked Charlie Brown about the name of his angel, Charlie Brown said, '{Disappointing|disap}.'",
+  "Marcie looked at the angels and said, '{Impressive|impressive}.'",
+  "But she didn't want to lie in the snow, because she was wearing three {layers|layer}, and only two of them were {waterproof|waterproof}.",
+  "In the end she said, 'Okay, I'll {give it a try|try}.'"]},
+ {h:"Money for Snoopy",ep:2,s:[
+  "Later, the kids tried to {raise money|raise} for Snoopy, because they wanted to send him to France.",
+  "But they only had one dollar and seventy-five cents, and that wasn't enough for a plane ticket.",
+  "'Well, that's {disappointing|disap},' said Charlie Brown. 'I'm sorry, Snoopy.'",
+  "Still, it was nice to have the {support|support} of so many friends.",
+  "'{It's a shame|shame} Snoopy couldn't go to France,' someone said. 'But he's already a winner here!'"]},
+ {h:"On the rink",ep:3,s:[
+  "Soon Snoopy invited everyone to his {ice rink|rink}.",
+  "'{Game on|gameon}, Snoopy!' the kids shouted, and they skated and laughed all afternoon.",
+  "At the end, there was a treat for everyone. '{Don't mind if I do|dontmind}!' said one of the kids happily."]},
+ {h:"The night before Christmas",ep:4,s:[
+  "On the night before Christmas, the whole street was quiet.",
+  "Woodstock hung his {stocking|stocking} on his nest with great care.",
+  "Then he went to bed and was {snuggled up|snuggle} warm, dreaming about sugar plums.",
+  "The kids listening to the story had a question: what is a sugar plum?",
+  "A plum with sugar? And what is a plum? In the end, they just got back to the story."]},
+ {h:"Presents",ep:5,s:[
+  "On Christmas Day, Charlie Brown gave his friends pictures that he made himself.",
+  "They loved his art from the heart. 'It's so {creative|creative}!' they said.",
+  "Snoopy got a present too, and Charlie Brown was {proud of|proud} him for waiting.",
+  "Inside the box there was another box, and inside that box there was another one!",
+  "But Snoopy loves opening presents more than anything, so it was definitely {worth the wait|worth}."]}
+];
+const GLOSS=[["slid","соскользнул (slide – slid – slid)"],["world-famous","всемирно известный"],["lay down","легли (lie – lay – lain)"],["enough","достаточно"],["plane ticket","билет на самолёт"],["winner","победитель"],["treat","угощение"],["nest","гнездо"],["with great care","очень бережно"],["sugar plum","конфета-драже, «сахарная слива»"],["art from the heart","творчество от души"],["inside","внутри"],["definitely","точно, определённо"]];
+const TF=[
+ {s:"Rerun's sled slid down the hill without him.",a:true},
+ {s:"Charlie Brown called his snow angel 'Impressive'.",a:false,why:"Он назвал его 'Disappointing'. 'Impressive' сказала Марси."},
+ {s:"Marcie was wearing two layers.",a:false,why:"Three layers, и только два из них waterproof."},
+ {s:"The kids raised a lot of money for Snoopy.",a:false,why:"Всего one dollar and seventy-five cents."},
+ {s:"Snoopy invited his friends to his ice rink.",a:true},
+ {s:"Woodstock hung his stocking on his nest.",a:true},
+ {s:"Charlie Brown's friends didn't like his art.",a:false,why:"They loved it: 'It's so creative!'"},
+ {s:"Snoopy's present was a box inside a box.",a:true}
+];
+const ORD=["Rerun's sled slides down the hill.","Charlie Brown calls his snow angel 'Disappointing'.","The kids raise $1.75 for Snoopy.","Everyone skates on Snoopy's ice rink.","Woodstock hangs his stocking on his nest.","Snoopy opens a box inside a box."];
+const GAP=[
+ {s:"School is closed because of the snow. It's a ___!",a:"snow day",id:"snowday"},
+ {s:"Put on another ___ of clothes. It's freezing outside.",a:"layer",id:"layer"},
+ {s:"My boots aren't ___, so my feet are wet.",a:"waterproof",id:"waterproof"},
+ {s:"I've never skated before, but I'll give it a ___.",a:"try",id:"try"},
+ {s:"Our class is selling cakes to ___ money for a school trip.",a:"raise",id:"raise"},
+ {s:"It's a ___ you can't come to the party.",a:"shame",id:"shame"},
+ {s:"Thank you for your ___. You're a real friend.",a:"support",id:"support"},
+ {s:"We can play hockey at the ice ___ near my house.",a:"rink",id:"rink"},
+ {s:"Mum hung a red ___ by the fireplace for my presents.",a:"stocking",id:"stocking"},
+ {s:"You did a great job. I'm so ___ of you!",a:"proud",id:"proud"},
+ {s:"The film was long, but the ending was worth the ___.",a:"wait",id:"worth"},
+ {s:"I was ___ up in a warm blanket with a cup of tea.",a:"snuggled",id:"snuggle"}
+];
+/*ENDDATA*/
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const KEY="snow-day-v1",TEACHER="editorshasuka@gmail.com",VID="J2GAAN24TUc";
+const byId=Object.fromEntries(W.map(w=>[w.id,w]));
+const plain=s=>s.replace(/\{([^|}]+)\|[^}]+\}/g,"$1");
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=s=>String(s).toLowerCase().replace(/[’`]/g,"'").replace(/\s+/g," ").trim();
+const fmt=t=>Math.floor(t/60)+":"+String(t%60).padStart(2,"0");
+const SPK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const FLK='<svg aria-hidden="true"><use href="#flk"/></svg>';
+const spk=(t,sm)=>`<button class="btn spk${sm?" sm":""}" data-say="${esc(t)}" aria-label="Послушать">${SPK}</button>`;
+
+let S={flakes:0,known:{},rev:{},gap:{},tf:{},ord:0,lis:0,hw:{name:"",text:"",fav:""},sent:0};
+try{const r=JSON.parse(localStorage.getItem(KEY)||"null");if(r)S=Object.assign(S,r)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+function say(t,cb){
+  if(window.VOICE)return VOICE.speak(t,cb);
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-GB";u.rate=.85;
+    const v=speechSynthesis.getVoices().find(v=>/en[-_]GB/i.test(v.lang));if(v)u.voice=v;if(cb)u.onend=cb;speechSynthesis.speak(u)}catch(e){}
+}
+function hush(){if(window.VOICE)VOICE.stop();else try{speechSynthesis.cancel()}catch(e){}}
+let primed=false;document.addEventListener("pointerdown",()=>primed=true,{capture:true});document.addEventListener("keydown",()=>primed=true,{capture:true});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-say]");if(b){e.stopPropagation();say(b.dataset.say)}});
+
+function flake(n,el){
+  S.flakes+=n;save();$("#flakes").textContent=S.flakes;
+  if(!el)return;const r=el.getBoundingClientRect(),f=document.createElement("span");
+  f.className="plus";f.textContent="+"+n;f.style.left=(r.left+r.width/2+scrollX)+"px";f.style.top=(r.top+scrollY)+"px";
+  document.body.appendChild(f);setTimeout(()=>f.remove(),900);
+}
+$("#flakes").textContent=S.flakes;
+
+/* snow in the strip */
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+$$(".fl").forEach(g=>{const [x,y,w,h]=g.dataset.box.split(" ").map(Number);let out="";
+  for(let i=0;i<+g.dataset.n;i++)out+=`<circle cx="${(x+rnd()*w).toFixed(1)}" cy="${(y+rnd()*h*.75).toFixed(1)}" r="${(1.6+rnd()*3).toFixed(1)}" fill="#fff" opacity="${(.55+rnd()*.4).toFixed(2)}"/>`;
+  g.innerHTML=out});
+
+/* ---------- video ---------- */
+const embed=/github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
+const yurl=t=>`https://www.youtube.com/watch?v=${VID}&t=${t}s`;
+$("#player").innerHTML=embed
+ ?`<iframe id="yt" src="https://www.youtube-nocookie.com/embed/${VID}?rel=0" title="The Snoopy Show: Winter Wonderland Adventure" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`
+ :`<a class="poster" href="${yurl(0)}" target="_blank" rel="noopener"><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="#fff"/></svg></span><b>Смотреть на YouTube</b><span>10 минут · 5 историй</span></a>`;
+$("#eps").innerHTML=E.map((e,i)=>`<li class="ep"><a class="tm" href="${yurl(e.s)}" target="_blank" rel="noopener" data-t="${e.s}" aria-label="Эпизод ${i+1} с ${fmt(e.t)}">${fmt(e.t)}</a><div><b>${i+1}. ${esc(e.n)}</b><span class="muted">${esc(e.ru)}</span><div class="chips">${e.w.map(id=>`<button class="chip" data-say="${esc(byId[id].en)}">${esc(byId[id].en)}</button>`).join("")}</div></div></li>`).join("");
+if(embed)$("#eps").addEventListener("click",e=>{const a=e.target.closest(".tm");if(!a)return;e.preventDefault();
+  $("#yt").src=`https://www.youtube-nocookie.com/embed/${VID}?rel=0&autoplay=1&start=${a.dataset.t}`;$("#player").scrollIntoView({behavior:"smooth",block:"center"})});
+
+/* ---------- words ---------- */
+let wg=-1;
+function words(){
+  $("#grp").innerHTML=["Все",...G].map((g,i)=>`<button class="chip${wg===i-1?" on":""}" data-g="${i-1}" aria-pressed="${wg===i-1}">${esc(g)}</button>`).join("");
+  $("#wg").innerHTML=W.filter(w=>wg<0||w.g===wg).map(w=>`<div class="wc${S.known[w.id]?" known":""}"><span class="epb">Ep ${w.ep}</span>
+   <div class="en"><b>${esc(w.en)}</b>${spk(w.en)}</div><div class="ipa">/${esc(w.ipa)}/</div><div class="ru">${esc(w.ru)}</div>${w.note?`<div class="note">${esc(w.note)}</div>`:""}
+   <div class="ex">${spk(w.ex,1)}<span>${esc(w.ex)}</span></div></div>`).join("");
+}
+$("#grp").addEventListener("click",e=>{const b=e.target.closest("[data-g]");if(b){wg=+b.dataset.g;words()}});
+words();
+
+/* ---------- tabs ---------- */
+$$(".tab").forEach(t=>t.addEventListener("click",()=>{hush();
+  $$(".tab").forEach(x=>{const on=x===t;x.setAttribute("aria-selected",on);$("#"+x.getAttribute("aria-controls")).hidden=!on})}));
+
+/* ---------- flashcards ---------- */
+let deck=[],dir="en";
+function fcDeck(){deck=shuffle(W.filter(w=>!S.known[w.id]).map(w=>w.id))}
+function fcShow(){
+  const n=Object.keys(S.known).filter(k=>byId[k]).length;
+  $("#fcCount").textContent=`Знаю ${n} из ${W.length}`+(deck.length?` · в колоде ${deck.length}`:"");$("#fcBar").style.width=(n/W.length*100)+"%";
+  const fc=$("#fc");fc.classList.remove("flip");
+  ["#fcKnow","#fcAgain","#fcFlip","#fcSay"].forEach(s=>$(s).disabled=!deck.length);
+  if(!deck.length){fc.innerHTML=`<div class="fci"><div class="face"><div class="done-card">${FLK}<div><div class="big" style="font-size:30px">Все карточки выучены!</div><p class="sm">Нажми «Начать заново», чтобы повторить их ещё раз.</p></div></div></div></div>`;return}
+  const w=byId[deck[0]];
+  const enSide=`<div class="big">${esc(w.en)}</div><div class="sm">/${esc(w.ipa)}/</div>`;
+  const ruSide=`<div class="big" style="font-size:clamp(26px,4vw,36px)">${esc(w.ru)}</div>${w.note?`<div class="sm">${esc(w.note)}</div>`:""}`;
+  const ex=`<div class="sm" style="margin-top:6px"><i>${esc(w.ex)}</i></div>`;
+  fc.innerHTML=`<div class="fci"><div class="face">${dir==="en"?enSide:ruSide}<span class="hint">нажми, чтобы перевернуть</span></div><div class="face back">${dir==="en"?ruSide+ex:enSide+ex}</div></div>`;
+  if(dir==="en"&&primed)setTimeout(()=>say(w.en),150);
+}
+function fcFlip(){if(!deck.length)return;const fc=$("#fc");fc.classList.toggle("flip");if(dir==="ru"&&fc.classList.contains("flip"))say(byId[deck[0]].en)}
+$("#fc").addEventListener("click",fcFlip);$("#fc").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();fcFlip()}});
+$("#fcFlip").onclick=fcFlip;$("#fcSay").innerHTML=SPK;$("#fcSay").onclick=()=>deck.length&&say(byId[deck[0]].en);
+$("#fcKnow").onclick=e=>{const id=deck.shift();S.known[id]=1;delete S.rev[id];flake(1,e.currentTarget);save();fcShow();words()};
+$("#fcAgain").onclick=()=>{const id=deck.shift();S.rev[id]=1;deck.push(id);save();fcShow()};
+$("#fcReset").onclick=()=>{S.known={};save();fcDeck();fcShow();words()};
+const setDir=d=>{dir=d;$("#dEn").setAttribute("aria-pressed",d==="en");$("#dRu").setAttribute("aria-pressed",d==="ru");fcShow()};
+$("#dEn").onclick=()=>setDir("en");$("#dRu").onclick=()=>setDir("ru");
+fcDeck();
+
+/* ---------- memory pairs ---------- */
+let mm={t:[],open:[],moves:0,lock:false};
+function memNew(){const ws=shuffle(W).slice(0,6);mm={t:shuffle(ws.flatMap(w=>[{id:w.id,x:w.en,k:"en"},{id:w.id,x:w.ru,k:"ru"}])).map(o=>Object.assign(o,{ok:false})),open:[],moves:0,lock:false};memDraw()}
+function memDraw(){
+  $("#mg").innerHTML=mm.t.map((o,i)=>{const show=o.ok||mm.open.includes(i);return `<button class="tile${show?" open":""}${o.ok?" ok":""}${show&&o.k==="en"?" en":""}" data-i="${i}" aria-label="${show?esc(o.x):"Закрытая карточка"}">${show?esc(o.x):FLK}</button>`}).join("");
+  const left=mm.t.filter(o=>!o.ok).length/2;
+  $("#memInfo").textContent=left?`Ходов: ${mm.moves} · осталось пар: ${left}`:`Все пары найдены за ${mm.moves} ходов!`;
+}
+$("#mg").addEventListener("click",e=>{const b=e.target.closest(".tile");if(!b||mm.lock)return;const i=+b.dataset.i,o=mm.t[i];
+  if(o.ok||mm.open.includes(i))return;mm.open.push(i);if(o.k==="en")say(byId[o.id].en);
+  if(mm.open.length===2){mm.moves++;const [a,c]=mm.open.map(j=>mm.t[j]);
+    if(a.id===c.id){a.ok=c.ok=true;mm.open=[];flake(1,b);if(mm.t.every(x=>x.ok))setTimeout(()=>flake(3,$("#memNew")),300)}
+    else{mm.lock=true;setTimeout(()=>{mm.open=[];mm.lock=false;memDraw()},1000)}}
+  memDraw()});
+$("#memNew").onclick=memNew;memNew();
+
+/* ---------- listen and choose ---------- */
+let lq={q:[],i:0,ok:0,done:false};
+function lisStart(){lq={q:shuffle(W).slice(0,10).map(w=>({id:w.id,o:shuffle([w.id,...shuffle(W.filter(x=>x.id!==w.id)).slice(0,3).map(x=>x.id)])})),i:0,ok:0,done:false};lisDraw(false)}
+function lisDraw(auto){
+  if(lq.i>=lq.q.length){$("#lq").innerHTML=`<div class="done-card">${FLK}<div><h3>${lq.ok} из ${lq.q.length}</h3><p class="muted">${lq.ok>=8?"Отличный слух!":"Слова, в которых ошибся(лась), попали в список для повторения."}</p></div></div><div class="row"><button class="btn pri" id="lisAgain">Ещё раз</button></div>`;
+    $("#lisAgain").onclick=()=>{lisStart();lisDraw(true)};return}
+  const c=lq.q[lq.i];lq.done=false;
+  $("#lq").innerHTML=`<div class="row" style="gap:18px"><button class="bigplay" id="lisPlay" aria-label="Послушать слово">${SPK}</button><div><b>Слово ${lq.i+1} из ${lq.q.length}</b><p class="muted" id="lisWord">Что это значит?</p></div></div>
+   <div class="opts">${c.o.map(id=>`<button class="opt" data-id="${id}">${esc(byId[id].ru)}</button>`).join("")}</div><div class="row"><button class="btn pri" id="lisNext" hidden>Дальше</button></div>`;
+  $("#lisPlay").onclick=()=>say(byId[c.id].en);
+  if(auto)say(byId[c.id].en);
+  $("#lisNext").onclick=()=>{lq.i++;lisDraw(true)};
+}
+$("#lq").addEventListener("click",e=>{const b=e.target.closest(".opt");if(!b||lq.done)return;const c=lq.q[lq.i];lq.done=true;
+  $$("#lq .opt").forEach(x=>{if(x.dataset.id===c.id)x.classList.add("ok")});
+  if(b.dataset.id===c.id){lq.ok++;flake(1,b)}else{b.classList.add("no");S.rev[c.id]=1;save()}
+  if(lq.i===lq.q.length-1)S.lis=Math.max(S.lis||0,lq.ok),save();
+  $("#lisWord").innerHTML=`<b>${esc(byId[c.id].en)}</b> — ${esc(byId[c.id].ru)}`;$("#lisNext").hidden=false;$("#lisNext").focus()});
+lisStart();
+
+/* ---------- gap fill ---------- */
+let gi=0,gmiss=0;
+function gapDraw(){
+  $("#gdots").innerHTML=GAP.map((g,i)=>`<button class="dot${i===gi?" cur":""}${S.gap[i]?" done":""}" data-i="${i}" aria-label="Предложение ${i+1}">${i+1}</button>`).join("");
+  const g=GAP[gi],w=byId[g.id],solved=!!S.gap[gi];gmiss=0;
+  const [a,b]=g.s.split("___");
+  $("#gbox").innerHTML=`<p class="gq">${esc(a)}<input id="gin" aria-label="Пропущенное слово" autocapitalize="off" spellcheck="false" ${solved?`value="${esc(g.a)}" class="ok" readonly`:""}>${esc(b)}</p>
+   <div class="row" style="margin-top:14px"><button class="btn pri" id="gChk" ${solved?"hidden":""}>Проверить</button><button class="btn" id="gHint" ${solved?"hidden":""}>Подсказка</button>${solved?spk(g.s.replace("___",g.a)):""}<button class="btn" id="gNext">${gi<GAP.length-1?"Следующее":"К первому"}</button></div>
+   <p class="fb" id="gfb">${solved?`<span class="okc">Верно!</span> ${esc(w.en)} — ${esc(w.ru)}`:""}</p>`;
+  const inp=$("#gin");if(!solved)inp.focus({preventScroll:true});
+  inp.addEventListener("keydown",e=>{if(e.key==="Enter")gapCheck()});
+  $("#gChk").onclick=gapCheck;$("#gNext").onclick=()=>{gi=(gi+1)%GAP.length;gapDraw()};
+  $("#gHint").onclick=()=>{$("#gfb").innerHTML=`Подсказка: <b>${esc(w.ru)}</b>, начинается на <b>${esc(g.a[0])}</b> (${g.a.length} букв${g.a.includes(" ")?" с пробелом":""})`};
+}
+function gapCheck(){const g=GAP[gi],inp=$("#gin"),v=norm(inp.value);if(!v)return;
+  if(v===norm(g.a)){S.gap[gi]=1;save();flake(1,inp);say(g.s.replace("___",g.a));gapDraw();return}
+  gmiss++;inp.classList.remove("no");void inp.offsetWidth;inp.classList.add("no");S.rev[g.id]=1;save();
+  $("#gfb").innerHTML=gmiss>=2?`<span class="badc">Правильно: <b>${esc(g.a)}</b>.</span> Впиши его, чтобы закрепить.`:`<span class="badc">Пока нет.</span> Попробуй ещё раз или возьми подсказку.`}
+$("#gdots").addEventListener("click",e=>{const b=e.target.closest(".dot");if(b){gi=+b.dataset.i;gapDraw()}});
+gapDraw();
+
+/* ---------- reading ---------- */
+const SENT=[];
+$("#story").innerHTML=STORY.map(p=>`<h3>${esc(p.h)}<span>Ep ${p.ep}</span></h3><p>${p.s.map(s=>{const k=SENT.push(plain(s))-1;
+  return `<span class="sn" data-k="${k}" tabindex="0" role="button">${esc(s).replace(/\{([^|}]+)\|([^}]+)\}/g,(m,t,id)=>`<button type="button" class="vw" data-id="${id}" data-ru="${esc(byId[id].ru)}">${t}</button>`)}</span>`}).join(" ")}</p>`).join("");
+$("#gloss").innerHTML=GLOSS.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("");
+let play=null;
+function mark(k,cls){$$(".sn").forEach(x=>x.classList.remove("cur","you"));if(k!=null&&cls)$(`.sn[data-k="${k}"]`).classList.add(cls)}
+function stopPlay(){play=null;hush();mark();$("#playAll").textContent="Слушать всё";$("#shadow").textContent="Слушай и повторяй"}
+function run(k,mode){
+  if(!play||play.mode!==mode)return;if(k>=SENT.length){stopPlay();return}
+  play.k=k;mark(k,"cur");const el=$(`.sn[data-k="${k}"]`);if(el.getBoundingClientRect().top>innerHeight-80||el.getBoundingClientRect().top<70)el.scrollIntoView({behavior:"smooth",block:"center"});
+  say(SENT[k],()=>{if(!play||play.mode!==mode)return;
+    if(mode==="shadow"){mark(k,"you");const words=SENT[k].split(" ").length;play.to=setTimeout(()=>run(k+1,mode),1200+words*480)}
+    else run(k+1,mode)});
+}
+function startPlay(mode){const was=play&&play.mode;if(play){clearTimeout(play.to)}stopPlay();if(was===mode)return;
+  play={mode,k:0};$(mode==="all"?"#playAll":"#shadow").textContent="Стоп";run(0,mode)}
+$("#playAll").onclick=()=>startPlay("all");$("#shadow").onclick=()=>startPlay("shadow");
+const tip=$("#tip");
+$("#story").addEventListener("click",e=>{
+  const v=e.target.closest(".vw");
+  if(v){e.stopPropagation();const w=byId[v.dataset.id],r=v.getBoundingClientRect();
+    tip.innerHTML=`${spk(w.en,1)}<div><b>${esc(w.en)}</b><span>${esc(w.ru)}</span></div>`;tip.style.display="flex";
+    tip.style.left=Math.max(8,Math.min(r.left+scrollX,scrollX+document.documentElement.clientWidth-tip.offsetWidth-8))+"px";tip.style.top=(r.bottom+scrollY+8)+"px";say(w.en);return}
+  const s=e.target.closest(".sn");if(s){if(play){clearTimeout(play.to);stopPlay()}mark(+s.dataset.k,"cur");say(SENT[+s.dataset.k],()=>mark())}});
+$("#story").addEventListener("keydown",e=>{const s=e.target.closest(".sn");if(s&&!e.target.closest(".vw")&&(e.key==="Enter"||e.key===" ")){e.preventDefault();s.click()}});
+document.addEventListener("click",e=>{if(!e.target.closest("#tip,.vw"))tip.style.display="none"});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")tip.style.display="none"});
+$("#showTr").onchange=e=>$("#story").classList.toggle("tr",e.target.checked);
+
+/* true / false */
+function tfDraw(){
+  $("#tf").innerHTML=TF.map((q,i)=>{const ans=S.tf[i];const done=ans!==undefined;const right=done&&ans===q.a;
+   return `<li><span class="row" style="gap:8px;flex-wrap:nowrap">${spk(q.s,1)}<span>${esc(q.s)}</span></span><span class="tfb">${[true,false].map(v=>`<button data-i="${i}" data-v="${v}" ${done?"disabled":""} class="${done&&v===q.a?"ok":done&&v===ans?"no":""}">${v?"True":"False"}</button>`).join("")}</span>${done?`<span class="why ${right?"okc":"badc"}">${right?"Верно!":"Не совсем."} ${q.why?esc(q.why):""}</span>`:""}</li>`}).join("");
+  const n=Object.keys(S.tf).length,ok=TF.filter((q,i)=>S.tf[i]===q.a).length;
+  $("#tfScore").innerHTML=n?`Правильно ${ok} из ${TF.length}${n===TF.length?` <button class="btn" id="tfAgain" style="margin-left:8px">Заново</button>`:""}`:"";
+  const ag=$("#tfAgain");if(ag)ag.onclick=()=>{S.tf={};save();tfDraw()};
+}
+$("#tf").addEventListener("click",e=>{const b=e.target.closest(".tfb button");if(!b)return;const i=+b.dataset.i,v=b.dataset.v==="true";S.tf[i]=v;save();if(v===TF[i].a)flake(1,b);tfDraw()});
+tfDraw();
+
+/* order */
+let picked=[];const pool=shuffle(ORD.map((t,i)=>i));
+function ordDraw(res){
+  $("#pool").innerHTML=pool.filter(i=>!picked.includes(i)).map(i=>`<button class="ev" data-i="${i}">${esc(ORD[i])}</button>`).join("");
+  $("#picked").innerHTML=picked.map((i,k)=>`<div class="ev${res?(i===k?" ok":" no"):""}"><i>${k+1}</i><span>${esc(ORD[i])}</span></div>`).join("");
+}
+$("#pool").addEventListener("click",e=>{const b=e.target.closest(".ev");if(!b)return;picked.push(+b.dataset.i);$("#ordFb").textContent="";ordDraw()});
+$("#ordReset").onclick=()=>{picked=[];$("#ordFb").textContent="";ordDraw()};
+$("#ordCheck").onclick=e=>{if(picked.length<ORD.length){$("#ordFb").innerHTML=`<span class="badc">Сначала расставь все ${ORD.length} событий.</span>`;return}
+  const ok=picked.every((i,k)=>i===k);ordDraw(true);
+  $("#ordFb").innerHTML=ok?`<span class="okc">Всё по порядку. Отлично!</span>`:`<span class="badc">Красные стоят не на своём месте.</span> Нажми «Сбросить» и попробуй ещё раз.`;
+  if(ok&&!S.ord){S.ord=1;save();flake(3,e.currentTarget)}};
+ordDraw();
+
+/* ---------- homework ---------- */
+const hwUsed=t=>W.filter(w=>w.m.test(t.toLowerCase()));
+function hwLive(){
+  const t=$("#hwText").value+" "+$("#hwFav").value,u=hwUsed(t).map(w=>w.id),n=(($("#hwText").value.match(/[A-Za-z'’-]+/g))||[]).length;
+  $("#used").innerHTML=W.map(w=>`<span class="chip${u.includes(w.id)?" on":""}">${esc(w.en)}</span>`).join("");
+  $("#hwCount").textContent=`${n} слов · из урока: ${u.length}`+(u.length>=5?" ✓":" (нужно 5)");
+}
+$("#hwName").value=S.hw.name||"";$("#hwText").value=S.hw.text||"";$("#hwFav").value=S.hw.fav||"";
+["#hwName","#hwText","#hwFav"].forEach(s=>$(s).addEventListener("input",()=>{S.hw={name:$("#hwName").value,text:$("#hwText").value,fav:$("#hwFav").value};save();hwLive()}));
+hwLive();
+function report(){
+  const h=S.hw,used=hwUsed(h.text+" "+h.fav),words=((h.text||"").match(/[A-Za-z'’-]+/g)||[]).length;
+  const d=new Date(),date=d.toLocaleDateString("ru-RU")+" "+d.toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"});
+  const tfOk=TF.filter((q,i)=>S.tf[i]===q.a).length,tfN=Object.keys(S.tf).length;
+  const f={
+   "Student":(h.name||"").trim(),"Date":date,
+   "1. My snow day":`(${words} words, lesson words: ${used.length}${used.length?": "+used.map(w=>w.en).join(", "):""})\n${(h.text||"").trim()||"—"}`,
+   "2. Favourite story":(h.fav||"").trim()||"—",
+   "Lesson results":`Flashcards known: ${Object.keys(S.known).length}/${W.length} · Gap fill: ${Object.keys(S.gap).length}/${GAP.length} · Listening best: ${S.lis||0}/10 · True/False: ${tfOk}/${TF.length}${tfN<TF.length?" (answered "+tfN+")":""} · Story order: ${S.ord?"done":"not done"} · Snowflakes: ${S.flakes}`,
+   "Words to review":W.filter(w=>S.rev[w.id]&&!S.known[w.id]).map(w=>w.en).join(", ")||"—"
+  };
+  return {f,text:Object.entries(f).map(([k,v])=>`${k}:\n${v}`).join("\n\n")};
+}
+$("#hwForm").addEventListener("submit",async e=>{
+  e.preventDefault();const btn=$("#hwSend"),res=$("#hwRes");
+  if(!S.hw.name.trim()){res.innerHTML=`<p class="badc"><b>Напиши своё имя, чтобы учитель знал, чья это работа.</b></p>`;$("#hwName").focus();return}
+  if(!S.hw.text.trim()){res.innerHTML=`<p class="badc"><b>Задание 1 пока пустое.</b></p>`;$("#hwText").focus();return}
+  const {f,text}=report();btn.disabled=true;btn.textContent="Отправляю…";res.innerHTML="";let outcome="fail";
+  try{const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),15000);
+    const r=await fetch("https://formsubmit.co/ajax/"+TEACHER,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(Object.assign({_subject:"Snow Day homework: "+f.Student,_template:"box",_captcha:"false"},f)),signal:ctl.signal});
+    clearTimeout(to);const j=await r.json().catch(()=>({}));if(r.ok&&(j.success===true||j.success==="true"))outcome="ok";else if(/activat/i.test(String(j.message||"")))outcome="activate";
+  }catch(err){outcome="fail"}
+  btn.disabled=false;btn.textContent="Отправить учителю";
+  if(outcome==="ok"){const first=!S.sent;S.sent=(S.sent||0)+1;save();res.innerHTML=`<div class="tbox" style="background:var(--okbg)"><h3>Отправлено!</h3><p>Учитель получит домашку на почту.${first?" Бонус: +5 снежинок.":""}</p></div>`;if(first)flake(5,btn);return}
+  const mailto="mailto:"+TEACHER+"?subject="+encodeURIComponent("Snow Day homework: "+f.Student)+"&body="+encodeURIComponent(text.slice(0,1800));
+  res.innerHTML=`<div class="tbox"><h3>${outcome==="activate"?"Почта учителя ещё не подключена":"Отсюда не получилось отправить"}</h3>
+   <p style="margin:6px 0 12px">${outcome==="activate"?"Сервис отправки ждёт, пока учитель подтвердит почту. Домашка пока не дошла.":"Похоже, эта страница не может отправлять письма (например, она открыта внутри другого сайта или нет интернета). Домашка не отправлена."} Скопируй ответы и пришли их учителю на <span class="mail">${TEACHER}</span> или в мессенджер.</p>
+   <div class="row"><button class="btn pri" type="button" id="hwCopy">Скопировать домашку</button><a class="btn" href="${esc(mailto)}">Открыть почту</a></div>
+   <textarea readonly id="hwRaw" rows="6" style="margin-top:12px;font-size:14px">${esc(text)}</textarea></div>`;
+  $("#hwCopy").onclick=async ev=>{const b=ev.currentTarget;try{await navigator.clipboard.writeText(text);b.textContent="Скопировано"}catch(err){const t=$("#hwRaw");t.focus();t.select();b.textContent="Выделено: нажми Ctrl+C"}};
+});
+
+fcShow();
+}
+</script>
+<style>.plus{position:absolute;transform:translate(-50%,-100%);font:700 22px "Balsamiq Sans",sans-serif;color:var(--red);pointer-events:none;z-index:70;animation:up .9s ease-out forwards}@keyframes up{to{opacity:0;transform:translate(-50%,-240%)}}</style>
+</body>
+</html>
