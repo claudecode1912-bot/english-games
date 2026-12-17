@@ -1,0 +1,534 @@
+[
+ [
+  "Tolik is hungry. He wants a treat.",
+  "phrase"
+ ],
+ [
+  "You are my best friend.",
+  "phrase"
+ ],
+ [
+  "Nanochka and Vanechka are cats.",
+  "phrase"
+ ],
+ [
+  "I am not tired today.",
+  "phrase"
+ ],
+ [
+  "Is Richie in the garden?",
+  "question"
+ ],
+ [
+  "Are you fourteen? Yes, I am.",
+  "phrase"
+ ],
+ [
+  "I am fourteen.",
+  "phrase"
+ ],
+ [
+  "She is cold.",
+  "phrase"
+ ],
+ [
+  "My new jeans are blue.",
+  "phrase"
+ ],
+ [
+  "We aren't late.",
+  "phrase"
+ ],
+ [
+  "Is Vanechka angry?",
+  "question"
+ ],
+ [
+  "Where are my keys?",
+  "question"
+ ],
+ [
+  "Tolik isn't a cat.",
+  "phrase"
+ ],
+ [
+  "Is Nanochka shy? No, she isn't.",
+  "phrase"
+ ],
+ [
+  "He studies.",
+  "phrase"
+ ],
+ [
+  "She watches.",
+  "phrase"
+ ],
+ [
+  "It plays.",
+  "phrase"
+ ],
+ [
+  "Tolik goes.",
+  "phrase"
+ ],
+ [
+  "Richie has a ball.",
+  "phrase"
+ ],
+ [
+  "My brother fixes bikes.",
+  "phrase"
+ ],
+ [
+  "Nanochka sleeps sixteen hours a day.",
+  "phrase"
+ ],
+ [
+  "My cats like fish.",
+  "phrase"
+ ],
+ [
+  "Tolik doesn't like baths.",
+  "phrase"
+ ],
+ [
+  "Does Richie love walks?",
+  "question"
+ ],
+ [
+  "Does Vanechka hiss at Tolik?",
+  "question"
+ ],
+ [
+  "I go swimming every Saturday.",
+  "phrase"
+ ],
+ [
+  "Tolik always barks at the postman.",
+  "phrase"
+ ],
+ [
+  "Richie is never late.",
+  "phrase"
+ ],
+ [
+  "Do you often swim?",
+  "question"
+ ],
+ [
+  "She doesn't watch cartoons.",
+  "phrase"
+ ],
+ [
+  "swimming",
+  "word"
+ ],
+ [
+  "writing",
+  "word"
+ ],
+ [
+  "lying",
+  "word"
+ ],
+ [
+  "playing",
+  "word"
+ ],
+ [
+  "sitting",
+  "word"
+ ],
+ [
+  "making",
+  "word"
+ ],
+ [
+  "Look! Vanechka is hissing at the vacuum cleaner.",
+  "phrase"
+ ],
+ [
+  "Richie is chewing a slipper right now.",
+  "phrase"
+ ],
+ [
+  "Shh! The cats are sleeping.",
+  "phrase"
+ ],
+ [
+  "Is Tolik barking again?",
+  "question"
+ ],
+ [
+  "I 'm not watching TV. I'm doing my homework.",
+  "phrase"
+ ],
+ [
+  "What are you doing?",
+  "question"
+ ],
+ [
+  "Listen! Somebody is singing.",
+  "phrase"
+ ],
+ [
+  "It is getting dark.",
+  "phrase"
+ ],
+ [
+  "This week I am staying at my gran's.",
+  "phrase"
+ ],
+ [
+  "Nanochka usually sleeps on the windowsill.",
+  "phrase"
+ ],
+ [
+  "But today she is sleeping in Richie's bed!",
+  "phrase"
+ ],
+ [
+  "Water boils at 100 degrees.",
+  "phrase"
+ ],
+ [
+  "Look! The water is boiling!",
+  "phrase"
+ ],
+ [
+  "I understand what you mean.",
+  "phrase"
+ ],
+ [
+  "Tolik has a new red ball.",
+  "phrase"
+ ],
+ [
+  "Tolik is having breakfast now.",
+  "phrase"
+ ],
+ [
+  "I think cats are smarter than dogs.",
+  "phrase"
+ ],
+ [
+  "Wait, I 'm thinking about it.",
+  "phrase"
+ ],
+ [
+  "Richie loves chicken. It's his favourite food.",
+  "phrase"
+ ],
+ [
+  "My brother is studying for his exams this month.",
+  "phrase"
+ ],
+ [
+  "Do you want some tea?",
+  "question"
+ ],
+ [
+  "What is Vanechka doing?",
+  "question"
+ ],
+ [
+  "What does Vanechka usually do after dinner?",
+  "question"
+ ],
+ [
+  "She doesn't like milk.",
+  "phrase"
+ ],
+ [
+  "I agree with you.",
+  "phrase"
+ ],
+ [
+  "Tolik is barking at the postman.",
+  "phrase"
+ ],
+ [
+  "Does Richie like carrots?",
+  "question"
+ ],
+ [
+  "Do you like pizza?",
+  "question"
+ ],
+ [
+  "I know the answer.",
+  "phrase"
+ ],
+ [
+  "He studies English every day.",
+  "phrase"
+ ],
+ [
+  "We are watching a film now.",
+  "phrase"
+ ],
+ [
+  "My sister has a cat.",
+  "phrase"
+ ],
+ [
+  "Yes, I am.",
+  "phrase"
+ ],
+ [
+  "Look! It's snowing!",
+  "phrase"
+ ],
+ [
+  "Nanochka sleeps a lot.",
+  "phrase"
+ ],
+ [
+  "Does she swim every day?",
+  "question"
+ ],
+ [
+  "They aren't at home.",
+  "phrase"
+ ],
+ [
+  "Vanechka doesn't hiss at me.",
+  "phrase"
+ ],
+ [
+  "Is Richie playing in the garden?",
+  "question"
+ ],
+ [
+  "Are you playing football now?",
+  "question"
+ ],
+ [
+  "Nanochka is a grey-and-white cat.",
+  "phrase"
+ ],
+ [
+  "She is quiet and thoughtful.",
+  "phrase"
+ ],
+ [
+  "She often watches birds from the window.",
+  "phrase"
+ ],
+ [
+  "Right now Nanochka is watching the snow.",
+  "phrase"
+ ],
+ [
+  "She isn't sleeping. What a surprise!",
+  "phrase"
+ ],
+ [
+  "Vanechka is a white-and-ginger cat.",
+  "phrase"
+ ],
+ [
+  "He is confident and a bit stubborn.",
+  "phrase"
+ ],
+ [
+  "Vanechka often hisses at Tolik.",
+  "phrase"
+ ],
+ [
+  "He doesn't like the vacuum cleaner.",
+  "phrase"
+ ],
+ [
+  "Look! Vanechka is hissing at the vacuum cleaner!",
+  "phrase"
+ ],
+ [
+  "His tail is shaking.",
+  "phrase"
+ ],
+ [
+  "Tolik is a maltipoo.",
+  "phrase"
+ ],
+ [
+  "He is small, fluffy and a bit restless.",
+  "phrase"
+ ],
+ [
+  "Tolik barks at the postman every morning.",
+  "phrase"
+ ],
+ [
+  "He doesn't like baths.",
+  "phrase"
+ ],
+ [
+  "Listen! Tolik is barking again!",
+  "phrase"
+ ],
+ [
+  "He is jumping at the door.",
+  "phrase"
+ ],
+ [
+  "Richie is a golden retriever.",
+  "phrase"
+ ],
+ [
+  "He is friendly and laid-back.",
+  "phrase"
+ ],
+ [
+  "Richie loves people.",
+  "phrase"
+ ],
+ [
+  "He plays in the garden every day.",
+  "phrase"
+ ],
+ [
+  "At the moment Richie is chewing a slipper.",
+  "phrase"
+ ],
+ [
+  "Tolik is watching him.",
+  "phrase"
+ ],
+ [
+  "Tolik is hungry.",
+  "phrase"
+ ],
+ [
+  "Tolik isn't hungry.",
+  "phrase"
+ ],
+ [
+  "Is Tolik hungry?",
+  "question"
+ ],
+ [
+  "She likes milk.",
+  "phrase"
+ ],
+ [
+  "Does she like milk?",
+  "question"
+ ],
+ [
+  "Richie is chewing a slipper.",
+  "phrase"
+ ],
+ [
+  "Richie isn't chewing a slipper.",
+  "phrase"
+ ],
+ [
+  "Is Richie chewing a slipper?",
+  "question"
+ ],
+ [
+  "Are you hungry?",
+  "question"
+ ],
+ [
+  "Vanechka is stubborn.",
+  "phrase"
+ ],
+ [
+  "Richie is in the garden.",
+  "phrase"
+ ],
+ [
+  "I am cold.",
+  "phrase"
+ ],
+ [
+  "She is hungry.",
+  "phrase"
+ ],
+ [
+  "Are you ready? Yes, I am.",
+  "phrase"
+ ],
+ [
+  "Is Tolik hungry? No, he isn't.",
+  "phrase"
+ ],
+ [
+  "Cats sleep a lot.",
+  "phrase"
+ ],
+ [
+  "Richie lives with us.",
+  "phrase"
+ ],
+ [
+  "The bus leaves at 8:15.",
+  "phrase"
+ ],
+ [
+  "Tolik often barks.",
+  "phrase"
+ ],
+ [
+  "Tolik is often hungry.",
+  "phrase"
+ ],
+ [
+  "I am reading a great book this week.",
+  "phrase"
+ ],
+ [
+  "It is getting colder.",
+  "phrase"
+ ],
+ [
+  "I am meeting Anna on Friday.",
+  "phrase"
+ ],
+ [
+  "Richie sleeps on the sofa.",
+  "phrase"
+ ],
+ [
+  "I live with my parents.",
+  "phrase"
+ ],
+ [
+  "The film starts at seven.",
+  "phrase"
+ ],
+ [
+  "Richie is sleeping on my bed!",
+  "phrase"
+ ],
+ [
+  "I am staying at my gran's this week.",
+  "phrase"
+ ],
+ [
+  "Richie loves chicken.",
+  "phrase"
+ ],
+ [
+  "Tolik is always barking!",
+  "phrase"
+ ],
+ [
+  "I play.",
+  "phrase"
+ ],
+ [
+  "Are you playing?",
+  "question"
+ ],
+ [
+  "She isn't happy.",
+  "phrase"
+ ],
+ [
+  "I'm not late.",
+  "phrase"
+ ]
+]

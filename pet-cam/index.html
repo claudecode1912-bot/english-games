@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pet Cam: to be, Present Simple и Present Continuous</title>
+<meta name="claude:search" content="An interactive English grammar lesson in Russian for practising to be (am, is, are), Present Simple and Present Continuous. Learners switch a pet camera between profile, diary and live shots, watch formulas transform, and do drills, speed rounds and find-the-mistake exercises with instant feedback. Cosy pastel pet-house look with cartoon cats and dogs, plus a printable cheat sheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a friendly home video camera in the pets' house: cosy, clear, never babyish
+   IDEA: three kinds of shot. ID card = to be, diary = Present Simple, LIVE = Present Continuous
+   PICTURE: the Pet Cam screen with Nanochka, Vanechka, Tolik and Richie, the same pet in three shots
+   COLOUR and TYPE: one colour per grammar team, used everywhere: violet = am/is/are, blue = do/does and the -s, coral = -ing. Diary-grid cream paper; Fredoka + Nunito
+   LAYOUT: tabs; each step has rules on the left and practice on the right, one column on phones */
+:root{color-scheme:light;--bg:#fff8f0;--grid:#f4e7d9;--ink:#5b3f36;--soft:#87695f;--card:#fffdfb;
+--be:#7352d4;--be-bg:#efe8ff;--do:#2873bd;--do-bg:#dcecfd;--ing:#d9474f;--ing-bg:#ffe2de;
+--ok:#2a8f61;--ok-bg:#dbf4e7;--bad:#cf4057;--bad-bg:#ffe1e6;--butter:#ffeeb8;--mint:#d6f3e4;--peach:#ffe3cf;--pink:#ffd9e2;--sh:0 4px 0 var(--ink)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:600 18px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip;
+background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:30px 30px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.12;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,4.2vw,40px)}h3{font-size:22px}
+p{margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(3vw,14px)}
+.ic{width:1.1em;height:1.1em;flex:none;vertical-align:-.16em}
+:focus-visible{outline:3px solid var(--be);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* grammar colours */
+.k-b{color:var(--be);font-weight:900}
+.k-d{color:var(--do);font-weight:900}
+.k-s{color:var(--do);font-weight:900;text-decoration:underline 2px;text-underline-offset:3px}
+.k-g{color:var(--ing);font-weight:900}
+.pill-b,.pill-d,.pill-g{display:inline-block;border-radius:9px;padding:0 8px;font-weight:900;white-space:nowrap}
+.pill-b{background:var(--be-bg);color:var(--be)}.pill-d{background:var(--do-bg);color:var(--do)}.pill-g{background:var(--ing-bg);color:var(--ing)}
+/* top bar */
+.top{position:sticky;top:0;z-index:40;background:rgba(255,248,240,.94);backdrop-filter:blur(8px);border-bottom:2.5px solid var(--ink)}
+.top .wrap{display:flex;align-items:center;gap:10px;padding-block:8px}
+.logo{display:flex;align-items:center;gap:8px;font:600 24px/1 Fredoka,sans-serif;white-space:nowrap;text-decoration:none;color:var(--ink);flex:none}
+.logo .lp{width:40px;height:40px;display:block}
+nav.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;padding:4px 2px}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs a{flex:none;text-decoration:none;color:var(--ink);font-weight:800;font-size:15px;padding:7px 13px;border-radius:999px;border:2.5px solid transparent;min-height:42px;display:inline-flex;align-items:center;gap:6px}
+nav.tabs a:hover{background:#fff}
+nav.tabs a[aria-current]{background:var(--butter);border-color:var(--ink);box-shadow:0 3px 0 var(--ink)}
+nav.tabs a .n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px}
+nav.tabs a.done .n{background:var(--ok)}
+.hud{display:flex;gap:6px;flex:none}
+.bones{display:flex;align-items:center;gap:6px;background:var(--butter);border:2.5px solid var(--ink);border-radius:999px;padding:4px 12px;font-weight:900;white-space:nowrap;box-shadow:0 3px 0 var(--ink)}
+.bones svg{width:24px;height:24px}
+.bones.bump{animation:bump .4s}
+@keyframes bump{50%{transform:scale(1.2)}}
+.mute{width:44px;height:44px;border-radius:50%;border:2.5px solid var(--ink);background:#fff;box-shadow:0 3px 0 var(--ink);display:grid;place-items:center;padding:0}
+.mute svg{width:22px;height:22px}
+@media(max-width:720px){.logo span{display:none}.top .wrap{gap:6px}}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:9px 20px;border-radius:999px;border:2.5px solid var(--ink);background:#fff;box-shadow:var(--sh);font-weight:800;font-size:17px;text-decoration:none;color:var(--ink);transition:transform .1s,box-shadow .1s}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.btn.pri{background:var(--butter)}
+.btn:disabled{opacity:.45;cursor:default;transform:none}
+.say{width:40px;height:40px;border-radius:50%;border:2px solid var(--ink);background:#fff;display:inline-grid;place-items:center;padding:0;flex:none;box-shadow:0 2px 0 var(--ink)}
+.say svg{width:20px;height:20px}
+.say:active{transform:translateY(2px);box-shadow:none}
+.say.on{background:var(--butter)}
+/* layout */
+.page{padding:28px 0 70px}
+.shead{display:flex;gap:16px;align-items:center;margin-bottom:22px}
+.shead .num{flex:none;width:58px;height:58px;border-radius:18px;border:2.5px solid var(--ink);box-shadow:var(--sh);display:grid;place-items:center;font:600 28px/1 Fredoka,sans-serif;background:#fff}
+.shead p{color:var(--soft);margin-top:4px;max-width:760px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:24px;align-items:start}
+.col{display:grid;gap:20px}
+@media(max-width:980px){.grid2{grid-template-columns:1fr}}
+.card{background:var(--card);border:2.5px solid var(--ink);border-radius:22px;box-shadow:var(--sh);padding:20px 22px}
+.card h3{margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.card .lead{color:var(--soft);margin-bottom:12px}
+.card.tint-b{background:linear-gradient(var(--be-bg),#fff 70%)}
+.card.tint-d{background:linear-gradient(var(--do-bg),#fff 70%)}
+.card.tint-g{background:linear-gradient(var(--ing-bg),#fff 70%)}
+.card.tint-y{background:linear-gradient(var(--butter),#fff 70%)}
+.tag{display:inline-block;font:800 13px/1 Nunito,sans-serif;text-transform:uppercase;letter-spacing:.06em;padding:6px 10px;border-radius:999px;border:2px solid var(--ink);background:#fff}
+/* examples */
+.ex{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:19px;letter-spacing:.01em}
+.ex .tr{color:var(--soft);font-size:15px;margin-left:6px}
+.ex .txt{flex:1}
+.ex.no{color:var(--soft)}
+.ex .x,.ex .v{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:15px;color:#fff}
+.ex .x{background:var(--bad)}.ex .v{background:var(--ok)}
+.ex.no .txt{text-decoration:line-through 2px var(--bad)}
+.exl{display:grid;gap:2px}
+.when{display:grid;gap:12px}
+.when>div{display:grid;gap:2px}
+.when .lab{font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:.05em;color:var(--soft)}
+ul.dots{margin:0;padding-left:22px;display:grid;gap:6px}
+.note{border:2px dashed var(--ink);border-radius:16px;padding:12px 16px;background:#fff;margin-top:12px}
+.note b{font-weight:900}
+.mem{display:grid;grid-template-columns:110px 1fr;gap:14px;align-items:center}
+.mem .pv{width:110px}
+@media(max-width:520px){.mem{grid-template-columns:76px 1fr}.mem .pv{width:76px}}
+/* formula tables */
+.ftab{width:100%;border-collapse:separate;border-spacing:0;font-size:18px;overflow:hidden;border:2.5px solid var(--ink);border-radius:16px}
+.ftab th,.ftab td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1.5px solid #ecdccd}
+.ftab tr:last-child td{border-bottom:none}
+.ftab th{background:#fff4e6;font:800 14px/1.2 Nunito,sans-serif;text-transform:uppercase;letter-spacing:.05em}
+.ftab td.who{font-weight:800;color:var(--soft);font-size:15px;width:30%}
+.ftab .sm{display:block;color:var(--soft);font-size:14px}
+.scroll{overflow-x:auto}
+@media(max-width:560px){.ftab{font-size:16px}.ftab th,.ftab td{padding:7px 8px}}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-block;padding:5px 12px;border-radius:999px;border:2px solid var(--ink);background:#fff;font-weight:800;font-size:16px}
+.chip.s{background:var(--do-bg)}.chip.c{background:var(--ing-bg)}.chip.st{background:#f1ebe4}
+/* transformer */
+.trf{border:2.5px solid var(--ink);border-radius:18px;background:#fff;padding:14px 16px;margin-top:12px}
+.trf .modes{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.trf .modes button{min-height:42px;padding:6px 14px;border-radius:999px;border:2px solid var(--ink);background:#fff;font-weight:900;font-size:16px}
+.trf .modes button[aria-pressed=true]{background:var(--ink);color:#fff}
+.trf .line{display:flex;align-items:center;gap:12px}
+.trf .sent{font:600 clamp(24px,3.4vw,32px)/1.3 Fredoka,sans-serif;position:relative;flex:1;min-height:46px}
+.trf .tw{display:inline-block}
+.trf .cap{color:var(--soft);font-size:15px;margin-top:8px;min-height:24px}
+/* drills */
+.drill{position:relative}
+.dhead{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.dhead .coach{width:64px;height:64px;flex:none}
+.dhead h3{margin:0;font-size:22px}
+.dhead .cnt{color:var(--soft);font-weight:800;font-size:15px}
+.pdots{display:flex;gap:5px;flex-wrap:wrap;margin:4px 0 14px}
+.pdots i{width:13px;height:13px;border-radius:50%;border:2px solid var(--ink);background:#fff}
+.pdots i.ok{background:var(--ok)}.pdots i.bad{background:var(--bad)}.pdots i.cur{background:var(--butter);transform:scale(1.25)}
+.q{font:600 clamp(22px,2.6vw,27px)/1.35 Fredoka,sans-serif;margin-bottom:6px}
+.q.big{font-size:clamp(30px,4vw,40px);text-align:center;padding:10px 0}
+.gap{display:inline-block;min-width:74px;border-bottom:3px solid var(--ink);text-align:center;color:var(--ink);font-weight:700;padding:0 6px}
+.ru{color:var(--soft);font-size:16px;margin-bottom:10px}
+.opts{display:grid;gap:10px;margin-top:12px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opt{min-height:54px;border-radius:16px;border:2.5px solid var(--ink);background:#fff;box-shadow:0 3px 0 var(--ink);font-weight:800;font-size:20px;padding:8px 14px;text-align:left;display:flex;align-items:center;gap:10px}
+.opt .kn{flex:none;width:26px;height:26px;border-radius:8px;background:#f3e8dc;display:grid;place-items:center;font-size:13px;color:var(--soft)}
+.opt:hover:not(:disabled){background:#fff7e6}
+.opt:disabled{cursor:default}
+.opt.ok{background:var(--ok-bg);border-color:var(--ok);box-shadow:0 3px 0 var(--ok)}
+.opt.bad{background:var(--bad-bg);border-color:var(--bad);box-shadow:0 3px 0 var(--bad)}
+.opt.dim{opacity:.5}
+.wrow{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.wrow input{flex:1 1 200px;min-height:54px;border-radius:16px;border:2.5px solid var(--ink);padding:8px 16px;font-size:22px;font-weight:800;background:#fff}
+.wrow input.ok{background:var(--ok-bg);border-color:var(--ok)}.wrow input.bad{background:var(--bad-bg);border-color:var(--bad)}
+.bslot{min-height:62px;border:2.5px dashed var(--ink);border-radius:16px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 10px;background:#fff}
+.bslot:empty::before{content:"Нажимай на слова по порядку";color:var(--soft);font-size:15px;padding-left:6px}
+.bslot.ok{border-style:solid;border-color:var(--ok);background:var(--ok-bg)}.bslot.bad{border-style:solid;border-color:var(--bad);background:var(--bad-bg)}
+.bank{display:flex;flex-wrap:wrap;gap:8px;min-height:50px}
+.wchip{min-height:46px;padding:6px 14px;border-radius:12px;border:2.5px solid var(--ink);background:#fff;box-shadow:0 3px 0 var(--ink);font-weight:800;font-size:19px}
+.wchip:disabled{cursor:default}
+.xs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 12px}
+.xs .wchip.ok{background:var(--ok-bg);border-color:var(--ok)}.xs .wchip.bad{background:var(--bad-bg);border-color:var(--bad)}.xs .wchip.hint{background:var(--bad-bg);border-color:var(--bad);border-style:dashed}
+.fb{margin-top:14px;border-radius:16px;border:2.5px solid var(--ink);padding:12px 16px;display:grid;gap:6px;animation:pop .25s ease-out}
+.fb.ok{background:var(--ok-bg);border-color:var(--ok)}.fb.bad{background:var(--bad-bg);border-color:var(--bad)}
+.fb .h{font:600 21px/1.2 Fredoka,sans-serif}
+.fb .full{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:800}
+.fb .full .ins{background:#fff;border-radius:8px;padding:0 6px}
+@keyframes pop{from{transform:scale(.96);opacity:0}}
+.dnext{margin-top:12px;display:flex;justify-content:flex-end}
+.res{text-align:center;display:grid;gap:12px;justify-items:center}
+.res .big{font:600 54px/1 Fredoka,sans-serif}
+.res .pv{width:150px}
+.res .acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.start{display:grid;gap:12px;justify-items:start}
+/* blitz */
+.blz .stage{display:grid;gap:14px;justify-items:center;text-align:center}
+.timer{width:100%;height:14px;border-radius:999px;border:2px solid var(--ink);background:#fff;overflow:hidden}
+.timer i{display:block;height:100%;background:var(--ing);width:100%;transform-origin:left;}
+.blz .row3{display:flex;justify-content:space-between;width:100%;font-weight:900}
+.blz .prompt{font:600 clamp(30px,5vw,46px)/1.15 Fredoka,sans-serif;min-height:1.3em;padding:12px 6px;border-radius:18px;width:100%;transition:background .15s}
+.blz .prompt.ok{background:var(--ok-bg)}.blz .prompt.bad{background:var(--bad-bg)}
+.blz .bopts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;width:100%}
+.blz .bopts .opt{justify-content:center;min-width:86px;font-size:22px;flex:1 1 86px;max-width:150px}
+.blz .why{min-height:26px;color:var(--bad);font-weight:800}
+.blz .wl{text-align:left;width:100%;display:grid;gap:4px;font-size:16px}
+/* pet cam */
+.hero{padding:30px 0 10px}
+.hgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:30px;align-items:center}
+@media(max-width:900px){.hgrid{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(46px,8vw,84px);line-height:.95;letter-spacing:-.01em}
+.hero .sub{font:600 clamp(20px,2.6vw,26px)/1.25 Fredoka,sans-serif;margin-top:12px}
+.hero .lead{color:var(--soft);margin-top:14px;max-width:520px}
+.hero .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.cam{background:#33283a;border:3px solid var(--ink);border-radius:30px;padding:14px;box-shadow:0 6px 0 var(--ink)}
+.screen{position:relative;height:300px;border-radius:20px;overflow:hidden;background:radial-gradient(120% 100% at 50% 100%,#ffe9d2,#fff7ee 60%);transition:background .4s}
+.screen.m-simple{background:radial-gradient(120% 100% at 50% 100%,#d5e9fb,#f4f9ff 60%)}
+.screen.m-cont{background:radial-gradient(120% 100% at 50% 100%,#ffd9d3,#fff4f1 60%)}
+.screen.m-be{background:radial-gradient(120% 100% at 50% 100%,#e6dcff,#f8f5ff 60%)}
+.screen::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(transparent 0 3px,rgba(51,40,58,.035) 3px 4px)}
+.screen .floor{position:absolute;left:0;right:0;bottom:0;height:62px;background:rgba(91,63,54,.07)}
+.screen .pv{position:absolute;left:50%;bottom:10px;width:230px;transform:translateX(-50%)}
+.screen .rec{position:absolute;top:12px;left:12px;z-index:2;background:rgba(51,40,58,.88);color:#fff;font:800 13px/1 Nunito,sans-serif;letter-spacing:.08em;padding:7px 12px;border-radius:999px;display:flex;align-items:center;gap:7px}
+.screen .rec i{width:10px;height:10px;border-radius:50%;background:#ff5a5f;animation:blinkrec 1s steps(2) infinite}
+@keyframes blinkrec{50%{opacity:.15}}
+.screen .clock{position:absolute;top:12px;right:12px;z-index:2;background:rgba(255,255,255,.85);border:2px solid var(--ink);font:800 13px/1 Nunito,sans-serif;padding:6px 10px;border-radius:999px}
+.screen .corner{position:absolute;width:26px;height:26px;border:3px solid rgba(51,40,58,.35);z-index:1}
+.screen .c1{left:10px;bottom:10px;border-right:none;border-top:none;border-radius:0 0 0 8px}.screen .c2{right:10px;bottom:10px;border-left:none;border-top:none;border-radius:0 0 8px 0}
+.picker{display:flex;gap:8px;justify-content:center;margin:12px 0 4px}
+.picker button{width:62px;height:62px;border-radius:50%;border:2.5px solid #fff3;background:#4a3d52;padding:4px;overflow:hidden}
+.picker button[aria-pressed=true]{border-color:var(--butter);background:#fff;box-shadow:0 0 0 3px var(--butter)}
+.picker svg{width:100%;height:auto;transform:translateY(6px) scale(1.25)}
+.cmodes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.cmodes button{min-height:52px;border-radius:14px;border:2.5px solid #fff3;background:#4a3d52;color:#fff;font-weight:900;font-size:15px;line-height:1.15;padding:6px}
+.cmodes button small{display:block;font-weight:700;opacity:.8;font-size:12px}
+.cmodes button[aria-pressed=true]{color:var(--ink)}
+.cmodes button.mb[aria-pressed=true]{background:var(--be-bg);border-color:var(--be)}
+.cmodes button.ms[aria-pressed=true]{background:var(--do-bg);border-color:var(--do)}
+.cmodes button.mc[aria-pressed=true]{background:var(--ing-bg);border-color:var(--ing)}
+.camtext{background:#fff;border-radius:16px;margin-top:10px;padding:12px 14px;display:grid;gap:4px}
+.camtext .ex{font-size:20px}
+.camtext .fm{font-size:15px;color:var(--soft);border-top:1.5px dashed #e6d6c6;padding-top:8px;margin-top:4px}
+/* map */
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:18px}
+.mcard{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center;text-decoration:none;color:var(--ink)}
+.mcard:hover{transform:translateY(-2px)}
+.mcard .num{grid-row:span 2;width:48px;height:48px;border-radius:14px;border:2.5px solid var(--ink);display:grid;place-items:center;font:600 24px/1 Fredoka,sans-serif;background:#fff}
+.mcard b{font:600 20px/1.15 Fredoka,sans-serif}
+.mcard span{color:var(--soft);font-size:15px;line-height:1.35}
+.mcard .st{grid-column:1/-1;font-size:14px;font-weight:900;color:var(--ok);margin-top:6px}
+.mcard .st:empty{display:none}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.tips .card{padding:16px 18px}
+.tips b{display:block;font:600 19px/1.2 Fredoka,sans-serif;margin-bottom:4px}
+/* teams */
+.teams{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:620px){.teams{grid-template-columns:1fr}}
+.team{border:2.5px solid var(--ink);border-radius:18px;padding:14px 16px;background:#fff}
+.team.b{background:var(--be-bg)}.team.d{background:var(--do-bg)}
+.team h4{margin:0 0 8px;font:600 22px/1.1 Fredoka,sans-serif}
+.team.b h4{color:var(--be)}.team.d h4{color:var(--do)}
+.team ul{margin:0;padding-left:20px;display:grid;gap:6px;font-size:17px}
+.check{margin-top:14px;border:2.5px solid var(--ink);border-radius:18px;padding:14px 16px;background:var(--butter)}
+.check b{font-weight:900}
+.fixes{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;margin-top:12px}
+@media(max-width:620px){.fixes{grid-template-columns:1fr}}
+/* compare */
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:620px){.cmp{grid-template-columns:1fr}}
+.cmp>div{border:2.5px solid var(--ink);border-radius:18px;padding:14px 16px}
+.cmp .s{background:var(--do-bg)}.cmp .c{background:var(--ing-bg)}
+.cmp h4{margin:0 0 6px;font:600 21px/1.15 Fredoka,sans-serif}
+.cmp .ex{font-size:17px}
+ol.algo{margin:0;padding-left:24px;display:grid;gap:8px}
+/* final */
+.stats{display:grid;gap:8px}
+.stat{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
+.bar{grid-column:1/-1;height:12px;border-radius:999px;border:2px solid var(--ink);background:#fff;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok)}
+/* cheat sheet */
+.cheat{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:900px){.cheat{grid-template-columns:1fr}}
+.cheat .card{padding:16px 18px}
+.cheat h3{font-size:21px}
+.cheat .f{font:600 19px/1.4 Fredoka,sans-serif;margin:6px 0}
+.cheat .small{font-size:16px;line-height:1.5}
+.cheat2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+@media(max-width:900px){.cheat2{grid-template-columns:1fr}}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:60;background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-weight:800;box-shadow:0 6px 18px rgba(0,0,0,.2);animation:pop .25s}
+/* pets (from Pet House) */
+.pet{display:block;width:100%;height:auto;overflow:visible}
+.pet .p-all{transform-box:view-box;transform-origin:100px 190px;animation:breathe 3.2s ease-in-out infinite}
+.pet .p-tail{transform-box:view-box;transform-origin:130px 176px;animation:wag 1.8s ease-in-out infinite}
+.pet-richie .p-tail,.pet-tolik .p-tail{animation-duration:.6s}
+.pet .p-head{transform-box:view-box;transform-origin:100px 136px;animation:tilt 5s ease-in-out infinite}
+.pet .p-eyes{transform-box:view-box;transform-origin:100px 95px;animation:blink 4.6s infinite}
+.pet .p-fx{animation:fx 1.6s ease-in-out infinite}
+.pet.a-jump .p-all{animation:jump .7s ease-in-out infinite}
+.pet.a-hop .p-all{animation:jump 1.1s ease-in-out infinite}
+.pet.a-shiver .p-all{animation:shiver .16s linear infinite}
+.pet.a-shake .p-all{animation:shake .3s linear infinite}
+.pet.a-zoom .p-all{animation:zoom .45s ease-in-out infinite}
+.pet.a-droop .p-head{animation:droop 3s ease-in-out infinite}
+.pet.a-proud .p-head{animation:none;transform:rotate(-7deg)}
+.pet.a-turn .p-head{animation:none;transform:rotate(9deg)}
+.pet.a-wobble .p-head{animation:wob 1.3s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.015,.985)}}
+@keyframes wag{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(9deg)}}
+@keyframes tilt{0%,70%,100%{transform:rotate(0)}80%{transform:rotate(-5deg)}90%{transform:rotate(3deg)}}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+@keyframes fx{50%{transform:translateY(-4px)}}
+@keyframes jump{0%,100%{transform:translateY(0) scale(1,1)}15%{transform:translateY(0) scale(1.06,.92)}50%{transform:translateY(-22px) scale(.97,1.04)}85%{transform:translateY(0) scale(1.05,.94)}}
+@keyframes shiver{0%,100%{transform:translateX(0)}25%{transform:translateX(-1.6px)}75%{transform:translateX(1.6px)}}
+@keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+@keyframes zoom{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes droop{0%,100%{transform:rotate(0) translateY(3px)}50%{transform:rotate(-4deg) translateY(6px)}}
+@keyframes wob{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{
+ body{background:#fff;font-size:13px}
+ .top,.page:not(#p-cheat),.noprint{display:none!important}
+ #p-cheat{display:block!important;padding:0}
+ .card{box-shadow:none;break-inside:avoid}
+ .cheat{grid-template-columns:repeat(3,1fr)}.cheat2{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <a class="logo" href="#home" aria-label="Pet Cam, на главную"><span class="lp" id="logoPet"></span><span>Pet Cam</span></a>
+  <nav class="tabs" aria-label="Шаги урока">
+   <a href="#be" data-p="be"><i class="n">1</i>To be</a>
+   <a href="#simple" data-p="simple"><i class="n">2</i>Simple</a>
+   <a href="#cont" data-p="cont"><i class="n">3</i>Continuous</a>
+   <a href="#vs" data-p="vs"><i class="n">4</i>Simple / Cont.</a>
+   <a href="#mix" data-p="mix"><i class="n">5</i>Не путаю!</a>
+   <a href="#final" data-p="final"><i class="n">6</i>Финал</a>
+   <a href="#cheat" data-p="cheat"><i class="n">✎</i>Шпаргалка</a>
+  </nav>
+  <div class="hud">
+   <div class="bones" title="Косточки за правильные ответы"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 8.2a2.6 2.6 0 1 1 2.2-3.9L15.3 11a2.6 2.6 0 1 1 3.9 2.2 2.6 2.6 0 1 1-2.2 3.9L10.4 10.4A2.6 2.6 0 1 1 6.5 8.2z" transform="rotate(8 12 12)" fill="#fffaf0" stroke="#5b3f36" stroke-width="1.8" stroke-linejoin="round"/></svg><b id="bones">0</b><span class="sr">косточек</span></div>
+   <button class="mute" id="mute" aria-label="Звук включён" title="Звук"></button>
+  </div>
+ </div>
+</header>
+
+<main>
+<!-- HOME -->
+<section class="page" id="p-home" data-mk>
+ <div class="wrap">
+  <div class="hero hgrid">
+   <div>
+    <span class="tag">Урок-тренажёр</span>
+    <h1 style="margin-top:12px">Pet Cam</h1>
+    <p class="sub"><span class="pill-b">am / is / are</span> · <span class="pill-d">Present Simple</span> · <span class="pill-g">Present Continuous</span></p>
+    <p class="lead">В доме живут Nanochka, Vanechka, Tolik и Richie, и у нас есть камера. Она снимает три кадра: <b>кто это</b> (to be), <b>что бывает обычно</b> (Simple) и <b>что происходит прямо сейчас</b> (Continuous). Переключай кадры и смотри, как меняется предложение.</p>
+    <div class="acts"><a class="btn pri" href="#be">Начать урок →</a><a class="btn" href="#cheat">Шпаргалка</a></div>
+   </div>
+   <div class="cam" id="cam">
+    <div class="screen" id="screen"><div class="floor"></div><div class="corner c1"></div><div class="corner c2"></div><div class="rec" id="rec"></div><div class="clock" id="clock"></div><div class="pv" id="camPet"></div></div>
+    <div class="picker" id="picker" role="group" aria-label="Кого снимаем"></div>
+    <div class="cmodes" id="cmodes" role="group" aria-label="Какой кадр">
+     <button class="mb" data-m="be">🪪 Кто это?<small>to be</small></button>
+     <button class="ms" data-m="simple">📒 Обычно<small>Present Simple</small></button>
+     <button class="mc" data-m="cont">🔴 Сейчас<small>Present Continuous</small></button>
+    </div>
+    <div class="camtext" id="camtext" aria-live="polite"></div>
+   </div>
+  </div>
+
+  <h2 style="margin-top:40px">Маршрут урока</h2>
+  <div class="map" id="map">
+   <a class="card mcard" href="#be"><span class="num" style="background:var(--be-bg)">1</span><b>To be</b><span>am, is, are; вопрос и отрицание без do</span><span class="st" data-st="be"></span></a>
+   <a class="card mcard" href="#simple"><span class="num" style="background:var(--do-bg)">2</span><b>Present Simple</b><span>привычки и факты; -s, do / does</span><span class="st" data-st="simple"></span></a>
+   <a class="card mcard" href="#cont"><span class="num" style="background:var(--ing-bg)">3</span><b>Present Continuous</b><span>сейчас и временно; am / is / are + -ing</span><span class="st" data-st="cont"></span></a>
+   <a class="card mcard" href="#vs"><span class="num" style="background:var(--mint)">4</span><b>Simple или Continuous?</b><span>как выбрать; глаголы-состояния</span><span class="st" data-st="vs"></span></a>
+   <a class="card mcard" href="#mix"><span class="num" style="background:var(--pink)">5</span><b>Не путаю!</b><span>команда BE и команда DO; ловушки</span><span class="st" data-st="traps"></span></a>
+   <a class="card mcard" href="#final"><span class="num" style="background:var(--butter)">6</span><b>Финал</b><span>тест по всем темам и «Мои ошибки»</span><span class="st" data-st="final"></span></a>
+  </div>
+
+  <h2 style="margin-top:40px">Как запомнить надолго</h2>
+  <div class="tips" style="margin-top:16px">
+   <div class="card"><b>Цвета — подсказка</b><span class="k-b">Фиолетовый</span> — am / is / are. <span class="k-d">Синий</span> — do / does и окончание <span class="k-s">-s</span>. <span class="k-g">Красный</span> — <span class="k-g">-ing</span>. Цвета одинаковые во всём уроке.</div>
+   <div class="card"><b>Коротко, но часто</b>Один раунд — 10 заданий. Лучше три раза по 10 минут в разные дни, чем один раз час.</div>
+   <div class="card"><b>Говори вслух</b>Нажимай 🔊 и повторяй за диктором. Форма запоминается и глазами, и ушами.</div>
+   <div class="card"><b>Ошибки — в копилку</b>Каждая ошибка сама попадает в «Мои ошибки» (шаг 6). Повторяй их, пока копилка не опустеет.</div>
+  </div>
+ </div>
+</section>
+
+<!-- 1. TO BE -->
+<section class="page" id="p-be" data-mk hidden>
+ <div class="wrap">
+  <div class="shead"><span class="num" style="background:var(--be-bg)">1</span><div><h2>To be: am, is, are</h2><p>Кто? Какой? Где? Сколько лет? В таких предложениях нужен <b class="k-b">to be</b>. В русском мы его пропускаем («Я студентка»), а в английском без него нельзя: I {b|am} a student.</p></div></div>
+  <div class="grid2">
+   <div class="col">
+    <div class="card tint-b">
+     <h3>Три формы</h3>
+     <div class="scroll"><table class="ftab">
+      <tr><th>Кто</th><th>+</th><th>−</th><th>?</th></tr>
+      <tr><td class="who">I</td><td>I {b|am}<span class="sm">I'm</span></td><td>I {b|am not}<span class="sm">I'm not</span></td><td>{b|Am} I…?</td></tr>
+      <tr><td class="who">he, she, it<span class="sm">Tolik, my cat</span></td><td>he {b|is}<span class="sm">he's</span></td><td>he {b|is not}<span class="sm">he isn't</span></td><td>{b|Is} he…?</td></tr>
+      <tr><td class="who">we, you, they<span class="sm">Tolik and Richie, my cats</span></td><td>they {b|are}<span class="sm">they're</span></td><td>they {b|are not}<span class="sm">they aren't</span></td><td>{b|Are} they…?</td></tr>
+     </table></div>
+    </div>
+    <div class="card">
+     <div class="mem"><div class="pv" data-pet="nana" data-mood="thoughtful"></div>
+      <div><h3>Запомни</h3><ul class="dots">
+       <li><b>I</b> — {b|am}. Я одна такая, и форма у меня своя.</li>
+       <li><b>Один</b> (he, she, it, Tolik, my cat) — {b|is}.</li>
+       <li><b>Много</b> — {b|are}. И ещё <b>you</b>: с ним всегда {b|are}, даже если «ты» один.</li>
+      </ul></div></div>
+    </div>
+    <div class="card">
+     <h3>Вопрос и отрицание — без do!</h3>
+     <p class="lead">Вопрос: просто поставь {b|is} вперёд. Отрицание: добавь <b>not</b>. Нажимай кнопки и смотри, куда прыгает {b|is}.</p>
+     <div class="trf" data-tr="be"></div>
+     <p class="ex no" style="margin-top:12px"><span class="x">✗</span><span class="txt">Do you are hungry?</span></p>
+     <p class="ex"><span class="v">✓</span>{b|Are} you hungry?</p>
+    </div>
+    <div class="card">
+     <h3>Где нужен to be</h3>
+     <div class="when">
+      <div><span class="lab">кто / что</span><p class="ex">Tolik {b|is} a maltipoo.</p></div>
+      <div><span class="lab">какой</span><p class="ex">Vanechka {b|is} stubborn.</p></div>
+      <div><span class="lab">где</span><p class="ex">Richie {b|is} in the garden.</p></div>
+      <div><span class="lab">возраст</span><p class="ex">I {b|am} fourteen. <span class="tr">не «I have 14»!</span></p></div>
+      <div><span class="lab">состояние: мне холодно, я голодна</span><p class="ex">I {b|am} cold. <span class="tr">мне холодно</span></p><p class="ex">She {b|is} hungry. <span class="tr">она голодна</span></p></div>
+     </div>
+    </div>
+    <div class="card">
+     <h3>Краткие ответы</h3>
+     <div class="exl">
+      <p class="ex">Are you ready? Yes, I {b|am}.</p>
+      <p class="ex">Is Tolik hungry? No, he {b|isn't}.</p>
+      <p class="ex no"><span class="x">✗</span><span class="txt">Yes, I'm.</span><span class="tr">в конце ответа — только полная форма</span></p>
+     </div>
+    </div>
+   </div>
+   <div class="col">
+    <div class="card blz" data-blitz="be"></div>
+    <div class="card drill" data-drill="be"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 2. PRESENT SIMPLE -->
+<section class="page" id="p-simple" data-mk hidden>
+ <div class="wrap">
+  <div class="shead"><span class="num" style="background:var(--do-bg)">2</span><div><h2>Present Simple: дневник привычек 📒</h2><p>То, что бывает обычно, регулярно или всегда: привычки, факты, расписание.</p></div></div>
+  <div class="grid2">
+   <div class="col">
+    <div class="card">
+     <h3>Когда</h3>
+     <div class="when">
+      <div><span class="lab">привычки, регулярно</span><p class="ex">Tolik bark{s|s} at the postman every morning.</p></div>
+      <div><span class="lab">факты, всегда так</span><p class="ex">Cats sleep a lot.</p></div>
+      <div><span class="lab">постоянно</span><p class="ex">Richie live{s|s} with us.</p></div>
+      <div><span class="lab">расписание</span><p class="ex">The bus leave{s|s} at 8:15.</p></div>
+     </div>
+    </div>
+    <div class="card tint-d">
+     <h3>Формула</h3>
+     <div class="scroll"><table class="ftab">
+      <tr><th></th><th>I, you, we, they</th><th>he, she, it</th></tr>
+      <tr><td class="who">+</td><td>I play</td><td>she play{s|s}</td></tr>
+      <tr><td class="who">−</td><td>I {d|don't} play</td><td>she {d|doesn't} play</td></tr>
+      <tr><td class="who">?</td><td>{d|Do} you play?</td><td>{d|Does} she play?</td></tr>
+      <tr><td class="who">кратко</td><td>Yes, I {d|do}. No, I {d|don't}.</td><td>Yes, she {d|does}. No, she {d|doesn't}.</td></tr>
+     </table></div>
+    </div>
+    <div class="card">
+     <div class="mem"><div class="pv" data-pet="vanya" data-mood="shorttempered"></div>
+      <div><h3>Змейка S</h3><p>Vanechka шипит: «сссс!» У he / she / it глагол тоже «шипит» и получает {s|-s}. Но <b>S бывает только один раз</b>: в отрицании и вопросе она перепрыгивает в do{s|es}, а глагол остаётся голым.</p></div></div>
+     <div class="trf" data-tr="simple"></div>
+     <div class="exl" style="margin-top:12px">
+      <p class="ex no"><span class="x">✗</span><span class="txt">Does she likes milk?</span></p>
+      <p class="ex no"><span class="x">✗</span><span class="txt">She doesn't likes milk.</span></p>
+     </div>
+    </div>
+    <div class="card">
+     <h3>Как добавить -s</h3>
+     <ul class="dots">
+      <li>обычно <b>+s</b>: play{s|s}, swim{s|s}, like{s|s}</li>
+      <li>после s, ss, sh, ch, x, o → <b>+es</b>: watch{s|es}, wash{s|es}, kiss{s|es}, fix{s|es}, go{s|es}, do{s|es}</li>
+      <li>согласная + y → <b>ies</b>: stud{s|ies}, fl{s|ies}, cr{s|ies}<br>но гласная + y → просто s: play{s|s}, buy{s|s}</li>
+      <li>исключение: have → {s|has}</li>
+     </ul>
+    </div>
+    <div class="card">
+     <h3>Слова-подсказки</h3>
+     <div class="chips"><span class="chip s">always</span><span class="chip s">usually</span><span class="chip s">often</span><span class="chip s">sometimes</span><span class="chip s">rarely</span><span class="chip s">never</span><span class="chip s">every day</span><span class="chip s">every week</span><span class="chip s">on Mondays</span><span class="chip s">once a week</span></div>
+     <div class="note"><b>Где стоят always, often, never?</b> Перед обычным глаголом, но после to be:
+      <p class="ex">Tolik often bark{s|s}.</p><p class="ex">Tolik {b|is} often hungry.</p></div>
+    </div>
+   </div>
+   <div class="col">
+    <div class="card drill" data-drill="simple"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 3. PRESENT CONTINUOUS -->
+<section class="page" id="p-cont" data-mk hidden>
+ <div class="wrap">
+  <div class="shead"><span class="num" style="background:var(--ing-bg)">3</span><div><h2>Present Continuous: камера LIVE 🔴</h2><p>То, что происходит прямо сейчас или временно, в этот период.</p></div></div>
+  <div class="grid2">
+   <div class="col">
+    <div class="card">
+     <h3>Когда</h3>
+     <div class="when">
+      <div><span class="lab">прямо сейчас</span><p class="ex">Look! Vanechka {b|is} hiss{g|ing} at the vacuum cleaner.</p></div>
+      <div><span class="lab">временно, в этот период</span><p class="ex">I {b|am} read{g|ing} a great book this week.</p></div>
+      <div><span class="lab">меняется</span><p class="ex">It {b|is} gett{g|ing} colder.</p></div>
+      <div><span class="lab">бонус: договорились на будущее</span><p class="ex">I {b|am} meet{g|ing} Anna on Friday.</p></div>
+     </div>
+    </div>
+    <div class="card tint-g">
+     <h3>Формула: <span class="pill-b">am / is / are</span> + <span class="pill-g">глагол-ing</span></h3>
+     <p class="lead">Нужны <b>обе</b> части, как камера и запись. Нет одной — нет LIVE.</p>
+     <div class="scroll"><table class="ftab">
+      <tr><th></th><th>I</th><th>he, she, it</th><th>we, you, they</th></tr>
+      <tr><td class="who">+</td><td>I {b|am} eat{g|ing}</td><td>she {b|is} eat{g|ing}</td><td>they {b|are} eat{g|ing}</td></tr>
+      <tr><td class="who">−</td><td>I {b|'m not} eat{g|ing}</td><td>she {b|isn't} eat{g|ing}</td><td>they {b|aren't} eat{g|ing}</td></tr>
+      <tr><td class="who">?</td><td>{b|Am} I eat{g|ing}?</td><td>{b|Is} she eat{g|ing}?</td><td>{b|Are} they eat{g|ing}?</td></tr>
+     </table></div>
+     <div class="trf" data-tr="cont"></div>
+     <div class="exl" style="margin-top:12px">
+      <p class="ex no"><span class="x">✗</span><span class="txt">I eating.</span><span class="tr">нет am</span></p>
+      <p class="ex no"><span class="x">✗</span><span class="txt">I am eat.</span><span class="tr">нет -ing</span></p>
+      <p class="ex no"><span class="x">✗</span><span class="txt">Do you eating?</span><span class="tr">do здесь не живёт</span></p>
+     </div>
+    </div>
+    <div class="card">
+     <div class="mem"><div class="pv" data-pet="tolik" data-mood="thrilled"></div>
+      <div><h3>Как добавить -ing</h3>
+      <ul class="dots">
+       <li>обычно <b>+ing</b>: play{g|ing}, read{g|ing}, sleep{g|ing}</li>
+       <li>немая -e убегает: mak{g|ing}, writ{g|ing}, com{g|ing}<br>(но see → see{g|ing})</li>
+       <li>короткий глагол «согласная-гласная-согласная» → удваиваем: swi{g|mming}, ru{g|nning}, si{g|tting}, ge{g|tting}, sto{g|pping}</li>
+       <li>ie → y: l{g|ying}, d{g|ying}, t{g|ying}</li>
+      </ul></div></div>
+    </div>
+    <div class="card">
+     <h3>Слова-подсказки</h3>
+     <div class="chips"><span class="chip c">now</span><span class="chip c">right now</span><span class="chip c">at the moment</span><span class="chip c">Look!</span><span class="chip c">Listen!</span><span class="chip c">Shh!</span><span class="chip c">today</span><span class="chip c">this week</span><span class="chip c">these days</span></div>
+    </div>
+   </div>
+   <div class="col">
+    <div class="card drill" data-drill="cont"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 4. SIMPLE OR CONTINUOUS -->
+<section class="page" id="p-vs" data-mk hidden>
+ <div class="wrap">
+  <div class="shead"><span class="num" style="background:var(--mint)">4</span><div><h2>Simple или Continuous?</h2><p>Один и тот же питомец, два разных кадра: дневник и прямой эфир.</p></div></div>
+  <div class="grid2">
+   <div class="col">
+    <div class="card">
+     <div class="cmp">
+      <div class="s"><h4>📒 Present Simple</h4><p style="font-size:16px;margin-bottom:6px">обычно, регулярно, факт, постоянно</p>
+       <p class="ex">Richie sleep{s|s} on the sofa.</p><p class="ex">I live with my parents.</p><p class="ex">The film start{s|s} at seven.</p></div>
+      <div class="c"><h4>🔴 Present Continuous</h4><p style="font-size:16px;margin-bottom:6px">сейчас, временно, меняется</p>
+       <p class="ex">Richie {b|is} sleep{g|ing} on my bed!</p><p class="ex">I {b|am} stay{g|ing} at my gran's this week.</p><p class="ex">It {b|is} gett{g|ing} dark.</p></div>
+     </div>
+    </div>
+    <div class="card tint-y">
+     <h3>Как выбрать: 3 вопроса</h3>
+     <ol class="algo">
+      <li>Это происходит <b>прямо сейчас</b> или <b>только в этот период</b>? → 🔴 Continuous</li>
+      <li>Это <b>привычка, факт, расписание</b>, «всегда так»? → 📒 Simple</li>
+      <li>Глагол — <b>состояние</b> (like, know, want…)? → 📒 Simple, даже если «сейчас»</li>
+     </ol>
+    </div>
+    <div class="card">
+     <div class="mem"><div class="pv" data-pet="richie" data-mood="laidback"></div>
+      <div><h3>Их не снимают на камеру</h3><p>Глаголы-состояния не «происходят», они просто есть. Поэтому они почти не бывают в Continuous.</p></div></div>
+     <div class="chips" style="margin-top:12px"><span class="chip st">like</span><span class="chip st">love</span><span class="chip st">hate</span><span class="chip st">prefer</span><span class="chip st">want</span><span class="chip st">need</span><span class="chip st">know</span><span class="chip st">understand</span><span class="chip st">believe</span><span class="chip st">remember</span><span class="chip st">forget</span><span class="chip st">mean</span><span class="chip st">belong</span><span class="chip st">seem</span></div>
+     <div class="exl" style="margin-top:12px">
+      <p class="ex">I know the answer.</p><p class="ex no"><span class="x">✗</span><span class="txt">I'm knowing the answer.</span></p>
+      <p class="ex">Richie love{s|s} chicken.</p><p class="ex no"><span class="x">✗</span><span class="txt">Richie is loving chicken.</span></p>
+     </div>
+    </div>
+    <div class="card">
+     <h3>Одно слово — два смысла</h3>
+     <div class="scroll"><table class="ftab">
+      <tr><th></th><th>📒 состояние</th><th>🔴 действие</th></tr>
+      <tr><td class="who">think</td><td>I think cats are smart.<span class="sm">= считаю</span></td><td>I{b|'m} think{g|ing} about it.<span class="sm">= обдумываю</span></td></tr>
+      <tr><td class="who">have</td><td>Tolik {s|has} a ball.<span class="sm">= у него есть</span></td><td>Tolik {b|is} hav{g|ing} lunch.<span class="sm">= обедает</span></td></tr>
+      <tr><td class="who">see</td><td>I see a cat.<span class="sm">= вижу</span></td><td>I{b|'m} see{g|ing} my friends tonight.<span class="sm">= встречаюсь</span></td></tr>
+     </table></div>
+     <div class="note"><b>Бонус: always + Continuous = «вечно он…!»</b>
+      <p class="ex">Tolik {b|is} always bark{g|ing}! <span class="tr">Вечно он лает!</span></p></div>
+    </div>
+   </div>
+   <div class="col">
+    <div class="card drill" data-drill="vs"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 5. NE PUTAYU -->
+<section class="page" id="p-mix" data-mk hidden>
+ <div class="wrap">
+  <div class="shead"><span class="num" style="background:var(--pink)">5</span><div><h2>Не путаю! Команда BE и команда DO</h2><p>Чаще всего путают помощников. Разберёмся раз и навсегда: у каждого помощника своя команда, и они никогда не играют вместе.</p></div></div>
+  <div class="grid2">
+   <div class="col">
+    <div class="card">
+     <div class="teams">
+      <div class="team b"><h4>Команда BE<br><small style="font-size:17px">am / is / are</small></h4><ul>
+       <li>+ кто, какой, где, возраст:<br>She {b|is} happy.</li>
+       <li>+ глагол-{g|ing}:<br>She {b|is} read{g|ing}.</li>
+       <li>вопрос — просто переставь:<br>{b|Is} she happy? {b|Is} she reading?</li>
+      </ul></div>
+      <div class="team d"><h4>Команда DO<br><small style="font-size:17px">do / does</small></h4><ul>
+       <li>только в вопросах и отрицаниях Present Simple:<br>{d|Do} you read? She {d|doesn't} read.</li>
+       <li>после них глагол голый: без -s и без -ing.</li>
+       <li>в обычном утверждении do не нужен:<br>She read{s|s}.</li>
+      </ul></div>
+     </div>
+     <div class="check"><b>Проверка за 2 секунды.</b> Есть в предложении глагол-действие <b>без -ing</b> (like, play, go)? → команда <span class="k-d">DO</span>. Нет такого глагола или есть <span class="k-g">-ing</span>? → команда <span class="k-b">BE</span>.</div>
+     <div class="fixes">
+      <p class="ex no"><span class="x">✗</span><span class="txt">I am play.</span></p><p class="ex"><span class="v">✓</span>I play.</p>
+      <p class="ex no"><span class="x">✗</span><span class="txt">Do you playing?</span></p><p class="ex"><span class="v">✓</span>{b|Are} you play{g|ing}?</p>
+      <p class="ex no"><span class="x">✗</span><span class="txt">She doesn't happy.</span></p><p class="ex"><span class="v">✓</span>She {b|isn't} happy.</p>
+      <p class="ex no"><span class="x">✗</span><span class="txt">Are you like pizza?</span></p><p class="ex"><span class="v">✓</span>{d|Do} you like pizza?</p>
+      <p class="ex no"><span class="x">✗</span><span class="txt">I don't be late.</span></p><p class="ex"><span class="v">✓</span>I{b|'m not} late.</p>
+     </div>
+    </div>
+   </div>
+   <div class="col">
+    <div class="card blz" data-blitz="help"></div>
+    <div class="card drill" data-drill="traps"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 6. FINAL -->
+<section class="page" id="p-final" data-mk hidden>
+ <div class="wrap">
+  <div class="shead"><span class="num" style="background:var(--butter)">6</span><div><h2>Финал</h2><p>Тест по всем темам вперемешку. Ошибки из всего урока копятся в «Моих ошибках»: повторяй их, пока копилка не опустеет.</p></div></div>
+  <div class="grid2">
+   <div class="col">
+    <div class="card drill" data-drill="final"></div>
+   </div>
+   <div class="col">
+    <div class="card drill" data-drill="mist"></div>
+    <div class="card"><h3>Мой прогресс</h3><div class="stats" id="stats"></div>
+     <div style="margin-top:16px" class="noprint"><button class="btn" id="reset">Начать заново</button></div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- CHEAT SHEET -->
+<section class="page" id="p-cheat" data-mk hidden>
+ <div class="wrap">
+  <div class="shead"><span class="num">✎</span><div><h2>Шпаргалка</h2><p>Всё главное на одном листе. Можно распечатать.</p></div><button class="btn noprint" id="print" style="margin-left:auto">Распечатать</button></div>
+  <div class="cheat">
+   <div class="card tint-b"><h3>🪪 To be</h3>
+    <p class="f">I {b|am} · he/she/it {b|is} · we/you/they {b|are}</p>
+    <p class="small">− I{b|'m not}, he {b|isn't}, they {b|aren't}<br>? {b|Am} I…? {b|Is} he…? {b|Are} they…?<br>Без do! Кратко: Yes, I {b|am}. No, he {b|isn't}.<br>I {b|am} 14. I {b|am} cold. She {b|is} at home.</p></div>
+   <div class="card tint-d"><h3>📒 Present Simple</h3>
+    <p class="f">I play · he play{s|s}</p>
+    <p class="small">− I {d|don't} play · he {d|doesn't} play<br>? {d|Do} you play? {d|Does} he play?<br>S только один раз: {d|Does} he play? (не plays)<br>Обычно, всегда, привычки, факты, расписание.<br>always, usually, often, never, every day</p></div>
+   <div class="card tint-g"><h3>🔴 Present Continuous</h3>
+    <p class="f">{b|am / is / are} + глагол-{g|ing}</p>
+    <p class="small">− I{b|'m not} play{g|ing} · he {b|isn't} play{g|ing}<br>? {b|Is} he play{g|ing}? (без do!)<br>Нужны обе части: ✗ I playing ✗ I am play<br>Сейчас, временно, меняется.<br>now, at the moment, Look!, Listen!, this week</p></div>
+  </div>
+  <div class="cheat2">
+   <div class="card"><h3>Окончания</h3><p class="small"><b>-s:</b> play{s|s} · watch{s|es}, go{s|es}, fix{s|es} · stud{s|ies} (но play{s|s}) · have → {s|has}<br><b>-ing:</b> play{g|ing} · mak{g|ing} (e убегает) · swi{g|mming}, si{g|tting} (удвоение) · l{g|ying} (ie → y)</p></div>
+   <div class="card"><h3>Не путаю</h3><p class="small">Глагол-действие без -ing → команда <span class="k-d">DO</span>: {d|Do} you like…? She {d|doesn't} like…<br>Нет глагола-действия или есть -ing → команда <span class="k-b">BE</span>: {b|Are} you hungry? {b|Are} you play{g|ing}?<br>Глаголы-состояния (like, love, want, need, know, understand, believe, remember) — только 📒 Simple.</p></div>
+  </div>
+ </div>
+</section>
+</main>
+
+<script src="../voice.js"></script>
+<script>
+/* Kawaii pets: Nanochka (grey-white cat), Vanechka (white-ginger cat), Tolik (maltipoo), Richie (golden retriever).
+   PET.svg(id, mood, acc) returns an inline SVG string. Moods change eyes, brows, mouth and little effects. */
+const PET=(()=>{
+const O='#5b3f36',EYE='#3b2a25',BL='#f6aeb6',INK='#7a3f3a',TONG='#f58f9a';
+const ln=(w,c)=>`fill="none" stroke="${c||O}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"`;
+const f=n=>Math.round(n*10)/10;
+let uid=0;
+function scallop(cx,cy,rx,ry,n,b,rot){rot=rot||0;let d='';for(let i=0;i<=n;i++){const t=rot+i/n*2*Math.PI,x=cx+rx*Math.cos(t),y=cy+ry*Math.sin(t);if(!i)d+=`M${f(x)} ${f(y)}`;else{const m=rot+(i-.5)/n*2*Math.PI;d+=` Q${f(cx+(rx+b*2)*Math.cos(m))} ${f(cy+(ry+b*2)*Math.sin(m))} ${f(x)} ${f(y)}`}}return d+'Z'}
+function spiral(x,y){let d='';for(let i=0;i<=36;i++){const t=i/36*4.2*Math.PI,r=.6+i/36*7.6;d+=(i?'L':'M')+f(x+r*Math.cos(t))+' '+f(y+r*Math.sin(t))}return d}
+const star=(x,y,r,c)=>`<path d="M${x} ${y-r}Q${x} ${y} ${x+r} ${y}Q${x} ${y} ${x} ${y+r}Q${x} ${y} ${x-r} ${y}Q${x} ${y} ${x} ${y-r}Z" fill="${c||'#ffd66b'}" stroke="${O}" stroke-width="1.6" stroke-linejoin="round"/>`;
+const heart=(x,y,s,c)=>`<path d="M${x} ${f(y+s*.9)}C${f(x-s*1.25)} ${f(y+s*.15)} ${f(x-s*.85)} ${f(y-s*1)} ${x} ${f(y-s*.35)}C${f(x+s*.85)} ${f(y-s*1)} ${f(x+s*1.25)} ${f(y+s*.15)} ${x} ${f(y+s*.9)}Z" fill="${c||'#ff9fb3'}" stroke="${O}" stroke-width="1.8" stroke-linejoin="round"/>`;
+
+/* ---------- face parts ---------- */
+const EYES={
+ dot:(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="7.6" ry="9.2" fill="${EYE}"/><circle cx="${f(x+2.6)}" cy="${f(y-3.4)}" r="2.9" fill="#fff"/><circle cx="${f(x-2.5)}" cy="${f(y+3.6)}" r="1.3" fill="#fff"/>`,
+ big:(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="8.6" ry="10.4" fill="${EYE}"/><circle cx="${f(x+2.8)}" cy="${f(y-3.8)}" r="3.4" fill="#fff"/><circle cx="${f(x-2.8)}" cy="${f(y+4)}" r="1.7" fill="#fff"/>`+star(f(x-3),f(y-4),2.6,'#fff').replace(`stroke="${O}"`,'stroke="none"'),
+ happy:(x,y)=>`<path d="M${x-8} ${y+3}Q${x} ${y-8} ${x+8} ${y+3}" ${ln(3.4)}/>`,
+ calm:(x,y)=>`<path d="M${x-8} ${y-1}Q${x} ${y+6} ${x+8} ${y-1}" ${ln(3.4)}/>`,
+ half:(x,y)=>`<path d="M${f(x-7.6)} ${y}A7.6 8.6 0 0 0 ${f(x+7.6)} ${y}Z" fill="${EYE}"/><circle cx="${f(x+2.4)}" cy="${f(y+3)}" r="1.7" fill="#fff"/><path d="M${f(x-9.5)} ${y}L${f(x+9.5)} ${y}" ${ln(3)}/>`,
+ tired:(x,y)=>`<path d="M${f(x-7.6)} ${y+1}A7.6 7 0 0 0 ${f(x+7.6)} ${y+1}Z" fill="${EYE}"/><path d="M${f(x-9)} ${y-1}Q${x} ${y+4} ${f(x+9)} ${y-1}" ${ln(3)}/>`,
+ wide:(x,y)=>`<circle cx="${x}" cy="${y}" r="9" fill="#fff" stroke="${O}" stroke-width="2.6"/><circle cx="${x}" cy="${y+1}" r="3.4" fill="${EYE}"/>`,
+ side:(x,y)=>EYES.dot(x+3.2,y),
+ up:(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="7.6" ry="9.2" fill="${EYE}"/><circle cx="${f(x-1.5)}" cy="${f(y-4.5)}" r="2.9" fill="#fff"/>`,
+ swirl:(x,y)=>`<path d="${spiral(x,y)}" ${ln(2.4)}/>`,
+ flat:(x,y)=>`<path d="M${x-8} ${y+1}L${x+8} ${y+1}" ${ln(3.4)}/>`,
+ squeeze:(x,y,s)=>s<0?`<path d="M${x-6} ${y-6}L${x+5} ${y}L${x-6} ${y+6}" ${ln(3.4)}/>`:`<path d="M${x+6} ${y-6}L${x-5} ${y}L${x+6} ${y+6}" ${ln(3.4)}/>`,
+ teary:(x,y)=>EYES.dot(x,y)+`<path d="M${f(x-1)} ${y+9}q-4.5 7 0 9.5q4.5-2.5 0-9.5z" fill="#a9dcfb" stroke="${O}" stroke-width="1.6"/>`,
+ shades:(x,y)=>''
+};
+const MOUTH={
+ w:(y)=>`<path d="M91 ${y}Q95.5 ${y+5.5} 100 ${y}Q104.5 ${y+5.5} 109 ${y}" ${ln(2.8)}/>`,
+ smile:(y)=>`<path d="M89 ${y-1}Q100 ${y+16} 111 ${y-1}Z" fill="${INK}" stroke="${O}" stroke-width="2.6" stroke-linejoin="round"/><path d="M94.5 ${y+7}Q100 ${y+3} 105.5 ${y+7}Q100 ${y+12.5} 94.5 ${y+7}Z" fill="${TONG}"/>`,
+ open:(y)=>`<ellipse cx="100" cy="${y+3}" rx="4.6" ry="5.6" fill="${INK}" stroke="${O}" stroke-width="2.4"/>`,
+ frown:(y)=>`<path d="M92 ${y+5}Q100 ${y-3} 108 ${y+5}" ${ln(2.8)}/>`,
+ flat:(y)=>`<path d="M93 ${y+2}L107 ${y+2}" ${ln(2.8)}/>`,
+ wobble:(y)=>`<path d="M88 ${y+3}q3-4 6 0t6 0t6 0t6 0" ${ln(2.6)}/>`,
+ smug:(y)=>`<path d="M91 ${y}Q101 ${y+8} 110 ${y-3}" ${ln(2.8)}/>`,
+ shout:(y)=>`<path d="M87 ${y-2}Q100 ${y-5} 113 ${y-2}Q111 ${y+17} 100 ${y+17}Q89 ${y+17} 87 ${y-2}Z" fill="${INK}" stroke="${O}" stroke-width="2.6" stroke-linejoin="round"/><path d="M90 ${y-2}l3 6l3-6zM104 ${y-2}l3 6l3-6z" fill="#fff"/><path d="M94 ${y+12}Q100 ${y+8} 106 ${y+12}Q100 ${y+16} 94 ${y+12}Z" fill="${TONG}"/>`,
+ tiny:(y)=>`<path d="M97 ${y+2}Q100 ${y+4.5} 103 ${y+2}" ${ln(2.4)}/>`,
+ talk:(y)=>`<path d="M93 ${y}Q100 ${y+11} 107 ${y}Z" fill="${INK}" stroke="${O}" stroke-width="2.4" stroke-linejoin="round"/>`
+};
+function brows(type,E,y){if(!type)return '';const out=[];for(const [x,s] of [[E[0],-1],[E[1],1]]){const ix=x-s*5,ox=x+s*8;let iy,oy;if(type==='worried'){iy=y-20;oy=y-15}else if(type==='angry'){iy=y-14;oy=y-20}else{iy=oy=y-17}out.push(`<path d="M${ox} ${oy}L${ix} ${iy}" ${ln(3.2)}/>`)}return out.join('')}
+const FX={
+ sweat:`<path d="M168 62q-8 11-2.5 15q6.5 3 7.5-3.5q0-5-5-11.5z" fill="#bfe6ff" stroke="${O}" stroke-width="2.2" stroke-linejoin="round"/>`,
+ sweat2:`<path d="M44 52q-6 9-2 12q5 2.5 6-3q0-4-4-9z" fill="#bfe6ff" stroke="${O}" stroke-width="2" stroke-linejoin="round"/>`,
+ anger:`<g transform="translate(172 50)" ${ln(3.4,'#e5626f')}><path d="M-9-3Q-3-3-3-9"/><path d="M3-9Q3-3 9-3"/><path d="M9 3Q3 3 3 9"/><path d="M-3 9Q-3 3-9 3"/></g>`,
+ anger2:`<g transform="translate(28 50) scale(.8)" ${ln(3.4,'#e5626f')}><path d="M-9-3Q-3-3-3-9"/><path d="M3-9Q3-3 9-3"/><path d="M9 3Q3 3 3 9"/><path d="M-3 9Q-3 3-9 3"/></g>`,
+ zzz:`<g fill="${O}" font-family="Balsamiq Sans,Nunito,sans-serif" font-weight="700"><text x="146" y="44" font-size="13">z</text><text x="156" y="32" font-size="16">z</text><text x="168" y="18" font-size="20">Z</text></g>`,
+ sparkles:star(40,46,7)+star(162,40,9)+star(170,82,5)+star(30,92,5),
+ hearts:heart(170,44,9)+heart(30,52,6,'#ffc2cf'),
+ heart1:heart(170,46,9),
+ notes:`<g fill="${O}"><ellipse cx="168" cy="52" rx="4.6" ry="3.4" transform="rotate(-20 168 52)"/><rect x="171" y="34" width="2.6" height="18" rx="1"/><path d="M172 34q8 2 9 9q-4-4-9-4z"/><ellipse cx="28" cy="60" rx="3.8" ry="2.8" transform="rotate(-20 36 58)"/><rect x="30.6" y="46" width="2.2" height="14" rx="1"/></g>`,
+ gloom:`<path d="${scallop(166,22,18,8,7,2.4)}" fill="#cfd2de" stroke="${O}" stroke-width="2.2"/><path d="M157 36l-2 6M167 37l-2 6M177 36l-2 6" ${ln(2,'#8fbfe6')}/>`,
+ sigh:`<path d="${scallop(156,104,9,6,6,1.6)}" fill="#fff" stroke="${O}" stroke-width="1.8" opacity=".9"/><path d="${scallop(170,98,5,4,5,1.2)}" fill="#fff" stroke="${O}" stroke-width="1.6"/>`,
+ think:`<circle cx="148" cy="52" r="3" fill="#fff" stroke="${O}" stroke-width="1.8"/><circle cx="156" cy="42" r="4.5" fill="#fff" stroke="${O}" stroke-width="1.8"/><path d="${scallop(170,22,20,12,9,2.6)}" fill="#fff" stroke="${O}" stroke-width="2"/><text x="170" y="28" text-anchor="middle" font-family="Balsamiq Sans,Nunito,sans-serif" font-weight="700" font-size="16" fill="${O}">???</text>`,
+ dots:`<g fill="${O}"><circle cx="166" cy="52" r="2.6"/><circle cx="175" cy="52" r="2.6"/><circle cx="184" cy="52" r="2.6"/></g>`,
+ steam:`<path d="${scallop(38,34,11,8,6,2)}" fill="#fff" stroke="${O}" stroke-width="2"/><path d="${scallop(162,30,13,9,7,2)}" fill="#fff" stroke="${O}" stroke-width="2"/>`,
+ motion:`<path d="M20 104q-7 12 0 24M30 112q-5 8 0 16M180 104q7 12 0 24M170 112q5 8 0 16" ${ln(2.6)}/>`,
+ bang:`<text x="166" y="56" font-family="Balsamiq Sans,Nunito,sans-serif" font-weight="700" font-size="26" fill="#e5626f" stroke="${O}" stroke-width="1">!</text><text x="40" y="52" font-family="Balsamiq Sans,Nunito,sans-serif" font-weight="700" font-size="18" fill="#e5626f" stroke="${O}" stroke-width="1">!</text>`,
+ broken:heart(170,46,10,'#ffb3c1')+`<path d="M170 37l-3 6l5 3l-4 6" ${ln(2)}/>`,
+ dizzy:star(64,30,5)+star(100,20,6)+star(136,30,5),
+ shine:star(170,50,8)+star(30,62,5),
+ hmph:`<path d="${scallop(166,96,8,5,6,1.4)}" fill="#fff" stroke="${O}" stroke-width="1.8"/><path d="${scallop(180,90,5,3.6,5,1.1)}" fill="#fff" stroke="${O}" stroke-width="1.6"/>`
+};
+/* mood = eyes, mouth, brows, fx list, blush strength, body animation */
+const MOODS={
+ neutral:{e:'dot',m:'w'},
+ happy:{e:'dot',m:'smile'},
+ joy:{e:'happy',m:'smile',fx:['hearts']},
+ friendly:{e:'happy',m:'smile',fx:['heart1']},
+ outgoing:{e:'big',m:'smile',fx:['notes','sparkles'],a:'hop'},
+ calm:{e:'calm',m:'w',fx:['notes']},
+ reserved:{e:'calm',m:'tiny',fx:['dots']},
+ thrilled:{e:'big',m:'smile',fx:['sparkles'],a:'jump',b:2},
+ shy:{e:'side',m:'tiny',b:3,fx:['sweat']},
+ confident:{e:'happy',m:'smug',fx:['shine'],a:'proud'},
+ insecure:{e:'dot',m:'wobble',br:'worried',fx:['sweat']},
+ sensitive:{e:'teary',m:'wobble',br:'worried',b:2},
+ stubborn:{e:'half',m:'flat',br:'angry',fx:['hmph'],a:'turn'},
+ reliable:{e:'dot',m:'smile',fx:['shine']},
+ thoughtful:{e:'happy',m:'w',fx:['heart1']},
+ supportive:{e:'happy',m:'smile',fx:['hearts']},
+ restless:{e:'wide',m:'open',fx:['motion'],a:'zoom'},
+ anxious:{e:'wide',m:'wobble',br:'worried',fx:['sweat','sweat2'],a:'shiver'},
+ onedge:{e:'wide',m:'flat',br:'worried',fx:['bang','sweat'],a:'shiver'},
+ leftout:{e:'teary',m:'frown',br:'worried',fx:['gloom']},
+ overwhelmed:{e:'swirl',m:'wobble',fx:['dizzy','sweat'],a:'wobble'},
+ drained:{e:'tired',m:'flat',fx:['gloom'],a:'droop'},
+ annoyed:{e:'half',m:'frown',br:'angry',fx:['anger']},
+ irritable:{e:'half',m:'flat',br:'angry',fx:['anger','hmph']},
+ fedup:{e:'flat',m:'flat',fx:['sigh','gloom'],a:'droop'},
+ awkward:{e:'side',m:'wobble',fx:['sweat','dots'],b:2},
+ shorttempered:{e:'dot',m:'shout',br:'angry',fx:['anger']},
+ temper:{e:'squeeze',m:'shout',fx:['anger','anger2','steam'],a:'shake'},
+ nerves:{e:'half',m:'wobble',br:'angry',fx:['anger','sweat']},
+ straightforward:{e:'dot',m:'talk',br:'flat',fx:['bang']},
+ overthink:{e:'up',m:'wobble',br:'worried',fx:['think']},
+ hard:{e:'teary',m:'frown',br:'worried',fx:['gloom']},
+ personally:{e:'teary',m:'frown',br:'worried',fx:['broken']},
+ sleepy:{e:'calm',m:'w',fx:['zzz'],a:'droop'},
+ laidback:{e:'calm',m:'smug',fx:['notes']},
+ sad:{e:'teary',m:'frown',br:'worried'}
+};
+
+/* ---------- bodies ---------- */
+const PETS={
+ nana:{name:'Nanochka',en:'Nanochka',type:'cat',base:'#fffbf7',a:'#b3b8cb',a2:'#cfd3e0',E:[78,95],nose:103,mouth:108},
+ vanya:{name:'Vanechka',en:'Vanechka',type:'cat',base:'#fffbf7',a:'#f6ad63',a2:'#fbcf9a',E:[78,95],nose:103,mouth:108},
+ tolik:{name:'Tolik',en:'Tolik',type:'poo',base:'#fbe2c8',a:'#f0c196',E:[81,93],nose:105,mouth:113},
+ richie:{name:'Richie',en:'Richie',type:'dog',base:'#f1bb64',a:'#fadfa9',ear:'#dc9a48',E:[79,88],nose:101,mouth:110}
+};
+const STROKE=`stroke="${O}" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"`;
+
+function catBody(p,id){
+ const isN=p===PETS.nana;
+ const tail=isN
+  ?`<path d="M130 176C168 186 186 166 178 140C175 130 168 127 163 132" ${ln(17)}/><path d="M130 176C168 186 186 166 178 140C175 130 168 127 163 132" ${ln(10,p.a)}/>`
+  :`<path d="M130 176C168 186 186 166 178 140C175 130 168 127 163 132" ${ln(17)}/><path d="M130 176C168 186 186 166 178 140C175 130 168 127 163 132" ${ln(10,p.a)}/><path d="M160 178l4-8M174 166l7-4M181 148l7 0" ${ln(3.2,'#e08e45')}/>`;
+ const body=`<path d="M64 120C55 146 56 180 72 188L128 188C144 180 145 146 136 120Z" fill="${p.base}" ${STROKE}/>`;
+ const patch=isN
+  ?`<g clip-path="url(#b${id})"><path d="M116 118Q156 124 150 176Q132 168 124 150Q118 136 116 118Z" fill="${p.a}"/></g>`
+  :`<g clip-path="url(#b${id})"><path d="M60 140Q78 132 84 150Q82 170 60 172Z" fill="${p.a}"/><circle cx="126" cy="170" r="9" fill="${p.a}"/></g>`;
+ const paws=`<ellipse cx="85" cy="186" rx="12" ry="7.5" fill="${p.base}" ${STROKE.replace('4.2','3.4')}/><ellipse cx="115" cy="186" rx="12" ry="7.5" fill="${isN?p.base:p.a2}" ${STROKE.replace('4.2','3.4')}/>`;
+ return {tail,body:`<clipPath id="b${id}"><path d="M64 120C55 146 56 180 72 188L128 188C144 180 145 146 136 120Z"/></clipPath>`+body+patch+paws};
+}
+function catHead(p,id){
+ const isN=p===PETS.nana;
+ const earL='M50 74Q42 40 51 24Q56 17 64 23Q79 36 90 50Z',earR='M150 74Q158 40 149 24Q144 17 136 23Q121 36 110 50Z';
+ const inL='M57 62Q53 42 58 32Q70 41 80 53Z',inR='M143 62Q147 42 142 32Q130 41 120 53Z';
+ const earFillL=p.a, earFillR=isN?p.a:p.a;
+ const head=`<ellipse cx="100" cy="91" rx="61" ry="48" fill="${p.base}" ${STROKE}/>`;
+ const patch=isN
+  ?`<g clip-path="url(#h${id})"><path d="M30 104Q30 42 93 40Q97 60 86 72Q72 84 56 86Q40 90 30 104Z" fill="${p.a}"/><path d="M170 104Q170 42 107 40Q103 60 114 72Q128 84 144 86Q160 90 170 104Z" fill="${p.a}"/><path d="M93 40Q100 58 107 40Z" fill="${p.a2}"/></g>`
+  :`<g clip-path="url(#h${id})"><path d="M30 108Q28 40 86 40Q96 60 90 80Q78 100 56 100Q40 100 30 108Z" fill="${p.a}"/><path d="M118 40Q162 42 170 84Q152 66 132 60Q120 54 118 40Z" fill="${p.a}"/><path d="M58 56Q66 50 72 56M50 66Q58 60 64 66" ${ln(2.6,'#e08e45')}/></g>`;
+ return `<clipPath id="h${id}"><ellipse cx="100" cy="91" rx="61" ry="48"/></clipPath>`+
+  `<path d="${earL}" fill="${earFillL}" ${STROKE}/><path d="${earR}" fill="${earFillR}" ${STROKE}/><path d="${inL}" fill="#f7c0c6"/><path d="${inR}" fill="#f7c0c6"/>`+head+patch+
+  `<path d="M42 98L27 95M42 105L26 107M158 98L173 95M158 105L174 107" ${ln(2.2)}/>`;
+}
+function catNose(p){return `<path d="M95.5 ${p.nose-1}Q100 ${p.nose-3.5} 104.5 ${p.nose-1}Q102.5 ${p.nose+3} 100 ${p.nose+3.4}Q97.5 ${p.nose+3} 95.5 ${p.nose-1}Z" fill="#ec939c" stroke="${O}" stroke-width="1.6" stroke-linejoin="round"/><path d="M100 ${p.nose+3.4}L100 ${p.mouth}" ${ln(2.4)}/>`}
+
+function dogBody(p,id){
+ const tail=`<path d="M128 176Q170 188 182 150Q186 130 176 120Q173 140 162 152Q148 165 130 166Z" fill="${p.base}" ${STROKE}/><path d="M176 128q-3 10-10 16M180 146q-5 8-12 12" ${ln(2.4,'#c98838')}/>`;
+ const bp='M58 118C47 146 50 182 70 189L130 189C150 182 153 146 142 118Z';
+ const body=`<clipPath id="b${id}"><path d="${bp}"/></clipPath><path d="${bp}" fill="${p.base}" ${STROKE}/>`+
+  `<path d="M74 122Q100 114 126 122Q130 150 114 168Q107 160 100 170Q93 160 86 168Q70 150 74 122Z" fill="${p.a}"/>`;
+ const paws=`<ellipse cx="83" cy="186" rx="14" ry="8.5" fill="${p.base}" ${STROKE.replace('4.2','3.4')}/><ellipse cx="117" cy="186" rx="14" ry="8.5" fill="${p.base}" ${STROKE.replace('4.2','3.4')}/><path d="M80 183v6M86 183v6M114 183v6M120 183v6" ${ln(2)}/>`;
+ return {tail,body:body+paws};
+}
+function dogHead(p,id){
+ const head=`<path d="M100 38C138 38 156 64 155 92C154 122 130 138 100 138C70 138 46 122 45 92C44 64 62 38 100 38Z" fill="${p.base}" ${STROKE}/>`;
+ const muzzle=`<ellipse cx="100" cy="110" rx="27" ry="19" fill="${p.a}"/>`;
+ const tuft=`<path d="M86 44Q92 34 98 42Q104 32 112 44" ${ln(3)}/>`;
+ const earL=`<path d="M58 54Q30 56 28 96Q27 126 44 132Q60 132 62 104Q64 80 66 62Z" fill="${p.ear}" ${STROKE}/>`;
+ const earR=`<path d="M142 54Q170 56 172 96Q173 126 156 132Q140 132 138 104Q136 80 134 62Z" fill="${p.ear}" ${STROKE}/>`;
+ return head+muzzle+tuft+earL+earR;
+}
+function dogNose(p){return `<path d="M90 ${p.nose-2}Q100 ${p.nose-8} 110 ${p.nose-2}Q108 ${p.nose+6} 100 ${p.nose+7}Q92 ${p.nose+6} 90 ${p.nose-2}Z" fill="${EYE}" stroke="${O}" stroke-width="2" stroke-linejoin="round"/><ellipse cx="96" cy="${p.nose-2}" rx="3" ry="1.8" fill="#fff" opacity=".85"/><path d="M100 ${p.nose+7}L100 ${p.mouth}" ${ln(2.4)}/>`}
+
+function pooBody(p,id){
+ const tail=`<path d="${scallop(156,150,15,14,9,3.2)}" fill="${p.base}" ${STROKE.replace('4.2','3.6')}/><path d="M150 148q4-4 8 0M156 156q4-4 8 0" ${ln(2,'#d9a87c')}/>`;
+ const body=`<path d="${scallop(100,158,42,34,15,4)}" fill="${p.base}" ${STROKE.replace('4.2','3.8')}/><path d="M84 150q4-5 8 0M108 160q4-5 8 0M96 170q4-5 8 0" ${ln(2,'#d9a87c')}/>`;
+ const paws=`<ellipse cx="86" cy="186" rx="11" ry="7" fill="${p.base}" ${STROKE.replace('4.2','3.2')}/><ellipse cx="114" cy="186" rx="11" ry="7" fill="${p.base}" ${STROKE.replace('4.2','3.2')}/>`;
+ return {tail,body:body+paws};
+}
+function pooHead(p,id){
+ const head=`<path d="${scallop(100,92,54,45,18,4.2)}" fill="${p.base}" ${STROKE.replace('4.2','3.8')}/>`;
+ const top=`<path d="${scallop(100,48,22,12,9,3.4,Math.PI)}" fill="${p.base}" ${STROKE.replace('4.2','3.4')}/>`;
+ const earL=`<path d="${scallop(45,106,15,27,10,3.4)}" fill="${p.a}" ${STROKE.replace('4.2','3.6')}/>`;
+ const earR=`<path d="${scallop(155,106,15,27,10,3.4)}" fill="${p.a}" ${STROKE.replace('4.2','3.6')}/>`;
+ const curls=`<path d="M70 60q4-5 8 0M122 60q4-5 8 0M60 80q3-4 7 0M133 80q3-4 7 0" ${ln(2,'#d9a87c')}/>`;
+ const muzzle=`<ellipse cx="100" cy="112" rx="20" ry="13" fill="#fff3e6"/>`;
+ return head+muzzle+top+curls+earL+earR;
+}
+function pooNose(p){return `<ellipse cx="100" cy="${p.nose}" rx="7" ry="5.6" fill="${EYE}"/><ellipse cx="97.5" cy="${p.nose-1.8}" rx="2.2" ry="1.4" fill="#fff" opacity=".85"/><path d="M100 ${p.nose+5}L100 ${p.mouth}" ${ln(2.2)}/>`}
+
+/* ---------- accessories ---------- */
+function acc(list,p,ex,ey){
+ let back='',front='';
+ for(const a of list||[]){
+  if(a==='bandana')back+=`<path d="M64 120Q100 136 136 120Q122 150 100 156Q78 150 64 120Z" fill="#ff8fa6" ${STROKE.replace('4.2','3.2')}/><circle cx="86" cy="134" r="2.4" fill="#fff"/><circle cx="104" cy="144" r="2.4" fill="#fff"/><circle cx="116" cy="131" r="2.4" fill="#fff"/>`;
+  if(a==='bow')front+=`<g transform="translate(138 50) rotate(18)"><path d="M0 0C-6-15-24-12-20 2C-17 11-6 7 0 0Z" fill="#ffb1c6" ${STROKE.replace('4.2','2.8')}/><path d="M0 0C6-15 24-12 20 2C17 11 6 7 0 0Z" fill="#ffb1c6" ${STROKE.replace('4.2','2.8')}/><circle r="5" fill="#ff8fab" ${STROKE.replace('4.2','2.6')}/></g>`;
+  if(a==='bell')back+=`<path d="M66 128Q100 142 134 128" ${ln(11)}/><path d="M66 128Q100 142 134 128" ${ln(6,'#8cc4ee')}/><circle cx="100" cy="141" r="7" fill="#ffd66b" ${STROKE.replace('4.2','2.4')}/><path d="M96 142h8" ${ln(1.8)}/>`;
+  if(a==='hat')front+=`<path d="M62 56Q66 18 100 15Q134 18 138 56Z" fill="#bfe6cf" ${STROKE.replace('4.2','3.2')}/><path d="M60 56Q100 44 140 56L140 64Q100 52 60 64Z" fill="#9ed7b6" ${STROKE.replace('4.2','3')}/><circle cx="100" cy="14" r="8" fill="#ffd0dc" ${STROKE.replace('4.2','3')}/>`;
+  if(a==='glasses'){const [l,r]=ex;front+=`<g ${STROKE.replace('4.2','2.6')}><rect x="${l-14}" y="${ey-10}" width="28" height="20" rx="9" fill="#3b2a25"/><rect x="${r-14}" y="${ey-10}" width="28" height="20" rx="9" fill="#3b2a25"/><path d="M${l+14} ${ey-3}Q100 ${ey-8} ${r-14} ${ey-3}" fill="none"/></g><path d="M${l-6} ${ey-4}l6-3M${r-6} ${ey-4}l6-3" ${ln(2.4,'#fff')}/>`}
+  if(a==='flower')front+=`<g transform="translate(62 50)">${[0,72,144,216,288].map(d=>`<ellipse cx="0" cy="-7" rx="5" ry="7" fill="#fff4a8" stroke="${O}" stroke-width="1.8" transform="rotate(${d})"/>`).join('')}<circle r="4.5" fill="#ffb36b" stroke="${O}" stroke-width="1.8"/></g>`;
+ }
+ return {back,front};
+}
+
+/* ---------- assemble ---------- */
+function svg(id,mood,accs,opts){
+ opts=opts||{};
+ const p=PETS[id];const M=MOODS[mood]||MOODS.neutral;const k=++uid;
+ const parts=p.type==='cat'?catBody(p,k):p.type==='dog'?dogBody(p,k):pooBody(p,k);
+ const head=p.type==='cat'?catHead(p,k):p.type==='dog'?dogHead(p,k):pooHead(p,k);
+ const nose=p.type==='cat'?catNose(p):p.type==='dog'?dogNose(p):pooNose(p);
+ const E=p.E,ey=E[1]===88?88:(p.type==='cat'?95:93);
+ const hasShades=(accs||[]).includes('glasses');
+ const eyes=hasShades?'':EYES[M.e](E[0],ey,-1)+EYES[M.e](E[1]===88?121:(p.type==='cat'?122:119),ey,1);
+ const ex=[E[0],E[1]===88?121:(p.type==='cat'?122:119)];
+ const b=M.b||1;
+ const bo=p.type==='poo'?9:14;const blush=`<ellipse cx="${ex[0]-bo}" cy="${ey+13}" rx="10" ry="6.4" fill="${BL}" opacity="${b>1?.95:.75}"/><ellipse cx="${ex[1]+bo}" cy="${ey+13}" rx="10" ry="6.4" fill="${BL}" opacity="${b>1?.95:.75}"/>`+(b>2?`<path d="M${ex[0]-19} ${ey+10}l-3 6M${ex[0]-13} ${ey+10}l-3 6M${ex[0]-7} ${ey+10}l-3 6M${ex[1]+9} ${ey+10}l-3 6M${ex[1]+15} ${ey+10}l-3 6M${ex[1]+21} ${ey+10}l-3 6" ${ln(1.6,'#e0848f')}/>`:'');
+ const mouth=MOUTH[M.m](p.mouth);
+ const fx=(M.fx||[]).map(n=>FX[n]).join('');
+ const A=acc(accs,p,ex,ey);
+ const cls=`pet pet-${id} m-${mood}${M.a?' a-'+M.a:''}`;
+ return `<svg class="${cls}" viewBox="0 0 200 200" role="img" aria-label="${p.en}"${opts.title?'':''}>`+
+  `<ellipse cx="100" cy="192" rx="60" ry="7" fill="#5b3f36" opacity=".1"/>`+
+  `<g class="p-all"><g class="p-tail">${parts.tail}</g><g class="p-body">${parts.body}${A.back}</g>`+
+  `<g class="p-head">${head}${blush}<g class="p-eyes">${eyes}</g>${brows(M.br,ex,ey)}${nose}${mouth}${A.front}</g>`+
+  `<g class="p-fx">${fx}</g></g></svg>`;
+}
+return {svg,PETS,MOODS,star,heart,scallop,O};
+})();
+</script>
+<script id="lesson-data">
+/* ===== LESSON DATA =====
+   Markup in rules and explanations: {b|..} = to be (am/is/are), {d|..} = do/does, {s|..} = the -s ending, {g|..} = the -ing ending.
+   Item types: c = choose, w = write, b = build a sentence, x = find the mistake.
+   Every sentence the page can speak is collected into voice.json (Sonia). */
+const DATA={
+be:[
+ {t:'c',q:"Tolik ___ hungry. He wants a treat.",o:["is","am","are"],a:0,e:"Tolik — он один → {b|is}."},
+ {t:'c',q:"You ___ my best friend.",o:["is","are","am"],a:1,e:"С {b|you} всегда {b|are}, даже если «ты» один."},
+ {t:'c',q:"Nanochka and Vanechka ___ cats.",o:["is","are","am"],a:1,e:"Их двое (they) → {b|are}."},
+ {t:'c',q:"I ___ tired today.",ru:"(−) Я сегодня не устала.",o:["am not","isn't","don't"],a:0,e:"I → {b|am not} (коротко {b|I'm not}). Формы «amn't» нет, а {d|don't} с to be не дружит."},
+ {t:'c',q:"___ Richie in the garden?",o:["Is","Does","Are"],a:0,e:"Вопрос с to be: просто ставим {b|Is} вперёд. {d|Does} тут не нужен."},
+ {t:'c',q:"— Are you fourteen? — Yes, I ___.",o:["am","'m","do"],a:0,say:"Are you fourteen? Yes, I am.",e:"В конце краткого ответа — только полная форма: Yes, I {b|am}. «Yes, I'm» нельзя."},
+ {t:'c',q:"I ___ fourteen.",ru:"Мне 14 лет.",o:["am","have","is"],a:0,e:"Возраст — через to be: I {b|am} fourteen. «I have 14» — ошибка."},
+ {t:'c',q:"She ___ cold.",ru:"Ей холодно.",o:["is","has","does"],a:0,e:"«Мне холодно, ей страшно, я голодна» → to be: She {b|is} cold."},
+ {t:'c',q:"My new jeans ___ blue.",o:["is","are"],a:1,e:"Jeans — множественное число (как «брюки») → {b|are}."},
+ {t:'w',q:"We ___ late.",ru:"(−) Мы не опаздываем.",a:["aren't","are not","'re not"],say:"We aren't late.",e:"We → {b|are} + not = {b|aren't}."},
+ {t:'b',p:"Сделай вопрос: Vanechka is angry.",w:["Is","Vanechka","angry?"],e:"Вопрос с to be — просто меняем местами: {b|Is} Vanechka angry?"},
+ {t:'c',q:"Where ___ my keys?",o:["is","are"],a:1,e:"Keys — их много → {b|are}."},
+ {t:'b',p:"(−) Толик — не кот.",w:["Tolik","isn't","a","cat."],e:"Отрицание: {b|isn't} сразу после того, о ком говорим."},
+ {t:'c',q:"— Is Nanochka shy? — No, she ___.",o:["isn't","doesn't","not"],a:0,say:"Is Nanochka shy? No, she isn't.",e:"Спросили с {b|is} — отвечаем с {b|is}: No, she {b|isn't}."}
+],
+simple:[
+ {t:'w',q:"study → he ___",a:["studies"],say:"He studies.",e:"Согласная + y → {s|ies}: stud{s|ies}."},
+ {t:'w',q:"watch → she ___",a:["watches"],say:"She watches.",e:"После s, sh, ch, x, o → {s|es}: watch{s|es}."},
+ {t:'w',q:"play → it ___",a:["plays"],say:"It plays.",e:"Гласная + y → просто {s|s}: play{s|s}."},
+ {t:'w',q:"go → Tolik ___",a:["goes"],say:"Tolik goes.",e:"go → go{s|es}, do → do{s|es}."},
+ {t:'w',q:"have → Richie ___ a ball.",a:["has"],say:"Richie has a ball.",e:"Исключение: have → {s|has}."},
+ {t:'w',q:"My brother ___ bikes. (fix)",a:["fixes"],say:"My brother fixes bikes.",e:"x → {s|es}: fix{s|es}."},
+ {t:'c',q:"Nanochka ___ sixteen hours a day.",o:["sleeps","sleep","is sleep"],a:0,e:"She → глагол + {s|s}: sleep{s|s}. «is sleep» так не бывает."},
+ {t:'c',q:"My cats ___ fish.",o:["like","likes"],a:0,e:"Cats — они (they) → без -s."},
+ {t:'c',q:"Tolik ___ like baths.",ru:"(−) Толик не любит купаться.",o:["doesn't","don't","isn't"],a:0,e:"He / she / it → {d|doesn't} + голый глагол."},
+ {t:'c',q:"___ Richie love walks?",o:["Does","Do","Is"],a:0,e:"Обычный глагол (love) → вопрос с {d|Does} для he / she / it."},
+ {t:'c',q:"Does Vanechka ___ at Tolik?",o:["hiss","hisses","hissing"],a:0,e:"После {d|does} глагол голый: {s|s} уже «ушла» в do{s|es}."},
+ {t:'c',q:"I ___ swimming every Saturday.",o:["go","goes","am go"],a:0,e:"I → глагол без изменений: I go."},
+ {t:'c',q:"Tolik ___ at the postman.",o:["always barks","barks always","is always bark"],a:0,e:"Always, usually, often, never — перед обычным глаголом: always bark{s|s}."},
+ {t:'c',q:"Richie ___ late.",o:["is never","never is"],a:0,e:"А после to be — наоборот: {b|is} never."},
+ {t:'b',p:"Спроси: «Ты часто плаваешь?»",w:["Do","you","often","swim?"],alt:["Do you swim often?"],e:"{d|Do} + you + often + голый глагол."},
+ {t:'b',p:"(−) Она не смотрит мультики.",w:["She","doesn't","watch","cartoons."],e:"{d|doesn't} + watch (без -es!)."}
+],
+cont:[
+ {t:'w',q:"swim → ___",a:["swimming"],say:"swimming",e:"Короткий глагол «согласная-гласная-согласная» → удваиваем: swi{g|mming}."},
+ {t:'w',q:"write → ___",a:["writing"],say:"writing",e:"Немая e убегает: writ{g|ing}."},
+ {t:'w',q:"lie → ___",a:["lying"],say:"lying",e:"ie → y: l{g|ying}."},
+ {t:'w',q:"play → ___",a:["playing"],say:"playing",e:"y остаётся: play{g|ing}."},
+ {t:'w',q:"sit → ___",a:["sitting"],say:"sitting",e:"Удваиваем: si{g|tting}."},
+ {t:'w',q:"make → ___",a:["making"],say:"making",e:"e убегает: mak{g|ing}."},
+ {t:'c',q:"Look! Vanechka ___ at the vacuum cleaner.",o:["is hissing","hisses","hissing"],a:0,e:"Look! → прямо сейчас → {b|is} hiss{g|ing}."},
+ {t:'c',q:"Richie ___ a slipper right now.",o:["is chewing","chews","chewing"],a:0,e:"Right now → {b|is} + {g|ing}. Без is нельзя!"},
+ {t:'c',q:"Shh! The cats ___.",o:["are sleeping","is sleeping","sleep"],a:0,e:"Shh! — происходит сейчас; cats → {b|are} sleep{g|ing}."},
+ {t:'c',q:"___ Tolik barking again?",o:["Is","Does","Do"],a:0,e:"В Continuous помощник {b|is}, а не does."},
+ {t:'c',q:"I ___ watching TV. I'm doing my homework.",o:["'m not","don't","isn't"],a:0,e:"Отрицание в Continuous: {b|am not} + {g|ing}."},
+ {t:'b',p:"Спроси: «Что ты делаешь (сейчас)?»",w:["What","are","you","doing?"],e:"What + {b|are} + you + do{g|ing}?"},
+ {t:'w',q:"Listen! Somebody ___. (sing)",a:["is singing","'s singing"],say:"Listen! Somebody is singing.",e:"Somebody — он → {b|is} sing{g|ing}."},
+ {t:'w',q:"It ___ dark. (get)",ru:"Темнеет (прямо сейчас, постепенно).",a:["is getting","'s getting"],say:"It is getting dark.",e:"Ситуация меняется → Continuous: {b|is} ge{g|tting}."},
+ {t:'c',q:"This week I ___ at my gran's.",o:["am staying","stay"],a:0,e:"Временно, только эту неделю → {b|am} stay{g|ing}."}
+],
+vs:[
+ {t:'c',sort:1,q:"every day",o:["📒 Simple","🔴 Continuous"],a:0,e:"Каждый день — регулярно → Simple."},
+ {t:'c',sort:1,q:"right now",o:["📒 Simple","🔴 Continuous"],a:1,e:"Прямо сейчас → Continuous."},
+ {t:'c',sort:1,q:"usually",o:["📒 Simple","🔴 Continuous"],a:0,e:"Обычно — привычка → Simple."},
+ {t:'c',sort:1,q:"at the moment",o:["📒 Simple","🔴 Continuous"],a:1,e:"В данный момент → Continuous."},
+ {t:'c',q:"Nanochka usually ___ on the windowsill.",o:["sleeps","is sleeping"],a:0,e:"Usually — привычка → Simple."},
+ {t:'c',q:"But today she ___ in Richie's bed!",o:["is sleeping","sleeps"],a:0,e:"Today, необычно, прямо сейчас → Continuous."},
+ {t:'c',q:"Water ___ at 100 degrees.",o:["boils","is boiling"],a:0,e:"Факт, всегда так → Simple."},
+ {t:'c',q:"Look! The water ___!",o:["is boiling","boils"],a:0,e:"Look! — прямо сейчас → Continuous."},
+ {t:'c',q:"I ___ what you mean.",o:["understand","am understanding"],a:0,e:"Understand — глагол-состояние, в Continuous не ставим."},
+ {t:'c',q:"Tolik ___ a new red ball.",o:["has","is having"],a:0,e:"Have = «иметь» — состояние → Simple."},
+ {t:'c',q:"Tolik ___ breakfast now.",o:["is having","has"],a:0,e:"Have breakfast = «завтракать» — действие → можно Continuous."},
+ {t:'c',q:"I ___ cats are smarter than dogs.",o:["think","am thinking"],a:0,e:"Think = «считать» (мнение) → Simple."},
+ {t:'c',q:"Wait, I ___ about it.",o:["'m thinking","think"],a:0,e:"Think = «обдумывать» (процесс сейчас) → Continuous."},
+ {t:'c',q:"Richie ___ chicken. It's his favourite food.",o:["loves","is loving"],a:0,e:"Love — глагол-состояние → Simple."},
+ {t:'c',q:"My brother ___ for his exams this month.",o:["is studying","studies"],a:0,e:"Временно, в этот период → Continuous."},
+ {t:'c',q:"___ you want some tea?",o:["Do","Are"],a:0,e:"Want — состояние, обычный глагол → {d|Do} you want…?"},
+ {t:'c',q:"What ___ Vanechka doing?",o:["is","does"],a:0,e:"Есть do{g|ing} → помощник {b|is}."},
+ {t:'c',q:"What ___ Vanechka usually do after dinner?",o:["does","is"],a:0,e:"Usually и нет -ing → {d|does}."}
+],
+traps:[
+ {t:'x',s:"She don't like milk.",bad:[1],fix:"She doesn't like milk.",e:"She → {d|doesn't}."},
+ {t:'x',s:"I am agree with you.",bad:[1],fix:"I agree with you.",e:"Agree — обычный глагол, to be не нужен: I agree."},
+ {t:'x',s:"Tolik is bark at the postman.",bad:[1,2],fix:"Tolik is barking at the postman.",e:"Или Continuous целиком ({b|is} bark{g|ing}), или Simple (Tolik bark{s|s}). «is bark» — так не бывает."},
+ {t:'x',s:"Does Richie likes carrots?",bad:[2],fix:"Does Richie like carrots?",e:"После {d|does} глагол голый: {s|s} уже в do{s|es}."},
+ {t:'x',s:"Are you like pizza?",bad:[0],fix:"Do you like pizza?",e:"Like — обычный глагол без -ing → {d|Do} you like…?"},
+ {t:'x',s:"I'm knowing the answer.",bad:[0,1],fix:"I know the answer.",e:"Know — глагол-состояние, только Simple: I know."},
+ {t:'x',s:"He studys English every day.",bad:[1],fix:"He studies English every day.",e:"Согласная + y → {s|ies}: stud{s|ies}."},
+ {t:'x',s:"We are watching a film now.",bad:[],e:"Всё верно: now → {b|are} watch{g|ing}."},
+ {t:'x',s:"My sister have a cat.",bad:[2],fix:"My sister has a cat.",e:"She → {s|has}."},
+ {t:'x',s:"Yes, I'm.",bad:[1],fix:"Yes, I am.",e:"В конце краткого ответа — полная форма: Yes, I {b|am}."},
+ {t:'x',s:"Look! It snows!",bad:[2],fix:"Look! It's snowing!",e:"Look! → прямо сейчас → It {b|is} snow{g|ing}."},
+ {t:'x',s:"Nanochka sleeps a lot.",bad:[],e:"Всё верно: привычка, she → sleep{s|s}."},
+ {t:'x',s:"I have fourteen years.",bad:[1,3],fix:"I am fourteen.",e:"Возраст — через to be: I {b|am} fourteen."},
+ {t:'x',s:"Do she swim every day?",bad:[0],fix:"Does she swim every day?",e:"She → {d|Does}."},
+ {t:'x',s:"They isn't at home.",bad:[1],fix:"They aren't at home.",e:"They → {b|aren't}."},
+ {t:'x',s:"Vanechka doesn't hisses at me.",bad:[2],fix:"Vanechka doesn't hiss at me.",e:"После {d|doesn't} — голый глагол."},
+ {t:'x',s:"Is Richie playing in the garden?",bad:[],e:"Всё верно: {b|Is} + play{g|ing}."},
+ {t:'x',s:"Do you playing football now?",bad:[0],fix:"Are you playing football now?",e:"Now и play{g|ing} → команда BE: {b|Are} you playing…?"}
+]
+};
+
+/* Blitz 1: am / is / are */
+const BLITZ_BE=[["I","am"],["you","are"],["he","is"],["she","is"],["it","is"],["we","are"],["they","are"],["Tolik","is"],["Tolik and Richie","are"],["my cats","are"],["Nanochka","is"],["the weather","is"],["my friends","are"],["you and I","are"],["my sister","is"],["the children","are"],["people","are"],["my jeans","are"],["everybody","is"],["this cat","is"],["these cats","are"],["my parents","are"],["English","is"],["your eyes","are"],["my hair","is"],["Vanechka's tail","is"],["you two","are"],["my phone","is"],["the pets","are"],["nobody","is"],["two cats","are"],["Richie","is"]];
+
+/* Blitz 2: which helper? */
+const BLITZ_HELP=[["___ you hungry?","Are"],["___ you like pizza?","Do"],["___ Tolik barking?","Is"],["___ Tolik bark at cats?","Does"],["___ I late?","Am"],["___ they your cats?","Are"],["___ she speak French?","Does"],["___ it raining?","Is"],["___ Richie happy?","Is"],["___ we need milk?","Do"],["___ your friends play football?","Do"],["___ you listening?","Are"],["___ Vanechka like Tolik?","Does"],["___ I right?","Am"],["___ the cats sleeping?","Are"],["___ your mum work?","Does"],["___ it cold outside?","Is"],["___ you know the answer?","Do"],["___ he in the garden?","Is"],["___ they watching TV?","Are"],["___ she ready?","Is"],["___ Nanochka eat fish?","Does"],["___ your dog sleep a lot?","Does"],["___ I dreaming?","Am"],["___ you understand me?","Do"],["___ Richie chewing my slipper?","Is"],["___ your cats fluffy?","Are"],["___ he go to school?","Does"],["___ you swim every day?","Do"],["___ we friends?","Are"]];
+
+/* Pet Cam: the same pet in three shots */
+const CAM={
+ nana:{be:["Nanochka {b|is} a grey-and-white cat.","She {b|is} quiet and thoughtful."],simple:["Nanochka sleep{s|s} sixteen hours a day.","She often watch{s|es} birds from the window."],cont:["Right now Nanochka {b|is} watch{g|ing} the snow.","She {b|isn't} sleep{g|ing}. What a surprise!"],m:["thoughtful","sleepy","happy"]},
+ vanya:{be:["Vanechka {b|is} a white-and-ginger cat.","He {b|is} confident and a bit stubborn."],simple:["Vanechka often hiss{s|es} at Tolik.","He {d|doesn't} like the vacuum cleaner."],cont:["Look! Vanechka {b|is} hiss{g|ing} at the vacuum cleaner!","His tail {b|is} shak{g|ing}."],m:["confident","stubborn","annoyed"]},
+ tolik:{be:["Tolik {b|is} a maltipoo.","He {b|is} small, fluffy and a bit restless."],simple:["Tolik bark{s|s} at the postman every morning.","He {d|doesn't} like baths."],cont:["Listen! Tolik {b|is} bark{g|ing} again!","He {b|is} jump{g|ing} at the door."],m:["happy","restless","thrilled"]},
+ richie:{be:["Richie {b|is} a golden retriever.","He {b|is} friendly and laid-back."],simple:["Richie love{s|s} people.","He play{s|s} in the garden every day."],cont:["At the moment Richie {b|is} chew{g|ing} a slipper.","Tolik {b|is} watch{g|ing} him."],m:["friendly","laidback","joy"]}
+};
+
+/* Formula transformers: [text, key, colour, glued to the previous token] */
+const TR={
+ be:{"+":[["Tolik","t"],["is","be","b"],["hungry.","o"]],"−":[["Tolik","t"],["is","be","b"],["n't","not","b",1],["hungry.","o"]],"?":[["Is","be","b"],["Tolik","t"],["hungry?","o"]]},
+ simple:{"+":[["She","sub"],["like","v"],["s","s","s",1],["milk.","o"]],"−":[["She","sub"],["do","do","d"],["es","s","s",1],["n't","not","d",1],["like","v"],["milk.","o"]],"?":[["Do","do","d"],["es","s","s",1],["she","sub"],["like","v"],["milk?","o"]]},
+ cont:{"+":[["Richie","r"],["is","be","b"],["chew","v"],["ing","ing","g",1],["a","a"],["slipper.","o"]],"−":[["Richie","r"],["is","be","b"],["n't","not","b",1],["chew","v"],["ing","ing","g",1],["a","a"],["slipper.","o"]],"?":[["Is","be","b"],["Richie","r"],["chew","v"],["ing","ing","g",1],["a","a"],["slipper?","o"]]}
+};
+</script>
+<script>
+(()=>{
+const KEY='pet-cam-v1';
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const mk=s=>String(s).replace(/\{([bdsg])\|([^}]*)\}/g,'<span class="k-$1">$2</span>');
+const plain=s=>String(s).replace(/\{[bdsg]\|([^}]*)\}/g,'$1');
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- state ---------- */
+let S={bones:0,mute:false,done:{},mist:[],best:{}};
+try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r&&typeof r==='object')S=Object.assign(S,r)}catch(e){}
+if(!Array.isArray(S.mist))S.mist=[];
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+/* ---------- voice: Sonia clips via ../voice.js; the same British browser voice as a fallback ---------- */
+if(!window.VOICE){(function(){
+ let voice=null;
+ function rate(){try{const r=parseFloat((JSON.parse(localStorage.getItem('phon-book-v1')||'{}').set||{}).rate);return r>0?r:.85}catch(e){return .85}}
+ function pick(){if(!('speechSynthesis' in window))return;const vs=speechSynthesis.getVoices()||[];const gb=vs.filter(v=>/en[-_]GB/i.test(v.lang));
+  voice=gb.find(v=>/(sonia|libby|maisie|natural|online|neural)/i.test(v.name))||gb.find(v=>/google/i.test(v.name))||gb[0]||vs.find(v=>/^en/i.test(v.lang))||null}
+ function stop(){try{speechSynthesis.cancel()}catch(e){}}
+ function speak(t){if(!('speechSynthesis' in window))return false;try{if(!voice)pick();speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);if(voice)u.voice=voice;u.lang=voice?voice.lang:'en-GB';u.rate=rate();speechSynthesis.speak(u);return true}catch(e){return false}}
+ if('speechSynthesis' in window){pick();try{speechSynthesis.addEventListener('voiceschanged',pick)}catch(e){}}
+ window.VOICE={speak,stop};
+})()}
+function speak(t){if(S.mute||!t)return;try{VOICE.speak(plain(t))}catch(e){}}
+function hush(){try{VOICE.stop()}catch(e){}}
+
+/* ---------- icons ---------- */
+const IC={
+ spk:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L12 5.6v12.8l-4.8-3.9H4z" fill="#ffd66b" stroke="#5b3f36" stroke-width="1.8" stroke-linejoin="round"/><path d="M15.4 9.2a4 4 0 0 1 0 5.6M17.9 6.8a7.4 7.4 0 0 1 0 10.4" fill="none" stroke="#5b3f36" stroke-width="1.8" stroke-linecap="round"/></svg>',
+ off:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L12 5.6v12.8l-4.8-3.9H4z" fill="#e9dfd6" stroke="#5b3f36" stroke-width="1.8" stroke-linejoin="round"/><path d="M15.5 9.5l5 5M20.5 9.5l-5 5" fill="none" stroke="#cf4057" stroke-width="2" stroke-linecap="round"/></svg>'
+};
+const sayBtn=t=>`<button class="say" data-say="${esc(plain(t))}" aria-label="Послушать: ${esc(plain(t))}">${IC.spk}</button>`;
+document.addEventListener('click',e=>{const b=e.target.closest('.say');if(!b)return;const was=S.mute;S.mute=false;speak(b.dataset.say);S.mute=was;b.classList.add('on');setTimeout(()=>b.classList.remove('on'),700)});
+
+/* ---------- static content ---------- */
+$$('[data-mk]').forEach(el=>el.innerHTML=mk(el.innerHTML));
+$$('[data-pet]').forEach(el=>el.innerHTML=PET.svg(el.dataset.pet,el.dataset.mood||'happy'));
+$('#logoPet').innerHTML=PET.svg('tolik','happy');
+function exText(p){const c=p.cloneNode(true);c.querySelectorAll('.tr,.v,.x,.say').forEach(n=>n.remove());return c.textContent.replace(/\s+/g,' ').trim()}
+$$('.page .ex').forEach(p=>{if(p.querySelector(':scope>.txt'))return;const t=document.createElement('span');t.className='txt';
+ [...p.childNodes].forEach(n=>{if(n.nodeType===1&&n.matches('.x,.v,.say'))return;t.appendChild(n)});p.appendChild(t)});
+$$('.page .ex:not(.no)').forEach(p=>p.insertAdjacentHTML('afterbegin',sayBtn(exText(p))));
+
+/* ---------- HUD ---------- */
+function hud(bump){$('#bones').textContent=S.bones;if(bump){const b=$('.bones');b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump')}
+ const m=$('#mute');m.innerHTML=S.mute?IC.off:IC.spk;m.setAttribute('aria-label',S.mute?'Звук выключен':'Звук включён');m.setAttribute('aria-pressed',String(!S.mute))}
+function addBones(n){if(n<=0)return;S.bones+=n;save();hud(true)}
+$('#mute').addEventListener('click',()=>{S.mute=!S.mute;if(S.mute)hush();save();hud()});
+
+/* ---------- formula transformers ---------- */
+const TRL={'+':'(+) утверждение','−':'(−) отрицание','?':'(?) вопрос'};
+const TRC={
+ be:{'+':'Tolik — один → {b|is}.','−':'{b|is} + not = {b|isn\'t}.','?':'{b|Is} прыгает вперёд. Никакого do!'},
+ simple:{'+':'He / she / it → глагол + {s|s}.','−':'{s|S} перепрыгнула в do{s|es}, глагол остался голым.','?':'Do{s|es} впереди, глагол всё ещё голый.'},
+ cont:{'+':'{b|is} + chew{g|ing}: обе части на месте.','−':'{b|is} + not = {b|isn\'t}, а {g|-ing} остаётся.','?':'{b|Is} прыгает вперёд, {g|-ing} остаётся.'}
+};
+const trText=t=>t.map((x,i)=>(i&&!x[3]?' ':'')+x[0]).join('');
+function mountTR(el){
+ const key=el.dataset.tr,st=TR[key];let cur='+';
+ el.innerHTML=`<div class="modes" role="group" aria-label="Форма">${Object.keys(TRL).map(k=>`<button data-k="${k}" aria-pressed="${k==='+'}">${TRL[k]}</button>`).join('')}</div><div class="line"><span class="sb"></span><div class="sent" aria-live="polite"></div></div><div class="cap"></div>`;
+ const sent=$('.sent',el);
+ function render(k,anim){
+  const toks=st[k],old={};
+  if(anim&&!RM)$$('.tw',sent).forEach(w=>old[w.dataset.k]=w.getBoundingClientRect());
+  sent.innerHTML=toks.map((t,i)=>(i&&!t[3]?' ':'')+`<span class="tw${t[2]?' k-'+t[2]:''}" data-k="${t[1]}">${esc(t[0])}</span>`).join('');
+  $('.sb',el).innerHTML=sayBtn(trText(toks));
+  $('.cap',el).innerHTML=mk(TRC[key][k]);
+  $$('button[data-k]',el).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===k)));
+  if(!anim||RM)return;
+  $$('.tw',sent).forEach(w=>{const o=old[w.dataset.k],n=w.getBoundingClientRect();
+   if(o){const dx=o.left-n.left,dy=o.top-n.top;if(Math.abs(dx)>1||Math.abs(dy)>1)w.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:'none'}],{duration:700,easing:'cubic-bezier(.3,1.35,.5,1)'})}
+   else w.animate([{opacity:0,transform:'translateY(-16px) scale(.5)'},{opacity:1,transform:'none'}],{duration:450,delay:300,easing:'ease-out',fill:'backwards'})});
+ }
+ el.addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b||b.dataset.k===cur)return;cur=b.dataset.k;render(cur,true);speak(trText(st[cur]))});
+ render('+',false);
+}
+$$('[data-tr]').forEach(mountTR);
+
+/* ---------- Pet Cam ---------- */
+const CAM_IDS=['nana','vanya','tolik','richie'];
+const CAM_FM={be:'Формула: <span class="pill-b">am / is / are</span> + кто, какой, где',simple:'Формула: глагол, а у he / she / it глагол + <span class="k-s">s</span>',cont:'Формула: <span class="pill-b">am / is / are</span> + <span class="pill-g">глагол-ing</span>'};
+const CAM_MI={be:0,simple:1,cont:2};
+const cam={pet:'tolik',mode:'cont'};
+function clockText(){if(cam.mode==='cont'){const d=new Date();return d.toTimeString().slice(0,8)}return cam.mode==='be'?PET.PETS[cam.pet].en.toUpperCase():'MON — SUN'}
+function renderCam(say){
+ const c=CAM[cam.pet];
+ $('#screen').className='screen m-'+cam.mode;
+ $('#rec').innerHTML=cam.mode==='cont'?'<i></i>LIVE':cam.mode==='be'?'ID CARD':'DIARY · EVERY DAY';
+ $('#clock').textContent=clockText();
+ $('#camPet').innerHTML=PET.svg(cam.pet,c.m[CAM_MI[cam.mode]]);
+ $('#camtext').innerHTML=c[cam.mode].map(s=>`<p class="ex">${sayBtn(s)}<span class="txt">${mk(s)}</span></p>`).join('')+`<p class="fm">${CAM_FM[cam.mode]}</p>`;
+ $$('#picker button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.pet===cam.pet)));
+ $$('#cmodes button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===cam.mode)));
+ if(say)speak(c[cam.mode][0]);
+}
+$('#picker').innerHTML=CAM_IDS.map(id=>`<button data-pet="${id}" aria-label="${PET.PETS[id].en}" title="${PET.PETS[id].en}">${PET.svg(id,'happy')}</button>`).join('');
+$('#picker').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cam.pet=b.dataset.pet;renderCam(true)});
+$('#cmodes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cam.mode=b.dataset.m;renderCam(true)});
+renderCam(false);
+setInterval(()=>{if(cam.mode==='cont'&&!$('#p-home').hidden)$('#clock').textContent=clockText()},1000);
+
+/* ---------- exercise items ---------- */
+const ITEMS={};
+for(const k in DATA)DATA[k].forEach((it,i)=>{it.id=k+'-'+i;it.sec=k;ITEMS[it.id]=it});
+const norm=s=>String(s).toLowerCase().replace(/[’‘`´]/g,"'").replace(/[.!?,;:]+$/,'').replace(/\s+/g,' ').trim();
+const gapify=(q,fill)=>esc(q).replace('___',fill!=null?`<span class="gap">${fill}</span>`:'<span class="gap">?</span>');
+function fullOf(it){ // the sentence to say
+ if(it.t==='c')return it.sort?'':(it.say||it.q.replace('___',it.o[it.a]).replace(/^—\s*/,''));
+ if(it.t==='w')return it.say;
+ if(it.t==='b')return it.w.join(' ');
+ if(it.t==='x')return it.fix||it.s;
+}
+function fullHTML(it){
+ if(it.t==='c')return it.sort?esc(it.o[it.a]):esc(it.q).replace('___',`<b class="ins">${esc(it.o[it.a])}</b>`);
+ if(it.t==='w')return esc(it.say);
+ if(it.t==='b')return esc(it.w.join(' '));
+ return esc(it.fix||it.s);
+}
+function addMist(id){if(!S.mist.includes(id)){S.mist.push(id);save()}}
+function dropMist(id){const i=S.mist.indexOf(id);if(i>=0){S.mist.splice(i,1);save()}}
+
+const NEXT_NAME={simple:'Present Simple',cont:'Present Continuous',vs:'Simple или Continuous',mix:'Не путаю!',final:'Финал'};
+function vsPool(){const so=DATA.vs.filter(i=>i.sort),ot=DATA.vs.filter(i=>!i.sort);return shuffle(so).slice(0,3).concat(shuffle(ot).slice(0,7))}
+function finalPool(){
+ const out=shuffle(S.mist.map(id=>ITEMS[id]).filter(Boolean)).slice(0,5),have=new Set(out.map(i=>i.id));
+ const secs=['be','simple','cont','vs','traps'].map(k=>shuffle(DATA[k].filter(i=>!have.has(i.id))));
+ let r=0;while(out.length<15&&secs.some(s=>s.length)){const s=secs[r%secs.length];if(s.length)out.push(s.shift());r++}
+ return shuffle(out);
+}
+const DCFG={
+ be:{title:'Тренировка: to be',coach:'nana',size:10,next:'simple',pool:()=>shuffle(DATA.be)},
+ simple:{title:'Тренировка: Present Simple',coach:'vanya',size:10,next:'cont',pool:()=>shuffle(DATA.simple)},
+ cont:{title:'Тренировка: Present Continuous',coach:'tolik',size:10,next:'vs',pool:()=>shuffle(DATA.cont)},
+ vs:{title:'Тренировка: Simple или Continuous?',coach:'richie',size:10,next:'mix',pool:vsPool},
+ traps:{title:'Ловушки: найди ошибку',coach:'vanya',size:10,next:'final',pool:()=>shuffle(DATA.traps)},
+ final:{title:'Финальный тест',coach:'richie',size:15,start:true,pool:finalPool},
+ mist:{title:'Мои ошибки',coach:'nana',size:10,start:true,pool:()=>shuffle(S.mist.map(id=>ITEMS[id]).filter(Boolean))}
+};
+const PRAISE=['Верно!','Отлично!','Да, именно так!','Точно!','Супер!','Молодец!'];
+let lastDrill=null,lastBlitz=null;
+
+function dhead(D,mood,count){
+ return `<div class="dhead"><div class="coach">${PET.svg(D.cfg.coach,mood||'happy')}</div><div><h3>${D.cfg.title}</h3>${count?`<div class="cnt">${D.i+1} из ${D.list.length}</div>`:''}</div></div>`+
+  (count?`<div class="pdots" aria-hidden="true">${D.list.map((_,j)=>`<i class="${j<D.i?(D.res[j]?'ok':'bad'):j===D.i?'cur':''}"></i>`).join('')}</div>`:'');
+}
+function mountDrill(el){
+ const D={el,key:el.dataset.drill,cfg:DCFG[el.dataset.drill],list:[],i:0,res:[],wrong:[],state:'start'};
+ el._d=D;
+ el.addEventListener('pointerdown',()=>{lastDrill=D});
+ el.addEventListener('focusin',()=>{lastDrill=D});
+ if(D.cfg.start)startScreen(D);else begin(D);
+}
+function startScreen(D){
+ D.state='start';
+ let body;
+ if(D.key==='final')body=`<p>15 заданий из всех тем вперемешку: to be, Simple, Continuous и ловушки. Если в копилке есть ошибки, часть из них попадётся снова.</p><button class="btn pri go">Начать тест</button>`;
+ else{const n=S.mist.length;body=n?`<p>В копилке <b>${n}</b> ${plural(n,'задание','задания','заданий')}. Ответишь верно — задание уйдёт из копилки.</p><button class="btn pri go">Повторить ${Math.min(n,D.cfg.size)}</button>`:`<p>Копилка пуста. Если ошибёшься в любом задании урока, оно появится здесь, и его можно будет повторить.</p>`}
+ D.el.innerHTML=dhead(D,'happy',false)+`<div class="start">${body}</div>`;
+ const go=$('.go',D.el);if(go)go.onclick=()=>{lastDrill=D;begin(D)};
+}
+function plural(n,a,b,c){const m=n%10,h=n%100;return m===1&&h!==11?a:m>=2&&m<=4&&(h<12||h>14)?b:c}
+function begin(D,list){
+ D.list=(list||D.cfg.pool()).slice(0,D.cfg.size);D.i=0;D.res=[];D.wrong=[];
+ if(!D.list.length){startScreen(D);return}
+ show(D);
+}
+function show(D,focus){
+ D.state='q';const it=D.list[D.i];D.lock=false;
+ let body='';
+ if(it.t==='c'){
+  const order=it.sort?it.o.map((_,i)=>i):shuffle(it.o.map((_,i)=>i));
+  body=(it.sort?`<p class="ru">К какому времени эта подсказка?</p><p class="q big">${esc(it.q)}</p>`:`<p class="q">${gapify(it.q)}</p>${it.ru?`<p class="ru">${esc(it.ru)}</p>`:''}`)+
+   `<div class="opts${it.o.length===2?' two':''}">${order.map((oi,n)=>`<button class="opt" data-oi="${oi}"><span class="kn">${n+1}</span><span>${esc(it.o[oi])}</span></button>`).join('')}</div>`;
+ }else if(it.t==='w'){
+  body=`<p class="q">${gapify(it.q)}</p>${it.ru?`<p class="ru">${esc(it.ru)}</p>`:''}<div class="wrow"><input type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Впиши ответ" placeholder="впиши ответ"><button class="btn pri chk">Проверить</button></div>`;
+ }else if(it.t==='b'){
+  let sh=shuffle(it.w.map((_,i)=>i));for(let k=0;k<6&&sh.every((v,i)=>v===i);k++)sh=shuffle(sh);
+  D.pick=[];D.order=sh;
+  body=`<p class="q" style="font-size:21px">${esc(it.p)}</p><div class="bslot" aria-live="polite"></div><div class="bank">${sh.map(wi=>`<button class="wchip" data-wi="${wi}">${esc(it.w[wi])}</button>`).join('')}</div><div class="wrow"><button class="btn clr">Сбросить</button><button class="btn pri chk" disabled>Проверить</button></div>`;
+ }else{
+  body=`<p class="ru" style="margin:0">Найди ошибку и нажми на неправильное слово. Если ошибки нет, нажми «Всё верно».</p><div class="xs">${it.s.split(' ').map((t,j)=>`<button class="wchip" data-j="${j}">${esc(t)}</button>`).join('')}</div><button class="btn allok">✓ Всё верно</button>`;
+ }
+ D.el.innerHTML=dhead(D,'happy',true)+`<div class="qa">${body}</div>`;
+ const qa=$('.qa',D.el);
+ if(it.t==='c')$$('.opt',qa).forEach(b=>b.onclick=()=>{if(D.lock)return;const ok=+b.dataset.oi===it.a;
+  $$('.opt',qa).forEach(o=>{o.disabled=true;if(+o.dataset.oi===it.a)o.classList.add('ok');else if(o!==b)o.classList.add('dim')});if(!ok)b.classList.add('bad');
+  const g=$('.gap',qa);if(g)g.textContent=it.o[it.a];answer(D,ok)});
+ if(it.t==='w'){const inp=$('input',qa),chk=$('.chk',qa);
+  const go=()=>{if(D.lock)return;const v=norm(inp.value);if(!v){inp.focus();return}
+   const okList=it.a.map(norm).concat(it.say?[norm(it.say)]:[]);const ok=okList.includes(v);inp.classList.add(ok?'ok':'bad');inp.readOnly=true;chk.disabled=true;
+   const g=$('.gap',qa);if(g)g.textContent=it.a[0];answer(D,ok)};
+  chk.onclick=go;inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();go()}});
+  if(focus!==false&&matchMedia('(hover:hover)').matches)setTimeout(()=>inp.focus({preventScroll:true}),30)}
+ if(it.t==='b'){const slot=$('.bslot',qa),chk=$('.chk',qa);
+  const draw=()=>{slot.innerHTML=D.pick.map((wi,k)=>`<button class="wchip" data-k="${k}">${esc(it.w[wi])}</button>`).join('');
+   $$('.bank .wchip',qa).forEach(b=>b.hidden=D.pick.includes(+b.dataset.wi));chk.disabled=D.pick.length!==it.w.length};
+  $('.bank',qa).onclick=e=>{const b=e.target.closest('.wchip');if(!b||D.lock)return;D.pick.push(+b.dataset.wi);draw()};
+  slot.onclick=e=>{const b=e.target.closest('.wchip');if(!b||D.lock)return;D.pick.splice(+b.dataset.k,1);draw()};
+  $('.clr',qa).onclick=()=>{if(D.lock)return;D.pick=[];draw()};
+  chk.onclick=()=>{if(D.lock)return;const s=D.pick.map(wi=>it.w[wi]).join(' ');const ok=s===it.w.join(' ')||(it.alt||[]).includes(s);
+   slot.classList.add(ok?'ok':'bad');$$('button',qa).forEach(b=>b.disabled=true);answer(D,ok)}}
+ if(it.t==='x'){
+  const fin=(ok,b)=>{$$('.xs .wchip',qa).forEach(w=>{w.disabled=true;if(it.bad.includes(+w.dataset.j))w.classList.add(ok?'ok':'hint')});
+   if(b&&!ok)b.classList.add('bad');$('.allok',qa).disabled=true;answer(D,ok)};
+  $('.xs',qa).onclick=e=>{const b=e.target.closest('.wchip');if(!b||D.lock)return;fin(it.bad.includes(+b.dataset.j),b)};
+  $('.allok',qa).onclick=()=>{if(D.lock)return;const ok=!it.bad.length;if(!ok)$('.allok',qa).classList.add('bad');fin(ok)}}
+}
+function answer(D,ok){
+ D.lock=true;D.state='fb';const it=D.list[D.i];D.res[D.i]=ok;
+ if(ok){addBones(1);dropMist(it.id)}else{addMist(it.id);D.wrong.push(it)}
+ $('.coach',D.el).innerHTML=PET.svg(D.cfg.coach,ok?'joy':'insecure');
+ const dots=$$('.pdots i',D.el);if(dots[D.i])dots[D.i].className=ok?'ok':'bad';
+ const full=fullOf(it),last=D.i+1>=D.list.length;
+ const fb=`<div class="fb ${ok?'ok':'bad'}" role="status"><div class="h">${ok?PRAISE[Math.random()*PRAISE.length|0]:'Не совсем.'}</div>`+
+  `<div class="full">${full?sayBtn(full):''}<span>${ok?'':'Правильно: '}${fullHTML(it)}</span></div><div>${mk(it.e)}</div></div>`+
+  `<div class="dnext"><button class="btn pri next">${last?'Результат →':'Дальше →'}</button></div>`;
+ $('.qa',D.el).insertAdjacentHTML('beforeend',fb);
+ const nx=$('.next',D.el);nx.onclick=()=>{lastDrill=D;D.i++;if(D.i>=D.list.length)result(D);else{show(D);keepInView(D)}};
+ setTimeout(()=>nx.focus({preventScroll:true}),30);
+ const r=nx.getBoundingClientRect();if(r.bottom>innerHeight)nx.scrollIntoView({behavior:RM?'auto':'smooth',block:'nearest'});
+ if(full)speak(full);
+}
+function keepInView(D){const r=D.el.getBoundingClientRect();if(r.top<70||r.top>innerHeight*.6)D.el.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})}
+function result(D){
+ D.state='res';
+ const n=D.list.length,k=D.res.filter(Boolean).length,pct=Math.round(k/n*100);
+ if(D.key!=='mist'){S.done[D.key]=Math.max(S.done[D.key]||0,pct);save();progress()}
+ const mood=pct>=90?'thrilled':pct>=70?'joy':'supportive';
+ const msg=pct===100?'Идеально! Все ответы верные.':pct>=80?'Отлично! Почти всё верно.':pct>=50?'Хорошо! Повтори ошибки, и будет отлично.':'Ничего страшного. Перечитай правило слева и попробуй ещё раз.';
+ const w=D.wrong.length,nx=D.cfg.next;
+ D.el.innerHTML=`<div class="res"><div class="pv">${PET.svg(D.cfg.coach,mood)}</div><div class="big">${k} / ${n}</div><p>${msg}</p>`+
+  (D.key==='mist'?`<p class="muted" style="color:var(--soft)">В копилке осталось: ${S.mist.length}</p>`:'')+
+  `<div class="acts">${w?`<button class="btn pri rw">Повторить ошибки (${w})</button>`:''}<button class="btn again">${D.key==='mist'?'Ещё раунд':'Ещё раз'}</button>${nx?`<a class="btn${w?'':' pri'}" href="#${nx}">Дальше: ${NEXT_NAME[nx]} →</a>`:''}</div></div>`;
+ const rw=$('.rw',D.el);if(rw)rw.onclick=()=>{lastDrill=D;begin(D,shuffle(D.wrong))};
+ $('.again',D.el).onclick=()=>{lastDrill=D;if(D.key==='mist'&&!S.mist.length)startScreen(D);else begin(D)};
+ D.el.scrollIntoView({behavior:RM?'auto':'smooth',block:'nearest'});
+}
+$$('[data-drill]').forEach(mountDrill);
+
+/* ---------- blitz ---------- */
+const BCFG={
+ be:{title:'Молния: am, is, are',coach:'nana',items:BLITZ_BE,opts:['am','is','are'],secs:40,
+  txt:it=>`${esc(it[0])} <span class="gap">?</span>`,
+  why:a=>a==='am'?'это I':a==='is'?'он, она, оно: один':'много или you'},
+ help:{title:'Молния: кто помогает?',coach:'vanya',items:BLITZ_HELP,opts:['Am','Is','Are','Do','Does'],secs:40,
+  txt:it=>gapify(it[0]),
+  why:(a,it)=>['Am','Is','Are'].includes(a)?(/\w+ing\b/.test(it[0])?'есть -ing → команда BE':'нет глагола-действия → команда BE'):'глагол без -ing → команда DO'+(a==='Does'?', he / she / it → Does':'')}
+};
+function mountBlitz(el){
+ const B={el,key:el.dataset.blitz,cfg:BCFG[el.dataset.blitz],run:false};el._b=B;
+ el.addEventListener('pointerdown',()=>{lastBlitz=B});
+ blitzStart(B);
+}
+function bhead(B,mood){return `<div class="dhead"><div class="coach">${PET.svg(B.cfg.coach,mood||'happy')}</div><div><h3>${B.cfg.title}</h3><div class="cnt">Рекорд: ${S.best[B.key]||0}</div></div></div>`}
+function blitzStart(B){
+ B.run=false;clearInterval(B.tm);
+ const keys=B.cfg.opts.map((_,i)=>i+1).join(', ');
+ B.el.innerHTML=bhead(B)+`<div class="start"><p>${B.key==='be'?'Видишь, кто это, — жми нужную форму.':'Какой помощник начнёт вопрос? Вспомни команды BE и DO.'} ${B.cfg.secs} секунд, отвечай как можно быстрее. На компьютере можно жать клавиши ${keys}.</p><button class="btn pri go">⚡ Старт!</button></div>`;
+ $('.go',B.el).onclick=()=>{lastBlitz=B;blitzRun(B)};
+}
+function blitzRun(B){
+ B.run=true;B.score=0;B.wrong=[];B.last=-1;B.wait=false;B.end=Date.now()+B.cfg.secs*1000;
+ B.el.innerHTML=bhead(B)+`<div class="stage"><div class="row3"><span>✓ <b class="sc">0</b></span><span class="tl">${B.cfg.secs} с</span></div><div class="timer"><i></i></div><div class="prompt" aria-live="polite"></div><div class="bopts">${B.cfg.opts.map((o,i)=>`<button class="opt" data-o="${esc(o)}"><span class="kn">${i+1}</span><span>${esc(o)}</span></button>`).join('')}</div><div class="why" aria-live="polite"></div></div>`;
+ $('.bopts',B.el).onclick=e=>{const b=e.target.closest('.opt');if(b)blitzAns(B,b.dataset.o)};
+ blitzNext(B);
+ B.tm=setInterval(()=>{const left=Math.max(0,B.end-Date.now());const bar=$('.timer i',B.el);if(!bar){clearInterval(B.tm);return}
+  bar.style.width=(left/(B.cfg.secs*1000)*100)+'%';$('.tl',B.el).textContent=Math.ceil(left/1000)+' с';if(left<=0)blitzEnd(B)},100);
+}
+function blitzNext(B){
+ let j;do{j=Math.random()*B.cfg.items.length|0}while(j===B.last&&B.cfg.items.length>1);
+ B.last=j;B.cur=B.cfg.items[j];const p=$('.prompt',B.el);p.className='prompt';p.innerHTML=B.cfg.txt(B.cur);$('.why',B.el).textContent='';
+}
+function blitzAns(B,o){
+ if(!B.run||B.wait)return;
+ const it=B.cur,ok=o===it[1],p=$('.prompt',B.el);
+ const g=$('.gap',p);if(g)g.textContent=it[1];
+ p.classList.add(ok?'ok':'bad');
+ if(ok){B.score++;$('.sc',B.el).textContent=B.score;B.wait=true;setTimeout(()=>{B.wait=false;if(B.run)blitzNext(B)},230)}
+ else{if(!B.wrong.some(w=>w[0]===it[0]))B.wrong.push(it);$('.why',B.el).textContent='Правильно: '+it[1]+' ('+B.cfg.why(it[1],it)+')';B.wait=true;setTimeout(()=>{B.wait=false;if(B.run)blitzNext(B)},1300)}
+}
+function blitzEnd(B){
+ if(!B.run)return;B.run=false;clearInterval(B.tm);
+ const rec=B.score>(S.best[B.key]||0);if(rec)S.best[B.key]=B.score;save();addBones(Math.floor(B.score/3));
+ const mood=rec&&B.score>0?'thrilled':B.wrong.length?'supportive':'joy';
+ B.el.innerHTML=bhead(B,mood)+`<div class="stage"><div class="res"><div class="big">${B.score}</div><p>${rec&&B.score>0?'Новый рекорд!':'правильных ответов'} · +${Math.floor(B.score/3)} 🦴</p></div>`+
+  (B.wrong.length?`<div class="wl"><b>Повтори:</b>${B.wrong.map(w=>`<span>${B.cfg.txt(w).replace(/<span class="gap">\?<\/span>/,`<b class="${/^(am|is|are)$/i.test(w[1])?'k-b':'k-d'}">${esc(w[1])}</b>`)}</span>`).join('')}</div>`:'')+
+  `<button class="btn pri again">⚡ Ещё раз</button></div>`;
+ $('.again',B.el).onclick=()=>{lastBlitz=B;blitzRun(B)};
+}
+$$('[data-blitz]').forEach(mountBlitz);
+function stopBlitzes(){$$('[data-blitz]').forEach(el=>{if(el._b&&el._b.run)blitzStart(el._b)})}
+
+/* ---------- keyboard: 1–5 pick an answer, Enter goes on ---------- */
+document.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey)return;
+ const tag=(e.target.tagName||'').toLowerCase();if(tag==='input'||tag==='textarea')return;
+ const n=parseInt(e.key,10);if(!(n>=1&&n<=5))return;
+ if(lastBlitz&&lastBlitz.run&&!lastBlitz.el.closest('.page').hidden){const b=$$('.bopts .opt',lastBlitz.el)[n-1];if(b){e.preventDefault();b.click()}return}
+ if(lastDrill&&lastDrill.state==='q'&&!lastDrill.el.closest('.page').hidden){const b=$$('.opts .opt',lastDrill.el)[n-1];if(b&&!b.disabled){e.preventDefault();b.click()}}
+});
+
+/* ---------- progress ---------- */
+const PROG=[['be','To be','be'],['simple','Present Simple','simple'],['cont','Present Continuous','cont'],['vs','Simple или Continuous','vs'],['traps','Ловушки','mix'],['final','Финальный тест','final']];
+function progress(){
+ PROG.forEach(([k,,tab])=>{const v=S.done[k];const a=$(`nav.tabs a[data-p="${tab}"]`);if(a)a.classList.toggle('done',v>=80);
+  const st=$(`[data-st="${k}"]`);if(st)st.textContent=v!=null?(v>=80?'✓ ':'')+'лучший результат: '+v+'%':''});
+ const box=$('#stats');if(!box)return;
+ box.innerHTML=PROG.map(([k,name])=>{const v=S.done[k];return `<div class="stat"><span>${name}</span><b>${v!=null?v+'%':'—'}</b><div class="bar"><i style="width:${v||0}%"></i></div></div>`}).join('')+
+  `<p style="margin-top:8px">🦴 Косточек: <b>${S.bones}</b> · В копилке ошибок: <b>${S.mist.length}</b></p>`;
+}
+const rs=$('#reset');let rsT;
+rs.onclick=()=>{if(!rs.dataset.sure){rs.dataset.sure='1';rs.textContent='Точно? Нажми ещё раз';clearTimeout(rsT);rsT=setTimeout(()=>{delete rs.dataset.sure;rs.textContent='Начать заново'},3500);return}
+ S={bones:0,mute:S.mute,done:{},mist:[],best:{}};save();location.hash='#home';location.reload()};
+let framed=false;try{framed=window.self!==window.top}catch(e){framed=true}
+if(framed)$('#print').hidden=true;else $('#print').onclick=()=>{try{window.print()}catch(e){}};
+
+/* ---------- routing ---------- */
+const PAGES=['home','be','simple','cont','vs','mix','final','cheat'];
+function route(){
+ let p=(location.hash||'#home').slice(1);if(!PAGES.includes(p))p='home';
+ PAGES.forEach(x=>{$('#p-'+x).hidden=x!==p});
+ $$('nav.tabs a').forEach(a=>{if(a.dataset.p===p){a.setAttribute('aria-current','page');a.scrollIntoView({inline:'center',block:'nearest'})}else a.removeAttribute('aria-current')});
+ stopBlitzes();hush();
+ if(p==='final'){const m=$('[data-drill="mist"]')._d;if(m.state==='start')startScreen(m);progress()}
+ window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+hud();progress();route();
+})();
+</script>
+</body>
+</html>
