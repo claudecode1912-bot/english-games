@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pancakes: урок чтения</title>
+<meta name="claude:search" content="Interactive English reading lesson about food built around a simple pancake recipe, designed for a learner with dyslexia. The student recalls letter-sound patterns, reads colour-coded words with syllable and sound-by-sound help, tells b from d, takes a short movement break, reads the recipe line by line with a reading ruler, hunts for sounds in the text and answers yes/no and step-order questions. Large dyslexia-friendly type, adjustable font, spacing and background, audio for every word, and a growing stack of pancakes as progress. Similar to a phonics worksheet or Orton-Gillingham style reading lesson.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Lexend:wght@400;600&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"OpenDyslexic";src:url(https://cdn.jsdelivr.net/npm/@fontsource/opendyslexic@5.3.1/files/opendyslexic-latin-400-normal.woff2) format("woff2"),url(https://cdn.jsdelivr.net/npm/@fontsource/opendyslexic@5.3.1/files/opendyslexic-latin-400-normal.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:"OpenDyslexic";src:url(https://cdn.jsdelivr.net/npm/@fontsource/opendyslexic@5.3.1/files/opendyslexic-latin-700-normal.woff2) format("woff2"),url(https://cdn.jsdelivr.net/npm/@fontsource/opendyslexic@5.3.1/files/opendyslexic-latin-700-normal.woff) format("woff");font-weight:700;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fbf3e1,#1b1510);--card:light-dark(#fffdf8,#271f18);--ink:light-dark(#2e2218,#f3e7d4);--soft:light-dark(#6e5a45,#bfa98f);--line:light-dark(#ead8b8,#433427);--tile:light-dark(#cfe3ef,#17303b);--gold:light-dark(#f0b04a,#f0b65a);--gold2:light-dark(#c8781c,#c88328);--plate:light-dark(#ffffff,#3b3027);--plate2:light-dark(#dccfbb,#2a211a);--jam:light-dark(#b02a4a,#ff86a1);--onjam:light-dark(#fff,#2a0d15);--v:light-dark(#cc2027,#ff8b85);--c:light-dark(#1b3aa8,#9db5ff);--m:light-dark(#7a35c4,#d4b0ff);--sil:light-dark(#aaa095,#6f665e);--ok:light-dark(#1b7745,#72dc9e);--okbg:light-dark(#dff3e6,#14301f);--hl:light-dark(#ffe7a0,#5a4612);--fen:"OpenDyslexic",sans-serif;--fs:30px;--ls:.05em}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+[data-bg=blue]{--bg:light-dark(#e5eef8,#101b25)}[data-bg=mint]{--bg:light-dark(#e2f1e5,#112117)}[data-bg=peach]{--bg:light-dark(#fde4d4,#2a1912)}[data-bg=white]{--bg:light-dark(#ffffff,#141414);--card:light-dark(#fbfaf8,#1f1f1f)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0 0 10px}
+.en{font-family:var(--fen);letter-spacing:var(--ls);word-spacing:.3em}
+.w i{font-style:normal;border-radius:6px;transition:background .2s}.w .v{color:var(--v)}.w .c{color:var(--c)}.w .s{color:var(--sil)}.w.tw{color:var(--m)}.w.tu{color:var(--sil);text-decoration:underline dotted 2px;text-underline-offset:.25em}
+.nocol .w .v,.nocol .w .c,.nocol .w .s{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{min-height:48px;padding:10px 20px;border-radius:14px;border:2px solid var(--line);background:var(--card);font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:hover{border-color:var(--gold2)}.btn.main{background:var(--jam);border-color:var(--jam);color:var(--onjam)}.btn:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--jam);outline-offset:3px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+header .in{max-width:1000px;margin:0 auto;padding:8px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.brand{background:none;border:0;padding:6px 0;font-weight:800;font-size:22px;display:flex;align-items:baseline;gap:8px}
+.brand span{font-size:15px;font-weight:700;color:var(--soft)}
+.cnt{display:flex;align-items:center;gap:6px;font-weight:800;color:var(--soft)}
+.nav{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.btn.sm{min-height:44px;padding:6px 14px;font-size:16px}
+</style>
+<header><div class="in">
+<button class="brand" data-go="map">Pancakes <span>урок чтения</span></button>
+<span class="cnt" id="cnt"></span>
+<nav class="nav"><button class="btn sm" data-open="ovKey">Звуки</button><button class="btn sm" data-open="ovSet">Aa&nbsp;Настройки</button></nav>
+</div></header>
+
+<style>
+.hero{background:var(--tile);padding:28px 0 32px}
+.hg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:center}
+.hpic svg{width:100%;max-width:360px;height:auto;display:block;margin:0 auto}
+.hero h1{font-size:clamp(40px,6vw,56px)}
+.lead{font-size:20px;max-width:30em}
+.row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+.row.l{justify-content:flex-start}
+.btn.big{min-height:60px;font-size:20px;padding:12px 26px}
+@media(max-width:640px){.hg{grid-template-columns:1fr}.hpic svg{max-width:240px}}
+.steps{list-style:none;padding:0;margin:24px 0;display:grid;gap:10px}
+.st{width:100%;display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:14px;align-items:center;text-align:start;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 16px;min-height:64px}
+.st:hover{border-color:var(--gold2)}
+.sn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--bg);font-weight:800;font-size:20px}
+.st.ok .sn{background:none}
+.stt b{display:block;font-size:19px}.stt span{color:var(--soft);font-size:16px}
+.sm{color:var(--soft);font-size:15px;white-space:nowrap}
+.card{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:24px;margin:16px 0}
+.tch summary{font-weight:800;cursor:pointer;min-height:32px}
+.tch li{margin:8px 0}
+.rev h3{font-size:22px}
+.hl{display:flex;flex-wrap:wrap;gap:10px}
+.chip{display:inline-flex;align-items:center;gap:10px;background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:8px 14px;min-height:48px}
+.chip .en{font-size:calc(var(--fs)*.9)}.chip .emo{font-size:32px}.ks{color:var(--soft)}
+.sh{padding-top:20px}.sh h2{font-size:clamp(30px,5vw,42px)}
+.kick{color:var(--soft);margin:0 0 6px;font-weight:700}
+.ins{font-size:19px;max-width:36em;margin:0}
+.dots{display:flex;gap:8px;margin:14px 0 0;flex-wrap:wrap}.dots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--gold2)}.dots i.on{background:var(--gold)}
+.emo{font-size:56px;line-height:1}.emo.g{filter:hue-rotate(60deg) saturate(1.3)}
+.huge{font-size:calc(var(--fs)*2.2);line-height:1.35;text-align:center;margin:12px 0;overflow-wrap:anywhere}
+.huge .w i.on{background:var(--hl);box-shadow:0 0 0 4px var(--hl)}
+.huge.all .w{background:var(--hl);border-radius:10px}
+.pic0{text-align:center}.pic0 .emo{font-size:84px}
+.syl .dot{color:var(--soft);font-weight:400;margin:0 .15em}
+.syl .w{border-bottom:5px solid var(--gold);padding-bottom:2px}
+.pat{font-size:calc(var(--fs)*2.6);text-align:center;line-height:1.3;display:flex;justify-content:center;align-items:center;gap:.4em;flex-wrap:wrap}
+.pat .gap{color:var(--soft)!important}
+.or{font-family:Nunito,sans-serif;font-size:20px;color:var(--soft);letter-spacing:0}
+.snd{font-size:24px;text-align:center;display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0}
+.kw{display:inline-flex;align-items:center;gap:10px;background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:6px 14px;min-height:48px}
+.kw .en{font-size:var(--fs)}
+.mini{text-align:center;color:var(--soft);margin:14px 0 6px}
+.ex{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.exw{display:flex;flex-direction:column;align-items:center;gap:4px;background:var(--bg);border:2px solid var(--line);border-radius:18px;padding:10px 16px;min-width:110px}
+.exw .en{font-size:var(--fs)}
+.ex.sm .exw{flex-direction:row;padding:6px 12px;min-width:0}.ex.sm .emo{font-size:30px}.ex.sm .en{font-size:calc(var(--fs)*.8)}
+.msg{text-align:center;font-weight:700;font-size:19px;min-height:1.5em;margin:12px 0 0}.msg.ok{color:var(--ok)}
+.slot{display:inline-block;min-width:.9em;border-bottom:5px solid var(--jam);color:var(--jam)}
+.nope{animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.btn.bl{font-size:calc(var(--fs)*2);min-width:120px;min-height:110px;border-radius:24px;letter-spacing:0}
+details.bed{margin-top:18px;text-align:center}details.bed summary{cursor:pointer;font-weight:700;color:var(--soft);min-height:32px}
+.bedsvg{max-width:240px;width:100%;margin:10px auto;display:block}
+.brk{text-align:center}.ring{width:180px;height:180px}.ring circle{fill:none;stroke-width:10}.ring text{font:800 34px Nunito,sans-serif;fill:currentColor}
+.mv{font-size:22px;max-width:24em;margin:12px auto}
+.lg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:16px;color:var(--soft);margin:14px 0 0}
+.lg .w{font-family:var(--fen);font-size:20px}
+.rec{font-size:var(--fs);line-height:1.75;padding:16px 12px}
+.rl{display:flex;gap:12px;align-items:baseline;padding:4px 12px;border-radius:14px;transition:opacity .2s,background .2s;cursor:default}
+.ruler .rl{opacity:.3}.ruler .rl.cur{opacity:1;background:var(--hl)}
+.rt{font-size:1.45em;font-weight:700}.rs{color:var(--soft)}.rh{font-weight:700;margin-top:.3em}
+.num{font-family:Nunito,sans-serif;font-weight:800;color:var(--gold2);min-width:1.2em}.bul{font-family:Nunito,sans-serif;color:var(--gold2)}
+.lt{flex:1}.lp{font-size:.9em}
+.nw{white-space:nowrap}.tok{background:none;border:0;padding:0 2px;border-radius:8px;letter-spacing:inherit}
+.tok:hover{background:var(--hl)}
+.tok.found{background:var(--hl);box-shadow:0 0 0 3px var(--gold2)}
+.hintline{outline:3px dashed var(--gold2);outline-offset:2px}
+.bar{position:sticky;bottom:0;background:var(--bg);padding:12px 0;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;border-top:2px solid var(--line);z-index:3}
+.tg{display:inline-flex;align-items:center;gap:8px;font-weight:700;min-height:48px;cursor:pointer}.tg input{width:22px;height:22px;accent-color:var(--jam)}
+.hbar{position:sticky;top:var(--hh,62px);z-index:3;background:var(--bg);display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:12px 0;border-bottom:2px solid var(--line);margin-top:12px}
+.hs{font-size:28px;font-weight:800;color:var(--v)}
+.hf{display:flex;gap:8px;flex-wrap:wrap;flex:1}
+.fe{width:80px;height:44px;border:2px dashed var(--line);border-radius:12px}
+.fw{display:inline-flex;align-items:center;height:44px;padding:0 10px;border-radius:12px;background:var(--hl);font-size:22px}
+.sent{font-size:calc(var(--fs)*1.25);text-align:center;line-height:1.6;margin:8px 0}
+.ref{font-size:var(--fs);text-align:center;background:var(--hl);border-radius:14px;padding:8px 12px;margin:8px auto;max-width:max-content}
+.btn.yes,.btn.no{min-width:140px;min-height:64px;font-size:22px}
+.slots{padding:0;margin:20px 0;list-style:none;counter-reset:s;display:grid;gap:8px}
+.slots li{counter-increment:s;display:flex;align-items:center;gap:12px;min-height:58px;border:2px dashed var(--line);border-radius:16px;padding:6px 14px;font-size:calc(var(--fs)*.85)}
+.slots li::before{content:counter(s);font:800 22px Nunito,sans-serif;color:var(--gold2);min-width:1em}
+.slots li.in{border-style:solid;background:var(--okbg)}
+.pool{display:grid;gap:10px}
+.oc{display:flex;gap:8px;align-items:stretch}
+.ocb{flex:1;text-align:start;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 16px;font-size:calc(var(--fs)*.9);min-height:60px;letter-spacing:var(--ls)}
+.ocb:hover{border-color:var(--gold2)}
+.btn.sq{padding:0;width:52px;min-width:52px}
+.fin1{text-align:center}.fin1 svg{max-width:220px;width:100%;height:auto}
+.stk .steam{animation:rise 2.6s ease-in-out infinite;opacity:.6}
+@keyframes rise{0%{transform:translateY(6px);opacity:0}50%{opacity:.7}100%{transform:translateY(-10px);opacity:0}}
+</style>
+<main id="stage" aria-live="polite"><div class="wrap"><p class="lead" style="padding:40px 0">Загружаю урок…</p></div></main>
+
+<style>
+.ov{position:fixed;inset:0;background:rgb(0 0 0/.4);display:grid;place-items:center;z-index:20;padding:16px}
+.ov[hidden]{display:none}
+.panel{background:var(--card);border-radius:24px;max-width:680px;width:100%;max-height:90vh;overflow:auto;padding:20px 24px 28px;border:2px solid var(--line)}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:-20px;background:var(--card);padding:8px 0;z-index:1}
+.panel h3{font-size:19px;margin:22px 0 10px}
+.fl{display:grid;gap:8px}
+.fl label{display:flex;align-items:center;gap:12px;border:2px solid var(--line);border-radius:14px;padding:8px 14px;cursor:pointer;min-height:52px}
+.fl label:has(input:checked){border-color:var(--jam);background:var(--bg)}
+.fl input{width:20px;height:20px;accent-color:var(--jam)}
+.fl .fs{margin-left:auto;font-size:24px;letter-spacing:.06em}
+.note{color:var(--soft);font-size:16px;margin:8px 0}
+.st-ok{color:var(--ok);font-weight:700}
+.up{position:relative;margin-top:6px}.up input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.seg{display:flex;gap:8px;flex-wrap:wrap}.seg .btn[aria-pressed=true]{border-color:var(--jam);background:var(--bg)}
+.sw{display:flex;gap:10px;flex-wrap:wrap}.sw button{width:56px;height:56px;border-radius:50%;border:3px solid var(--line)}.sw button[aria-pressed=true]{border-color:var(--jam);box-shadow:0 0 0 3px var(--card),0 0 0 6px var(--jam)}
+input[type=range]{width:min(100%,320px);accent-color:var(--jam);height:32px}
+.sample{font-size:var(--fs);background:var(--bg);border-radius:14px;padding:12px 16px;margin-top:16px}
+.kr{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;align-items:center;border-top:2px solid var(--line);padding:14px 0}
+.kp{font-size:calc(var(--fs)*1.2);text-align:center;line-height:1.3}
+.kr .ex{justify-content:flex-start;margin-top:8px}
+@media(max-width:520px){.kr{grid-template-columns:1fr}.kp{text-align:start}}
+</style>
+<div class="ov" id="ovKey" hidden><div class="panel" role="dialog" aria-modal="true" aria-labelledby="keyH">
+<div class="ph"><h2 id="keyH">Ключ звуков</h2><button class="btn sq" data-close aria-label="Закрыть">✕</button></div>
+<p class="note">Звуки этого урока. Нажми на слово, чтобы послушать. Обозначения те же, что в учебнике «Читаю по-английски».</p>
+<div id="keyList"></div>
+<div class="lg" id="keyLg"></div>
+</div></div>
+
+<div class="ov" id="ovSet" hidden><div class="panel" role="dialog" aria-modal="true" aria-labelledby="setH">
+<div class="ph"><h2 id="setH">Настройки</h2><button class="btn sq" data-close aria-label="Закрыть">✕</button></div>
+<h3>Шрифт английского текста</h3>
+<div class="fl" id="fl"></div>
+<p class="note" id="dysSt"></p>
+<label class="btn up">Загрузить файл шрифта Dyslexie<input type="file" id="fup" accept=".ttf,.otf,.woff,.woff2"></label>
+<p class="note">Dyslexie можно скачать на <a href="https://dyslexiefont.com/en/" target="_blank" rel="noopener">dyslexiefont.com</a> и установить на компьютер: страница найдёт его сама (в Chrome и Edge). Если не находит, загрузите сюда файл .ttf или .otf. Он останется только в этом браузере.</p>
+<h3>Размер текста</h3>
+<input type="range" id="fsz" min="20" max="44" step="2" aria-label="Размер текста"> <b id="fszv"></b>
+<h3>Расстояние между буквами</h3>
+<div class="seg" id="spc"><button class="btn sm" data-sp="0">Обычное</button><button class="btn sm" data-sp="1">Шире</button><button class="btn sm" data-sp="2">Ещё шире</button></div>
+<h3>Фон</h3>
+<div class="sw" id="bgs"></div>
+<h3>Подсказки</h3>
+<label class="tg"><input type="checkbox" id="col"> Цветные буквы</label>
+<p class="sample en" id="smp"></p>
+<div class="row l"><button class="btn" id="vt">Проверить голос</button></div>
+</div></div>
+
+<script id="lesson" type="application/json">
+{
+"key":[
+ {"id":"ch","show":["ch"],"snd":"[ch]","kw":"chips","words":["chips","lunch","peach"]},
+ {"id":"sh","show":["sh"],"snd":"[sh]","kw":"ship","words":["fish","dish","mushroom"]},
+ {"id":"ee","show":["ee","ea"],"snd":"[ee]","kw":"sea","words":["cheese","tea","meat"]},
+ {"id":"ay","show":["a_e","ai"],"snd":"[ay]","kw":"cake","words":["cake","plate","wait"]},
+ {"id":"igh","show":["i_e","y"],"snd":"[igh]","kw":"night","words":["rice","lime","fry"]},
+ {"id":"oo","show":["oo"],"snd":"[oo]","kw":"pool","words":["food","spoon","noodles"]},
+ {"id":"oa","show":["oa","ow"],"snd":"[oa]","kw":"boat","words":["toast","oats","bowl"]}
+],
+"words":["eggs","milk","bowl","spoon","heat","plate","butter","pancake"],
+"bd":[["bowl",0],["butter",0],["food",3],["dish",0],["banana",0],["salad",4],["dinner",0],["bake",0]],
+"recipe":{
+ "title":"Pancakes","sub":"Makes 8 pancakes","needT":"You need:","stepsT":"Steps:",
+ "need":[["1 cup of flour","🌾"],["2 eggs","🥚"],["1 cup of milk","🥛"],["a pinch of salt","🧂"],["a bit of butter","🧈"],["jam or cream","🍓"]],
+ "steps":[["Put the flour and the salt in a big bowl.","🥣"],["Add the eggs and the milk.","🥚"],["Mix well with a spoon.","🥄"],["Heat a pan. Add a bit of butter.","🍳"],["Put some of the mix in the pan.","🍳"],["Wait a minute, then flip the pancake!","⏳"],["Put the pancake on a plate.","🍽️"],["Add jam or cream and eat it hot!","😋"]]
+},
+"hunts":[{"snd":"[ee]","hint":"ee, ea","find":["need","heat","cream","eat"]},{"snd":"[ay]","hint":"a_e, ai","find":["makes","wait","pancake","plate"]}],
+"yn":[["You need 2 eggs.",true,"2 eggs"],["You need a cup of tea.",false,"1 cup of milk"],["You mix it with a spoon.",true,"Mix well with a spoon."],["You flip the pancake.",true,"Wait a minute, then flip the pancake!"],["You eat the pancakes cold.",false,"Add jam or cream and eat it hot!"]],
+"order":["Add the eggs and the milk.","Mix well with a spoon.","Heat a pan.","Flip the pancake!","Eat it hot!"],
+"tricky":["the","of","put","some","you"],
+"tutor":["flour","salt","minute"],
+"syl":{"pancake":["pan","cake"],"pancakes":["pan","cakes"],"butter":["but","ter"],"banana":["ba","na","na"],"salad":["sal","ad"],"dinner":["din","ner"],"noodles":["noo","dles"],"mushroom":["mush","room"]},
+"pic":{"chips":"🍟","lunch":"🥪","peach":"🍑","fish":"🐟","dish":"🍛","mushroom":"🍄","cheese":"🧀","tea":"🍵","meat":"🍖","cake":"🍰","plate":"🍽️","wait":"⏳","rice":"🍚","lime":"🍋|g","fry":"🍳","food":"🍲","spoon":"🥄","noodles":"🍜","toast":"🍞","oats":"🌾","bowl":"🥣","eggs":"🥚","milk":"🥛","heat":"🔥","butter":"🧈","pancake":"🥞","banana":"🍌","salad":"🥗","dinner":"🍽️","bake":"🧁"}
+}
+</script>
+<script src="../voice.js"></script>
+<script>
+{
+const L=JSON.parse(document.getElementById('lesson').textContent);
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const SK='pancakes-lesson-v1';
+let S={done:{},hard:[],set:{font:'auto',size:30,sp:1,bg:'cream',col:true}};
+try{const r=JSON.parse(localStorage.getItem(SK)||'null');if(r){S.done=r.done||{};S.hard=r.hard||[];Object.assign(S.set,r.set||{})}}catch(e){}
+const save=()=>{try{localStorage.setItem(SK,JSON.stringify(S))}catch(e){}};
+const say=t=>{try{if(window.VOICE)window.VOICE.speak(String(t).replace(/:\s*$/,''))}catch(e){}};
+const stopVoice=()=>{try{if(window.VOICE)window.VOICE.stop()}catch(e){}};
+const SPK='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const PC='<svg viewBox="0 0 40 26" width="36" height="24" aria-hidden="true"><ellipse cx="20" cy="16" rx="18" ry="8" style="fill:var(--gold2)"/><ellipse cx="20" cy="12" rx="17" ry="7" style="fill:var(--gold)"/></svg>';
+const BED='<svg viewBox="0 0 220 124" class="bedsvg" aria-hidden="true"><rect x="24" y="44" width="172" height="12" rx="5" style="fill:var(--jam)"/><ellipse cx="58" cy="38" rx="20" ry="9" style="fill:var(--gold)"/><g fill="none" stroke-width="8" stroke-linecap="round" style="stroke:var(--c)"><path d="M24 10V108"/><circle cx="52" cy="82" r="26"/><circle cx="168" cy="82" r="26"/><path d="M196 10V108"/></g><text x="110" y="100" text-anchor="middle" font-size="46" class="en" style="fill:var(--v)">e</text></svg>';
+
+/* ---------- letters and sounds ---------- */
+const TRICKY=new Set(L.tricky),TUTOR=new Set(L.tutor);
+const GR=['tch','dge','igh','ch','sh','th','ck','ng','wh','ph','qu','ee','ea','ai','ay','oa','ow','oo','ou','oi','oy','ar','or','er','ir','ur','ll','ss','ff','tt','gg','dd','zz','pp','nn','mm'];
+const VW=new Set(['igh','ee','ea','ai','ay','oa','ow','oo','ou','oi','oy','ar','or','er','ir','ur','a','e','i','o','u']);
+function seg(w){
+  const s=w.toLowerCase(),out=[];
+  const m=/^(.*[^aeiou]|)([aeiou])([bcdfgklmnprstvz])e(s|d)?$/.exec(s);
+  const mv=m&&s.length>3?m[1].length:-1, me=mv>=0?mv+2:-1;
+  let fe=-1;
+  if(me<0&&s.length>3&&/[aeiou].*[^e]e$/.test(s))fe=s.length-1;
+  if(me<0&&/[^aeiou]les?$/.test(s))fe=s.lastIndexOf('e');
+  let i=0;
+  while(i<s.length){
+    let g=null;
+    if(i!==mv&&i!==me)for(const x of GR){if(s.startsWith(x,i)){g=x;break}}
+    if(!g)g=s[i];
+    let k=VW.has(g)?'v':'c';
+    if(g==='y'&&i>0)k='v';
+    if(i===me||i===fe)k='s';
+    out.push({t:w.substr(i,g.length),k});
+    i+=g.length;
+  }
+  return out;
+}
+function paint(w){
+  const lw=w.toLowerCase();
+  if(TRICKY.has(lw))return `<span class="w tw">${esc(w)}</span>`;
+  if(TUTOR.has(lw))return `<span class="w tu">${esc(w)}</span>`;
+  return `<span class="w">${seg(w).map(g=>`<i class="${g.k}">${esc(g.t)}</i>`).join('')}</span>`;
+}
+function paintSyl(w){const p=L.syl[w.toLowerCase()];return p?`<span class="syl">${p.map(paint).join('<b class="dot">·</b>')}</span>`:paint(w)}
+function pat(p){
+  if(p.includes('_')){const [a,b]=p.split('_');return `<span class="w"><i class="v">${esc(a)}</i><i class="gap">_</i><i class="s">${esc(b)}</i></span>`}
+  return `<span class="w"><i class="${VW.has(p)||p==='y'?'v':'c'}">${esc(p)}</i></span>`;
+}
+function pic(w){const p=L.pic[String(w).toLowerCase()];if(!p)return '';const [e,g]=p.split('|');return `<span class="emo${g?' '+g:''}" aria-hidden="true">${e}</span>`}
+function line(t,tap=true){
+  return String(t).replace(/([A-Za-z']+)([.,!?:;]*)|([^A-Za-z']+)/g,(m,w,p,o)=>w?`<span class="nw">${tap?`<button class="tok" data-w="${esc(w)}">${paint(w)}</button>`:paint(w)}${esc(p)}</span>`:`<span>${esc(o)}</span>`);
+}
+function addHard(t,v){if(!S.hard.some(h=>h.t===t&&h.v===v)){S.hard.push({t,v});save()}}
+function legend(){return `<div class="lg"><span><span class="w"><i class="v">a</i><i class="v">ee</i></span> гласные</span><span><span class="w"><i class="c">b</i><i class="c">sh</i></span> согласные</span><span><span class="w"><i class="s">e</i></span> немая буква</span><span>${paint('the')} читаем целиком</span><span>${paint('salt')} читает учитель</span></div>`}
+function dots(d,t){return `<div class="dots" role="img" aria-label="Готово ${d} из ${t}">${Array.from({length:t},(_,i)=>`<i class="${i<d?'on':''}"></i>`).join('')}</div>`}
+
+/* ---------- pancake stack ---------- */
+function stack(n,T=8){
+  let s=`<svg viewBox="0 0 300 300" class="stk" role="img" aria-label="Блинчиков в стопке: ${n} из ${T}">`;
+  s+='<ellipse cx="150" cy="270" rx="144" ry="24" style="fill:var(--plate2)"/><ellipse cx="150" cy="264" rx="144" ry="22" style="fill:var(--plate)"/><ellipse cx="150" cy="264" rx="104" ry="14" fill="none" stroke-width="2" style="stroke:var(--plate2)"/>';
+  for(let i=0;i<T;i++){
+    const y=250-i*20;
+    s+=i<n?`<ellipse cx="150" cy="${y}" rx="112" ry="21" style="fill:var(--gold2)"/><ellipse cx="150" cy="${y-6}" rx="108" ry="16" style="fill:var(--gold)"/><circle cx="${118+(i*37)%70}" cy="${y-8}" r="2.4" style="fill:var(--gold2)" opacity=".6"/><circle cx="${170-(i*23)%60}" cy="${y-4}" r="2" style="fill:var(--gold2)" opacity=".5"/>`
+      :`<ellipse cx="150" cy="${y-3}" rx="110" ry="19" fill="none" stroke-width="2" stroke-dasharray="7 7" style="stroke:var(--soft)" opacity=".55"/>`;
+  }
+  if(n>=T){
+    const t=250-(T-1)*20-6;
+    s+=`<path d="M62 ${t+2}q8 16 0 34M236 ${t+4}q-6 14 2 30" stroke-width="9" stroke-linecap="round" fill="none" style="stroke:var(--jam)"/><ellipse cx="150" cy="${t}" rx="84" ry="11" style="fill:var(--jam)"/><rect x="128" y="${t-24}" width="44" height="22" rx="6" fill="#ffe58f" stroke="#e8c252" stroke-width="2"/><g class="steam" fill="none" stroke-width="4" stroke-linecap="round" style="stroke:var(--soft)"><path d="M110 ${t-34}q-8-12 0-24t0-22"/><path d="M190 ${t-34}q8-12 0-24t0-22"/></g>`;
+  }
+  return s+'</svg>';
+}
+
+/* ---------- steps ---------- */
+const STEPS=[
+ {id:'s1',t:'Ключ звуков',m:3,d:'Вспоминаем, как читаются сочетания букв',p:'Ты сама вспомнила звуки. Это и есть тренировка памяти.',run:runKey},
+ {id:'s2',t:'Слова из рецепта',m:4,d:'Восемь слов: сначала читаешь сама, потом проверка',p:'Ты читала каждое слово до последней буквы.',run:runWords},
+ {id:'s3',t:'b или d?',m:2,d:'Не перепутай похожие буквы',p:'Кровать bed тебе помогла. Глаза уже лучше различают b и d.',run:runBD},
+ {id:'s4',t:'Перерыв',m:1,d:'Минута отдыха для глаз и спины',p:'Отдохнувшие глаза читают легче.',run:runBreak},
+ {id:'s5',t:'Читаем рецепт',m:6,d:'Рецепт блинчиков, по одной строке',p:'Ты прочитала целый рецепт на английском!',run:runRecipe},
+ {id:'s6',t:'Охота за звуками',m:3,d:'Ищем в рецепте слова с нужным звуком',p:'Ты нашла звуки внутри настоящего текста.',run:runHunt},
+ {id:'s7',t:'Да или нет?',m:2,d:'Проверяем, что всё понятно',p:'Ты не просто читаешь, а понимаешь прочитанное.',run:runYN},
+ {id:'s8',t:'По порядку',m:2,d:'Собираем шаги рецепта',p:'Рецепт собран. Можно идти на кухню!',run:runOrder}
+];
+let view='map',timer=null,keyH=null;
+const doneN=()=>STEPS.filter(s=>S.done[s.id]).length;
+function go(v){clearInterval(timer);timer=null;keyH=null;stopVoice();view=v;render();window.scrollTo(0,0)}
+function render(){
+  $('#cnt').innerHTML=`${PC}<span>${doneN()} / ${STEPS.length}</span>`;
+  const el=$('#stage');
+  if(view==='fin')return finView(el);
+  const s=STEPS.find(x=>x.id===view);
+  if(!s){view='map';return mapView(el)}
+  s.run(el,s);
+}
+function head(s,ins){const i=STEPS.indexOf(s);return `<div class="sh"><p class="kick">Шаг ${i+1} из ${STEPS.length} · около ${s.m} мин</p><h2>${s.t}</h2><p class="ins">${ins}</p></div>`}
+function done(s,el){
+  S.done[s.id]=1;save();
+  $('#cnt').innerHTML=`${PC}<span>${doneN()} / ${STEPS.length}</span>`;
+  const i=STEPS.indexOf(s),nx=STEPS.slice(i+1).find(x=>!S.done[x.id])||STEPS.find(x=>!S.done[x.id]);
+  el.innerHTML=`<div class="wrap"><div class="card fin1">${stack(doneN())}<h2>Ещё один блинчик в стопке!</h2><p class="lead" style="margin:0 auto">${s.p}</p><div class="row">${nx?`<button class="btn main big" data-go="${nx.id}">Дальше: ${nx.t}</button>`:`<button class="btn main big" data-go="fin">Все блинчики готовы</button>`}<button class="btn" data-go="map">Карта урока</button></div></div></div>`;
+  window.scrollTo(0,0);
+}
+function hardList(){
+  return `<div class="hl">${S.hard.map(h=>{
+    if(h.t==='key'){const k=L.key.find(x=>x.id===h.v);return k?`<button class="chip" data-say="${esc(k.kw)}"><span class="en">${k.show.map(pat).join(' ')}</span><span class="ks"><b>${k.snd}</b> как в <span class="en">${paint(k.kw)}</span></span>${SPK}</button>`:''}
+    return `<button class="chip" data-say="${esc(h.v)}">${pic(h.v)}<span class="en">${paint(h.v)}</span>${SPK}</button>`;
+  }).join('')}</div>`;
+}
+
+function mapView(el){
+  const n=doneN(),next=STEPS.find(s=>!S.done[s.id]);
+  el.innerHTML=`<section class="hero"><div class="wrap hg"><div class="hpic">${stack(n)}</div><div class="htx"><h1 class="en">Pancakes</h1><p class="lead">Урок чтения про еду: звуки, слова и настоящий рецепт блинчиков. Каждый шаг добавляет блинчик в стопку.</p><div class="row l">${next?`<button class="btn main big" data-go="${next.id}">${n?'Продолжить':'Начать'}: ${next.t}</button>`:`<button class="btn main big" data-go="fin">Все блинчики готовы</button>`}</div></div></div></section>
+<div class="wrap">
+${S.hard.length?`<div class="card rev"><h3>Повторить с прошлого раза</h3><p class="note">Нажми и проверь себя.</p>${hardList()}</div>`:''}
+<ol class="steps">${STEPS.map((s,i)=>`<li><button class="st${S.done[s.id]?' ok':''}" data-go="${s.id}"><span class="sn">${S.done[s.id]?PC:i+1}</span><span class="stt"><b>${s.t}</b><span>${s.d}</span></span><span class="sm">${s.m} мин</span></button></li>`).join('')}</ol>
+<details class="card tch"><summary>Для репетитора: как вести урок</summary><ul>
+<li>Восемь коротких шагов, всего около 25 минут. Урок можно разделить на два занятия: пройденные шаги сохраняются в этом браузере.</li>
+<li>Порядок всегда один: ученица читает вслух сама и только потом нажимает «Проверить». Голос подтверждает чтение, а не заменяет его. Картинка появляется после проверки, чтобы слово не угадывалось по ней.</li>
+<li>Цвета как в учебнике «Читаю по-английски»: красные гласные, синие согласные, серая немая e. Фиолетовые слова (the, of, put, some, you) не читаются по правилам, их учат целиком. Серые с пунктиром (flour, salt, minute) читает репетитор.</li>
+<li>Всё, что ученица отметила как трудное, собирается в список «Повторить». В следующий раз он появится на этой странице первым.</li>
+<li>Признаки усталости: трёт глаза, ошибается в уже знакомом, читает наугад. Тогда лучше остановиться или открыть «Перерыв» вне очереди.</li>
+<li>Шрифт, размер, фон и интервал между буквами меняются в «Настройках». Многим детям с дислексией больше всего помогает увеличенный интервал между буквами, попробуйте разные варианты вместе с ученицей.</li>
+</ul></details>
+<div class="row l" style="margin-bottom:40px"><button class="btn sm" id="rst">Начать урок заново</button></div>
+</div>`;
+  el.querySelector('#rst').onclick=()=>{S.done={};save();go('map')};
+}
+function finView(el){
+  const n=doneN();
+  el.innerHTML=`<section class="hero"><div class="wrap hg"><div class="hpic">${stack(n)}</div><div class="htx"><h1>${n===STEPS.length?'Блинчики готовы!':`Готово ${n} из ${STEPS.length}`}</h1><p class="lead">${n===STEPS.length?'Ты вспомнила звуки, прочитала слова и целый рецепт на английском.':'Остальные шаги можно пройти в следующий раз, всё сохранится.'}</p></div></div></section>
+<div class="wrap">${S.hard.length?`<div class="card rev"><h3>Повторим трудное</h3><p>Прочитай каждое ещё раз, потом нажми и проверь. Список останется до следующего урока.</p>${hardList()}<div class="row l"><button class="btn" id="clr">Всё прочитала, очистить список</button></div></div>`:`<div class="card rev"><h3>Сегодня трудных слов не было</h3><p>Отличная работа.</p></div>`}
+<div class="row l" style="margin-bottom:40px"><button class="btn" data-go="map">Карта урока</button><button class="btn" id="rst">Пройти урок заново</button></div></div>`;
+  const c=el.querySelector('#clr');if(c)c.onclick=()=>{S.hard=[];save();render()};
+  el.querySelector('#rst').onclick=()=>{S.done={};save();go('map')};
+}
+
+/* step 1: sound key cards */
+function runKey(el,s){
+  const q=L.key.map(k=>k.id),again={},total=q.length;
+  const draw=()=>{
+    if(!q.length)return done(s,el);
+    const k=L.key.find(x=>x.id===q[0]);
+    el.innerHTML=`<div class="wrap">${head(s,'Посмотри на буквы и скажи вслух, какой это звук. Потом нажми «Проверить» и послушай.')}${dots(total-new Set(q).size,total)}<div class="card"><div class="pat en">${k.show.map(pat).join('<span class="or">или</span>')}</div><div class="back" hidden><div class="snd"><b>${k.snd}</b> как в <button class="kw" data-say="${esc(k.kw)}"><span class="en">${paint(k.kw)}</span>${SPK}</button></div><p class="mini">Еда с этим звуком. Прочитай и нажми, чтобы проверить:</p><div class="ex">${k.words.map(w=>`<button class="exw" data-say="${esc(w)}">${pic(w)}<span class="en">${paint(w)}</span></button>`).join('')}</div></div><div class="row act"><button class="btn main big" id="chk">Проверить ${SPK}</button></div></div></div>`;
+    el.querySelector('#chk').onclick=()=>{
+      el.querySelector('.back').hidden=false;say(k.kw);
+      const a=el.querySelector('.act');
+      a.innerHTML='<button class="btn main big" id="yes">Помню</button><button class="btn big" id="no">Забыла, повторим</button>';
+      a.querySelector('#yes').onclick=()=>{q.shift();draw()};
+      a.querySelector('#no').onclick=()=>{addHard('key',k.id);const x=q.shift();if(!again[x]){again[x]=1;q.push(x)}draw()};
+    };
+  };
+  draw();
+}
+/* step 2: words */
+function soundOut(box,w,btn){
+  const gs=[...box.querySelectorAll('i')];
+  if(!gs.length){say(w);return}
+  btn.disabled=true;let i=0;clearInterval(timer);
+  timer=setInterval(()=>{
+    gs.forEach(g=>g.classList.remove('on'));
+    if(i<gs.length){gs[i].classList.add('on');i++}
+    else{clearInterval(timer);timer=null;btn.disabled=false;box.classList.add('all');say(w);setTimeout(()=>box.classList.remove('all'),1000)}
+  },700);
+}
+function runWords(el,s){
+  const q=L.words.slice(),again={},total=q.length;
+  const draw=()=>{
+    if(!q.length)return done(s,el);
+    const w=q[0],sy=L.syl[w];
+    el.innerHTML=`<div class="wrap">${head(s,'Прочитай слово вслух сама. Если трудно, раздели его на слоги или пройди по звукам. Потом нажми «Проверить».')}${dots(total-new Set(q).size,total)}<div class="card"><div class="pic0" hidden>${pic(w)}</div><div class="huge en" id="hw">${paint(w)}</div><div class="row">${sy?'<button class="btn" id="bs">По слогам</button>':''}<button class="btn" id="bz">По звукам</button></div><div class="row act"><button class="btn main big" id="chk">Проверить ${SPK}</button></div></div></div>`;
+    const hw=el.querySelector('#hw');let on=false;
+    if(sy)el.querySelector('#bs').onclick=()=>{on=!on;hw.innerHTML=on?paintSyl(w):paint(w)};
+    el.querySelector('#bz').onclick=e=>soundOut(hw,w,e.currentTarget);
+    el.querySelector('#chk').onclick=()=>{
+      el.querySelector('.pic0').hidden=false;say(w);
+      const a=el.querySelector('.act');
+      a.innerHTML=`<button class="btn main big" id="yes">Прочитала</button><button class="btn big" id="no">Ещё потренирую</button><button class="btn big" data-say="${esc(w)}">Ещё раз ${SPK}</button>`;
+      a.querySelector('#yes').onclick=()=>{q.shift();draw()};
+      a.querySelector('#no').onclick=()=>{addHard('word',w);const x=q.shift();if(!again[x]){again[x]=1;q.push(x)}draw()};
+    };
+  };
+  draw();
+}
+/* step 3: b or d */
+function runBD(el,s){
+  const q=shuf(L.bd),total=q.length;
+  const draw=()=>{
+    if(!q.length)return done(s,el);
+    const [w,i]=q[0],ans=w[i];
+    el.innerHTML=`<div class="wrap">${head(s,'Какая буква пропала: b или d? Прочитай слово с каждой буквой и выбери.')}${dots(total-q.length,total)}<div class="card"><div class="huge en" id="hw">${esc(w.slice(0,i))}<span class="slot">?</span>${esc(w.slice(i+1))}</div><div class="pic0" hidden>${pic(w)}</div><div class="row act"><button class="btn bl en" data-l="b">b</button><button class="btn bl en" data-l="d">d</button></div><p class="msg" id="msg"></p><details class="bed"><summary>Подсказка: кровать bed</summary>${BED}<p>Сначала палочка, потом животик: это <b class="en">b</b>. Сначала животик, потом палочка: это <b class="en">d</b>. Вместе с <b class="en">e</b> получается кровать <b class="en">bed</b>.</p></details></div></div>`;
+    const msg=el.querySelector('#msg');
+    el.querySelectorAll('.bl').forEach(b=>b.onclick=()=>{
+      if(b.dataset.l===ans){
+        el.querySelector('#hw').innerHTML=paint(w);el.querySelector('.pic0').hidden=false;say(w);
+        msg.textContent='Верно!';msg.className='msg ok';
+        const a=el.querySelector('.act');
+        a.innerHTML=`<button class="btn big" data-say="${esc(w)}">Послушать ${SPK}</button><button class="btn main big" id="nx">Дальше</button>`;
+        const nx=a.querySelector('#nx');nx.onclick=()=>{q.shift();draw()};nx.focus();
+      }else{
+        addHard('word',w);
+        const sl=el.querySelector('.slot');sl.classList.remove('nope');void sl.offsetWidth;sl.classList.add('nope');
+        msg.textContent='Давай проверим: посмотри на кровать bed и попробуй ещё раз.';msg.className='msg';
+        el.querySelector('details.bed').open=true;
+      }
+    });
+  };
+  draw();
+}
+/* step 4: break */
+function runBreak(el,s){
+  const T=60,mv=['Встань и потянись вверх, как будто достаёшь сковородку с верхней полки.','Посмотри в окно на самую дальнюю точку. Поморгай.','Покрути плечами назад пять раз и глубоко вдохни.'];
+  let t=T;
+  el.innerHTML=`<div class="wrap">${head(s,'Глаза и голова отдыхают. Можно отойти от экрана и подвигаться.')}<div class="card brk"><svg viewBox="0 0 120 120" class="ring" role="img" aria-label="Осталось секунд"><circle cx="60" cy="60" r="52" style="stroke:var(--line)"/><circle id="rg" cx="60" cy="60" r="52" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="0" transform="rotate(-90 60 60)" style="stroke:var(--gold2)"/><text x="60" y="72" text-anchor="middle" id="rt">${T}</text></svg><p class="mv" id="mv">${mv[0]}</p><div class="row"><button class="btn main big" id="end">Я отдохнула</button></div></div></div>`;
+  const fin=()=>{clearInterval(timer);timer=null;done(s,el)};
+  el.querySelector('#end').onclick=fin;
+  timer=setInterval(()=>{
+    t--;const rt=el.querySelector('#rt');if(!rt){clearInterval(timer);return}
+    rt.textContent=t;el.querySelector('#rg').setAttribute('stroke-dashoffset',(326.7*(1-t/T)).toFixed(1));
+    el.querySelector('#mv').textContent=mv[Math.min(mv.length-1,Math.floor((T-t)/20))];
+    if(t<=0)fin();
+  },1000);
+}
+/* step 5: recipe */
+function recLines(){
+  const R=L.recipe,a=[{t:R.title,c:'rt'},{t:R.sub,c:'rs'},{t:R.needT,c:'rh'}];
+  R.need.forEach(([t,p])=>a.push({t,c:'ri',p}));
+  a.push({t:R.stepsT,c:'rh'});
+  R.steps.forEach(([t,p],i)=>a.push({t,c:'rp',n:i+1,p}));
+  return a;
+}
+function recHTML(a,cur){return a.map((l,i)=>`<div class="rl ${l.c}${i===cur?' cur':''}" data-i="${i}">${l.n?`<span class="num">${l.n}</span>`:''}${l.c==='ri'?'<span class="bul">•</span>':''}<span class="lt">${line(l.t)}</span>${l.p?`<span class="lp" aria-hidden="true">${l.p}</span>`:''}</div>`).join('')}
+function runRecipe(el,s){
+  const a=recLines();let cur=0,ruler=true;
+  el.innerHTML=`<div class="wrap">${head(s,'Читай по одной строке. Сначала сама, потом можно послушать. Нажми на слово, если оно не читается.')}${legend()}<div class="card rec en ruler" id="rec">${recHTML(a,0)}</div><div class="bar"><button class="btn" id="pv">Назад</button><button class="btn" id="ls">Послушать строку ${SPK}</button><button class="btn main" id="nx">Дальше</button><label class="tg"><input type="checkbox" id="ru" checked> Линейка</label></div></div>`;
+  const rec=el.querySelector('#rec'),nx=el.querySelector('#nx'),pv=el.querySelector('#pv');
+  const upd=sc=>{
+    rec.querySelectorAll('.rl').forEach(r=>r.classList.toggle('cur',+r.dataset.i===cur));
+    nx.textContent=cur===a.length-1?'Я дочитала':'Дальше';pv.disabled=cur===0;
+    if(sc&&ruler){const r=rec.querySelector('.rl.cur');if(r)r.scrollIntoView({block:'center',behavior:'smooth'})}
+  };
+  nx.onclick=()=>{if(cur===a.length-1)return done(s,el);cur++;upd(true)};
+  pv.onclick=()=>{if(cur>0){cur--;upd(true)}};
+  el.querySelector('#ls').onclick=()=>say(a[cur].t);
+  el.querySelector('#ru').onchange=e=>{ruler=e.target.checked;rec.classList.toggle('ruler',ruler)};
+  rec.addEventListener('click',e=>{const r=e.target.closest('.rl');if(r){cur=+r.dataset.i;upd(false)}});
+  keyH=e=>{if(e.key==='ArrowDown'){e.preventDefault();if(cur<a.length-1){cur++;upd(true)}}else if(e.key==='ArrowUp'){e.preventDefault();if(cur>0){cur--;upd(true)}}};
+  upd(false);
+}
+/* step 6: sound hunt */
+function runHunt(el,s){
+  const a=recLines(),norm=w=>{w=w.toLowerCase();return w==='pancakes'?'pancake':w};
+  let h=0;
+  const draw=()=>{
+    if(h>=L.hunts.length)return done(s,el);
+    const H=L.hunts[h],found=new Set();
+    el.innerHTML=`<div class="wrap">${head(s,`Найди в рецепте ${H.find.length} слова со звуком <b>${H.snd}</b>. Ищи буквы <b class="en">${esc(H.hint)}</b>. Нажимай на слова.`)}<div class="hbar"><span class="hs">${H.snd}</span><span class="hf" id="hf"></span><button class="btn sm" id="hh">Подсказка</button></div><p class="msg" id="msg"></p><div class="card rec en hunt" id="rec">${recHTML(a,-1)}</div></div>`;
+    const rec=el.querySelector('#rec'),hf=el.querySelector('#hf'),msg=el.querySelector('#msg');
+    const upd=()=>{hf.innerHTML=H.find.map(w=>found.has(w)?`<span class="fw en">${paint(w)}</span>`:'<span class="fe"></span>').join('')};
+    upd();
+    rec.onclick=e=>{
+      const t=e.target.closest('[data-w]');if(!t)return;
+      const w=norm(t.dataset.w);say(t.dataset.w);
+      if(H.find.includes(w)){
+        if(found.has(w))return;
+        found.add(w);rec.querySelectorAll('[data-w]').forEach(x=>{if(norm(x.dataset.w)===w)x.classList.add('found')});upd();
+        if(found.size===H.find.length){
+          msg.textContent=`Все ${H.find.length} нашла!`;msg.className='msg ok';
+          el.querySelector('#hh').outerHTML=`<button class="btn main" id="hn">${h+1<L.hunts.length?'Следующий звук':'Готово'}</button>`;
+          el.querySelector('#hn').onclick=()=>{h++;draw()};
+        }else{msg.textContent='Есть! Ищем дальше.';msg.className='msg ok'}
+      }else{
+        t.classList.remove('nope');void t.offsetWidth;t.classList.add('nope');
+        msg.textContent=`В слове «${t.dataset.w}» нет звука ${H.snd}. Ищи ${H.hint}.`;msg.className='msg';
+      }
+    };
+    el.querySelector('#hh').onclick=()=>{
+      rec.querySelectorAll('.rl').forEach(r=>{const has=[...r.querySelectorAll('[data-w]')].some(x=>{const w=norm(x.dataset.w);return H.find.includes(w)&&!found.has(w)});r.classList.toggle('hintline',has)});
+      setTimeout(()=>rec.querySelectorAll('.hintline').forEach(r=>r.classList.remove('hintline')),4000);
+    };
+  };
+  draw();
+}
+/* step 7: yes or no */
+function runYN(el,s){
+  let i=0;
+  const draw=()=>{
+    if(i>=L.yn.length)return done(s,el);
+    const [t,a,ref]=L.yn[i];
+    el.innerHTML=`<div class="wrap">${head(s,'Прочитай предложение. Так написано в рецепте? Нажми «Да» или «Нет».')}${dots(i,L.yn.length)}<div class="card"><p class="sent en">${line(t)}</p><div class="row"><button class="btn" data-say="${esc(t)}">Послушать ${SPK}</button></div><div class="row act"><button class="btn yes" data-a="1">Да</button><button class="btn no" data-a="0">Нет</button></div><div id="fb"></div></div></div>`;
+    el.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{
+      const right=(b.dataset.a==='1')===a;
+      el.querySelector('.act').remove();
+      const fb=el.querySelector('#fb');
+      fb.innerHTML=`<p class="msg${right?' ok':''}">${right?'Верно!':'Давай проверим.'} В рецепте написано:</p><p class="ref en">${line(ref)}</p><div class="row"><button class="btn main big" id="nx">Дальше</button></div>`;
+      const nx=fb.querySelector('#nx');nx.onclick=()=>{i++;draw()};nx.focus();
+    });
+  };
+  draw();
+}
+/* step 8: order */
+function runOrder(el,s){
+  const O=L.order;let k=0,cards=shuf(O.map((_,i)=>i));
+  if(cards.every((c,i)=>c===i))cards.reverse();
+  const draw=()=>{
+    const left=cards.filter(c=>c>=k);
+    el.innerHTML=`<div class="wrap">${head(s,'Что делаем сначала? Нажимай на шаги по порядку: первый, второй, третий…')}<ol class="slots en">${O.map((t,i)=>`<li class="${i<k?'in':''}">${i<k?line(t):''}</li>`).join('')}</ol><p class="msg" id="msg">${k===O.length?'Рецепт собран!':''}</p><div class="pool">${left.map(c=>`<div class="oc"><button class="ocb en" data-c="${c}">${line(O[c],false)}</button><button class="btn sq" data-say="${esc(O[c])}" aria-label="Послушать">${SPK}</button></div>`).join('')}</div>${k===O.length?'<div class="row"><button class="btn main big" id="fn">Готово</button></div>':''}<div style="height:40px"></div></div>`;
+    if(k===O.length){el.querySelector('#msg').className='msg ok';el.querySelector('#fn').onclick=()=>done(s,el);return}
+    el.querySelectorAll('.ocb').forEach(b=>b.onclick=()=>{
+      if(+b.dataset.c===k){say(O[k]);k++;draw()}
+      else{b.classList.remove('nope');void b.offsetWidth;b.classList.add('nope');const m=el.querySelector('#msg');m.textContent='Давай проверим: какой шаг идёт раньше? Можно прочитать шаги вслух.';m.className='msg'}
+    });
+  };
+  draw();
+}
+
+/* ---------- settings and fonts ---------- */
+let dysName=null,dysUser=false;
+function hasFont(f){
+  try{const c=document.createElement('canvas').getContext('2d'),t='abcdefghijklmnopqrstuvwxyz bdpq 0123456789';
+    for(const b of['monospace','serif']){c.font=`40px ${b}`;const w0=c.measureText(t).width;c.font=`40px "${f}",${b}`;if(Math.abs(c.measureText(t).width-w0)>0.5)return true}
+  }catch(e){}
+  return false;
+}
+dysName=['Dyslexie','Dyslexie Regular','Dyslexie-Regular','DyslexieRegular','Dyslexie Font'].find(hasFont)||null;
+const FONTS=[['auto','Автоматически','var(--fen)'],['dys','Dyslexie',''],['od','OpenDyslexic','"OpenDyslexic",sans-serif'],['lex','Lexend, как в учебнике','"Lexend",sans-serif'],['atk','Atkinson Hyperlegible','"Atkinson Hyperlegible",sans-serif'],['ver','Verdana','Verdana,"DejaVu Sans",sans-serif']];
+const dysStack=()=>`${dysUser?'"DyslexieUser",':''}${dysName?`"${dysName}",`:''}"OpenDyslexic",sans-serif`;
+const BGS=[['cream','#fbf3e1','Кремовый'],['blue','#e5eef8','Голубой'],['mint','#e2f1e5','Мятный'],['peach','#fde4d4','Персиковый'],['white','#ffffff','Белый']];
+function applySet(){
+  const st=S.set,r=document.documentElement;
+  let f=st.font;if(f==='auto')f=(dysName||dysUser)?'dys':'od';
+  const stk=f==='dys'?dysStack():(FONTS.find(x=>x[0]===f)||FONTS[2])[2];
+  r.style.setProperty('--fen',stk);r.style.setProperty('--fs',st.size+'px');r.style.setProperty('--ls',['0em','.05em','.1em'][st.sp]||'.05em');
+  r.dataset.bg=st.bg;document.body.classList.toggle('nocol',!st.col);
+  drawSet();
+}
+function drawSet(){
+  const st=S.set;
+  $('#fl').innerHTML=FONTS.map(([id,n,ff])=>`<label><input type="radio" name="fnt" value="${id}"${st.font===id?' checked':''}> <span>${n}</span><span class="fs" style="font-family:${esc(id==='dys'?dysStack():ff)}">b d p q</span></label>`).join('');
+  $('#dysSt').innerHTML=dysUser?'<span class="st-ok">Dyslexie загружен в этот браузер ✓</span>':dysName?'<span class="st-ok">Dyslexie найден на компьютере ✓</span>':'Dyslexie на этом компьютере не найден. Пока показан похожий бесплатный шрифт OpenDyslexic.';
+  $('#fsz').value=st.size;$('#fszv').textContent=st.size+' px';
+  document.querySelectorAll('#spc [data-sp]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.sp===st.sp));
+  $('#bgs').innerHTML=BGS.map(([id,c,n])=>`<button style="background:${c}" data-bg="${id}" aria-label="${n}" aria-pressed="${st.bg===id}"></button>`).join('');
+  $('#col').checked=st.col;
+  $('#smp').innerHTML=line('Heat a pan. Add a bit of butter.',false)+' <span>b d p q</span>';
+}
+$('#fl').addEventListener('change',e=>{if(e.target.name==='fnt'){S.set.font=e.target.value;save();applySet()}});
+$('#fsz').addEventListener('input',e=>{S.set.size=+e.target.value;save();applySet()});
+$('#spc').addEventListener('click',e=>{const b=e.target.closest('[data-sp]');if(b){S.set.sp=+b.dataset.sp;save();applySet()}});
+$('#bgs').addEventListener('click',e=>{const b=e.target.closest('[data-bg]');if(b){S.set.bg=b.dataset.bg;save();applySet()}});
+$('#col').addEventListener('change',e=>{S.set.col=e.target.checked;save();applySet()});
+$('#vt').onclick=()=>say('Pancakes');
+function idb(){return new Promise((res,rej)=>{try{const r=indexedDB.open('pancakes-font',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}})}
+async function fontSave(buf){try{const db=await idb();db.transaction('f','readwrite').objectStore('f').put(buf,'dys')}catch(e){}}
+async function fontLoad(){try{const db=await idb();return await new Promise(r=>{const q=db.transaction('f').objectStore('f').get('dys');q.onsuccess=()=>r(q.result||null);q.onerror=()=>r(null)})}catch(e){return null}}
+async function useBuf(buf){const ff=new FontFace('DyslexieUser',buf);await ff.load();document.fonts.add(ff);dysUser=true;applySet()}
+$('#fup').addEventListener('change',async e=>{
+  const f=e.target.files&&e.target.files[0];if(!f)return;
+  try{const buf=await f.arrayBuffer();await useBuf(buf);fontSave(buf);S.set.font='dys';save();applySet()}
+  catch(err){$('#dysSt').textContent='Этот файл не получилось открыть как шрифт. Нужен файл .ttf, .otf или .woff.'}
+  e.target.value='';
+});
+
+/* ---------- sound key panel ---------- */
+$('#keyList').innerHTML=L.key.map(k=>`<div class="kr"><div class="kp en">${k.show.map(pat).join('<br>')}</div><div><button class="kw" data-say="${esc(k.kw)}"><b>${k.snd}</b> как в <span class="en">${paint(k.kw)}</span>${SPK}</button><div class="ex sm">${k.words.map(w=>`<button class="exw" data-say="${esc(w)}">${pic(w)}<span class="en">${paint(w)}</span></button>`).join('')}</div></div></div>`).join('');
+$('#keyLg').innerHTML=legend().replace(/^<div class="lg">|<\/div>$/g,'');
+
+/* ---------- overlays and global clicks ---------- */
+let lastFocus=null;
+function openOv(id){lastFocus=document.activeElement;const o=document.getElementById(id);o.hidden=false;const b=o.querySelector('[data-close]');if(b)b.focus()}
+function closeOv(){document.querySelectorAll('.ov').forEach(o=>o.hidden=true);if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+document.addEventListener('click',e=>{
+  if(e.target.classList&&e.target.classList.contains('ov')){closeOv();return}
+  const g=e.target.closest('[data-go]');if(g){closeOv();go(g.dataset.go);return}
+  const o=e.target.closest('[data-open]');if(o){openOv(o.dataset.open);return}
+  if(e.target.closest('[data-close]')){closeOv();return}
+  const sy=e.target.closest('[data-say]');if(sy){say(sy.dataset.say);return}
+  const w=e.target.closest('[data-w]');if(w&&!w.closest('.hunt'))say(w.dataset.w);
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&document.querySelector('.ov:not([hidden])')){closeOv();return}
+  if(keyH&&!document.querySelector('.ov:not([hidden])'))keyH(e);
+});
+
+/* ---------- start ---------- */
+const hdr=document.querySelector('header'),hro=new ResizeObserver(()=>document.documentElement.style.setProperty('--hh',hdr.offsetHeight+'px'));hro.observe(hdr);
+function start(d){
+  if(d&&d.v&&(d.v==='fin'||STEPS.some(s=>s.id===d.v)))view=d.v;
+  applySet();render();
+  fontLoad().then(b=>{if(b)useBuf(b).catch(()=>{})});
+}
+if(window.claude&&window.claude.hot&&window.claude.hot.snapshot)window.claude.hot.snapshot(()=>({v:view}));
+if(window.claude&&window.claude.hot&&window.claude.hot.ready)window.claude.hot.ready(start);else start((window.claude&&window.claude.hot&&window.claude.hot.data)||{});
+}
+</script>
+</body>
+</html>
