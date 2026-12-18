@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тренировка to be и Present</title>
+<meta name="claude:search" content="Интерактивная тренировка по английской грамматике уровня A2: 50 предложений с пропусками на to be, Present Simple и Present Continuous вперемешку, разбитые на пять частей. Ученик вписывает глаголы, проверяет ответы, видит подсказки и правило, затем делает домашнее задание (перевод, исправление ошибок, рассказ о себе) и отправляет его учителю письмом. Похоже на рабочую тетрадь или онлайн-тест с пропусками.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffaf0,#121626);--ink:light-dark(#1d2233,#eef0f6);--mute:light-dark(#596075,#a8aec2);--card:light-dark(#fff,#1b2034);--line:light-dark(#e9e0ca,#2d3450);--blue:light-dark(#2f5bea,#2747b8);--acc:light-dark(#2f5bea,#9db6ff);--sun:#ffd84d;--coral:#ff6b57;--ok:light-dark(#137a43,#62d69a);--okbg:light-dark(#e2f6e9,#16362a);--bad:light-dark(#c8341f,#ff8f7f);--badbg:light-dark(#ffeae5,#3b1e1b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Lexend,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:900px;margin:0 auto}
+h1,h2,h3{line-height:1.1;margin:0;font-weight:700}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:12px;border:0;padding:0 18px}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.note{font-size:15px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--blue);color:#fff}
+header .wrap{display:flex;gap:24px;align-items:center;justify-content:space-between}
+header h1{font-size:clamp(30px,5vw,46px)}
+header p{margin:12px 0 18px;max-width:34em;opacity:.95}
+.bar{height:14px;background:rgba(255,255,255,.25);border-radius:99px;overflow:hidden;max-width:420px}
+.bar i{display:block;height:100%;width:0;background:var(--sun);border-radius:99px;transition:width .4s}
+.prog{font-size:15px;margin-top:8px}
+header svg{width:clamp(96px,18vw,170px);flex:none}
+@media(max-width:480px){header svg{display:none}}
+</style>
+<header class="band"><div class="wrap">
+  <div>
+    <h1>To be, Present Simple и Present Continuous</h1>
+    <p>50 предложений вперемешку, уровень A2. Впиши глагол в нужной форме и проверь каждую часть. В конце домашнее задание, его можно сразу отправить учителю.</p>
+    <div class="bar"><i id="barI"></i></div>
+    <div class="prog" id="prog" role="status">Сделано 0 из 50</div>
+  </div>
+  <svg viewBox="0 0 170 170" aria-hidden="true">
+    <defs><clipPath id="cb"><ellipse cx="88" cy="102" rx="38" ry="30"/></clipPath></defs>
+    <rect x="18" y="148" width="134" height="18" rx="3" fill="#ff6b57"/>
+    <rect x="22" y="152" width="126" height="3" fill="#fff" opacity=".45"/>
+    <rect x="30" y="131" width="112" height="18" rx="3" fill="#ffd84d"/>
+    <rect x="34" y="135" width="104" height="3" fill="#fff" opacity=".7"/>
+    <ellipse cx="86" cy="131" rx="44" ry="4" fill="#000" opacity=".18"/>
+    <path d="M118 124C150 122 152 88 134 78" stroke="#c4c8d3" stroke-width="12" fill="none" stroke-linecap="round"/>
+    <ellipse cx="88" cy="102" rx="38" ry="30" fill="#e3e6ee"/>
+    <ellipse cx="114" cy="118" rx="30" ry="26" fill="#c4c8d3" clip-path="url(#cb)"/>
+    <ellipse cx="76" cy="108" rx="18" ry="20" fill="#fff"/>
+    <ellipse cx="70" cy="129" rx="10" ry="5" fill="#fff"/>
+    <ellipse cx="92" cy="129" rx="10" ry="5" fill="#fff"/>
+    <path d="M47 50L46 22L68 38Z M97 50L98 22L76 38Z" fill="#e3e6ee"/>
+    <path d="M51 44L51 29L63 38Z M93 44L93 29L81 38Z" fill="#ffb3c1"/>
+    <circle cx="72" cy="62" r="30" fill="#e3e6ee"/>
+    <ellipse cx="72" cy="73" rx="14" ry="10" fill="#fff"/>
+    <circle cx="61" cy="60" r="4.2" fill="#1d2233"/><circle cx="83" cy="60" r="4.2" fill="#1d2233"/>
+    <circle cx="62.5" cy="58.6" r="1.4" fill="#fff"/><circle cx="84.5" cy="58.6" r="1.4" fill="#fff"/>
+    <path d="M68 67L76 67L72 72Z" fill="#ff8fa3"/>
+    <path d="M72 72Q68 77 64 74M72 72Q76 77 80 74" stroke="#1d2233" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    <path d="M58 72L34 67M58 76L34 79M86 72L110 67M86 76L110 79" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+  </svg>
+</div></header>
+
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs button{background:var(--card);border:2px solid var(--line);font-weight:500;display:flex;gap:8px;align-items:center}
+.tabs small{font-size:13px;color:var(--mute)}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabs button[aria-selected=true] small{color:inherit;opacity:.8}
+details.cheat{margin-top:16px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:2px 18px}
+details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:500}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;padding:6px 0 6px}
+.rules div{border-radius:12px;padding:12px 14px;color:#1d2233}
+.rules b{display:block;margin-bottom:4px}
+.rules p{margin:0;font-size:15px;line-height:1.6}
+.c-be{background:#ffe680}.c-ps{background:#c3d3ff}.c-pc{background:#ffc6ba}
+</style>
+<nav class="band" style="padding-bottom:0"><div class="wrap">
+  <div class="tabs" id="tabs" role="tablist" aria-label="Части тренировки"></div>
+  <details class="cheat"><summary>Шпаргалка: открой, если сомневаешься</summary>
+    <div class="rules">
+      <div class="c-be"><b>to be</b><p>I am · he / she / it is · we / you / they are<br>Нет: is not (isn't), are not (aren't)<br>Вопрос: Are you…? Is it…?</p></div>
+      <div class="c-ps"><b>Present Simple</b><p>Обычно, всегда, факты: every day, usually, often, never, on Mondays<br>he / she / it + s: works, watches, studies<br>Нет: don't / doesn't + глагол<br>Вопрос: Do you…? Does she…?</p></div>
+      <div class="c-pc"><b>Present Continuous</b><p>Прямо сейчас: now, right now, at the moment, today, Look!, Listen!<br>am / is / are + глагол-ing<br>Нет: isn't playing · Вопрос: Are you playing?</p></div>
+    </div>
+    <p class="note">Глаголы like, love, hate, know, understand, want обычно не ставят в форму с -ing.</p>
+  </details>
+</div></nav>
+
+<style>
+.part h2{font-size:clamp(28px,4vw,38px)}
+.lead{color:var(--mute);margin:8px 0 18px}
+ol.items{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.it{display:grid;grid-template-columns:34px minmax(0,1fr);gap:2px 10px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 16px}
+.it .n{font-weight:700;color:var(--mute);line-height:2.4}
+.tx{line-height:2.4}
+.h{color:var(--mute);font-size:15px}
+input.g{font-size:17px;width:7ch;min-height:40px;padding:2px 8px;margin:0 2px;border:2px solid var(--line);border-bottom:3px solid var(--acc);border-radius:8px;background:var(--bg)}
+input.g.y{border-color:var(--ok);background:var(--okbg)}
+input.g.x{border-color:var(--bad);background:var(--badbg)}
+input.g:disabled{opacity:1;color:var(--ink);-webkit-text-fill-color:var(--ink)}
+.it.ok{border-color:var(--ok)}.it.bad{border-color:var(--bad)}.it.rev{border-color:#e0b400}
+.fb{grid-column:2;font-size:15px;line-height:1.55;padding-bottom:4px}
+.fb:empty{display:none}
+.fb div{margin-top:4px}
+.mark{font-weight:700;margin-right:8px}
+.ok .mark{color:var(--ok)}.bad .mark{color:var(--bad)}
+.chip{display:inline-block;font-size:13px;padding:1px 10px;border-radius:99px;color:#1d2233;margin-right:6px;font-weight:500}
+.link{background:none;border:2px solid var(--line);margin-top:8px;font-size:15px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:18px}
+.pri{background:var(--blue);color:#fff;font-weight:700}
+.sec{background:var(--card);border:2px solid var(--line);font-weight:500}
+.sum{font-weight:500}
+@media(max-width:600px){.it{grid-template-columns:24px minmax(0,1fr);padding:10px 12px}}
+</style>
+<main class="band"><div class="wrap">
+  <div id="parts"></div>
+
+<style>
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0 28px}
+.stats div{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px}
+.stats b{display:block;font-size:40px;line-height:1.05;color:var(--acc)}
+.stats span{font-size:14px;color:var(--mute)}
+#hw h3{font-size:22px;margin:28px 0 6px}
+.hwl{padding-left:1.4em;display:grid;gap:14px;margin:10px 0 0}
+.hwl span{display:block}
+.hwl input,.fld input,#hww{width:100%;font-size:17px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:var(--card);min-height:44px}
+.fld{display:grid;gap:4px;font-weight:500;max-width:420px}
+textarea{line-height:1.6;resize:vertical}
+.send{background:var(--blue);color:#fff;border-radius:20px;padding:22px;margin-top:32px}
+.send h3{margin-top:0!important}
+.send p{margin:8px 0}
+.send .note{color:#fff;opacity:.92}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:12px;text-decoration:none;font-weight:700}
+.send .pri{background:var(--sun);color:#1d2233}
+.send .sec{background:#fff;color:#1d2233;border:0;font-weight:700}
+.warn{font-weight:500}
+#letter{width:100%;background:#fff;color:#1d2233;font-size:15px;border:0;border-radius:10px;padding:10px 12px}
+</style>
+  <section class="part" id="hw" hidden>
+    <h2>Домашнее задание</h2>
+    <p class="lead">Сделай три задания, впиши имя и отправь всё учителю. Результат тренировки попадёт в письмо сам.</p>
+    <div class="stats" id="stats"></div>
+    <label class="fld">Твоё имя<input id="hwname" autocomplete="given-name"></label>
+
+    <h3>1. Переведи на английский</h3>
+    <ol class="hwl" id="hwT"></ol>
+
+    <h3>2. Найди ошибку и напиши предложение правильно</h3>
+    <ol class="hwl" id="hwF"></ol>
+
+    <h3>3. Напиши о себе</h3>
+    <p>6–8 предложений: кто ты и какая ты (to be), что ты обычно делаешь по выходным (Present Simple) и что происходит прямо сейчас: что делаешь ты, твоя семья или питомцы (Present Continuous).</p>
+    <textarea id="hww" rows="7" aria-label="Рассказ о себе"></textarea>
+
+    <div class="send">
+      <h3>Отправить учителю</h3>
+      <p>Адрес: <b>editorshasuka@gmail.com</b></p>
+      <p class="warn" id="warn" role="status"></p>
+      <div class="acts">
+        <a class="btn pri" id="gm" href="https://mail.google.com/" target="_blank" rel="noopener">Отправить через Gmail</a>
+        <a class="btn sec" id="mt" href="mailto:editorshasuka@gmail.com">Открыть в почтовом приложении</a>
+        <button class="sec" id="cp">Скопировать письмо</button>
+      </div>
+      <p class="note" id="cpMsg">Откроется письмо с твоими ответами. Проверь его и нажми «Отправить» уже в почте. Если письмо не открылось, нажми «Скопировать письмо» и вставь текст в новое письмо на этот адрес.</p>
+      <details><summary>Текст письма</summary><textarea id="letter" readonly rows="12" aria-label="Текст письма"></textarea></details>
+    </div>
+  </section>
+</div></main>
+
+<style>
+.foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border-top:2px solid var(--line);padding-top:20px}
+.foot p{margin:0}
+</style>
+<footer class="band" style="padding-top:0"><div class="wrap foot">
+  <p class="note">Ответы сохраняются в этом браузере: можно закрыть страницу и вернуться позже.</p>
+  <button class="sec" id="rs">Начать заново</button>
+</div></footer>
+
+<script>
+{
+const EM='editorshasuka@gmail.com', K='tb-present-a2-v1', PARTS=5;
+const TN={be:'to be',ps:'Present Simple',pc:'Present Continuous'};
+const IT=[
+['be','Hi! My name {is} (be) Mia, and I {am} (be) thirteen.','to be: I → am, my name (= it) → is.'],
+['pc','Look! My cat Nanochka {is sleeping} (sleep) on my bed.','Look! — действие идёт прямо сейчас → is + глагол-ing.'],
+['ps','My dad {works} (work) in a hospital.','Постоянный факт → Present Simple. My dad = he → глагол + s.'],
+['ps','We {don\'t have} (not / have) English lessons on Fridays.','Регулярно (on Fridays) → Present Simple. Отрицание с we → don\'t + глагол.'],
+['be','{Are} (be) you hungry?','Вопрос с to be: am / is / are встаёт на первое место. You → are.'],
+['pc','Shh! My little brother {is doing} (do) his homework.','Shh! — прямо сейчас → is doing.'],
+['ps','{Does} your best friend {like} (like) pizza?','Вопрос в Present Simple с he / she → Does + глагол без -s.'],
+['be','It {is not} (not / be) cold today.','to be + not: it → is not (isn\'t).'],
+['pc','I {am listening} (listen) to music right now.','right now → Present Continuous: am listening.'],
+['ps','My grandma usually {drinks} (drink) tea in the evening.','usually — привычка → Present Simple. Grandma = she → drinks.'],
+
+['be','My parents {are} (be) at work now.','Здесь нет другого глагола, только «находятся» → to be. Слово now не значит, что нужен -ing. Parents = they → are.'],
+['pc','What {are} you {doing} (do) at the moment?','at the moment → Present Continuous. Вопрос: What are you doing?'],
+['ps','Tom {doesn\'t eat} (not / eat) meat. He is a vegetarian.','Постоянный факт. Tom = he, отрицание → doesn\'t eat (у eat нет -s).'],
+['be','{Is} (be) your sister a student?','Вопрос с to be: Is your sister…?'],
+['ps','I {get up} (get up) at seven o\'clock every morning.','every morning — привычка → Present Simple. С I глагол без -s.'],
+['pc','Listen! Someone {is playing} (play) the piano.','Listen! — прямо сейчас → is playing.'],
+['be','We {are not} (not / be) late for school.','to be + not: we → are not (aren\'t).'],
+['ps pc','Dad usually {drives} (drive) to work, but today he {is walking} (walk).','usually → Present Simple: drives. But today — сегодня не как обычно → is walking.'],
+['pc','Mum {is not cooking} (not / cook) now. She {is reading} (read) a book.','now → Present Continuous: isn\'t cooking, is reading.'],
+['ps','{Do} your parents {speak} (speak) English?','Вопрос в Present Simple с they → Do + глагол.'],
+
+['be','Where {is} (be) my phone?','Где находится? My phone = it → is.'],
+['pc','The children {are playing} (play) in the garden at the moment.','at the moment → Present Continuous. Children = they → are playing.'],
+['ps','My cat Vanechka {hates} (hate) water.','Факт о Ванечке → Present Simple. Vanechka = he → hates. С hate, like, love форму с -ing обычно не используют.'],
+['ps','{Does} it often {rain} (rain) in London?','often → Present Simple. Вопрос с it → Does … rain.'],
+['pc','Why {are} you {smiling} (smile) now?','now → Present Continuous: are smiling (smile → smiling, e уходит).'],
+['be','I {am not} (not / be) good at maths, but I love art.','to be + not: I → am not (I\'m not).'],
+['ps','She never {watches} (watch) horror films.','never → Present Simple. She → watches (после ch добавляем -es).'],
+['pc','Hurry up! The bus {is coming} (come)!','Hurry up! — прямо сейчас → is coming (come → coming).'],
+['be','These shoes {are} (be) new.','These shoes — их много → are.'],
+['ps','My brother {plays} (play) basketball twice a week.','twice a week → Present Simple. Brother = he → plays.'],
+
+['pc','I can\'t talk now. I {am having} (have) dinner.','I can\'t talk now — прямо сейчас → am having dinner.'],
+['ps','We {don\'t go} (not / go) to school on Sundays.','Регулярно (on Sundays) → Present Simple. Отрицание с we → don\'t go.'],
+['be','{Is} (be) it your birthday today? Happy birthday!','Вопрос с to be: Is it…?'],
+['pc','Look out of the window! {Is} it {snowing} (snow)?','Look out of the window! — прямо сейчас → Is it snowing?'],
+['ps','My friends and I sometimes {meet} (meet) in the park after school.','sometimes → Present Simple. My friends and I = we → meet.'],
+['pc','Kate {is wearing} (wear) a red dress today. She looks great!','today, платье на ней сейчас → is wearing.'],
+['be','My favourite colour {is} (be) green.','My favourite colour = it → is.'],
+['ps','Water {boils} (boil) at 100 degrees.','Факт о природе → Present Simple. Water = it → boils.'],
+['pc','We {are not watching} (not / watch) TV right now. We {are playing} (play) a board game.','right now → Present Continuous: aren\'t watching, are playing.'],
+['ps','What time {does} your lesson {start} (start)?','Время по расписанию → Present Simple. Lesson = it → does … start.'],
+
+['be ps','Anna {is} (be) my best friend. We {talk} (talk) on the phone every evening.','Кто она? → to be: is. Every evening → Present Simple, we → talk.'],
+['pc','Be quiet! The teacher {is explaining} (explain) the new rule.','Be quiet! — прямо сейчас → is explaining.'],
+['ps','My sister {studies} (study) French at school.','Факт → Present Simple. Sister = she → studies (y после согласной → ies).'],
+['be','How old {are} (be) your cousins?','Вопрос о возрасте с to be: How old are…? Cousins = they → are.'],
+['ps','I {don\'t understand} (not / understand) this word. Can you help me?','understand — глагол «думания», с ним -ing не ставят → don\'t understand.'],
+['pc','Look at Richie! He {is running} (run) after a ball.','Look at Richie! — прямо сейчас → is running (run → running, n удваивается).'],
+['ps','{Do} you {know} (know) her name?','know — глагол знания, без -ing. Вопрос с you → Do you know…?'],
+['be','The weather {is} (be) sunny and warm today.','The weather = it → is.'],
+['pc','Where {are} you {going} (go) now?','now → Present Continuous. Вопрос: Where are you going?'],
+['ps','Our dog Tolik always {waits} (wait) for me at the door.','always — привычка → Present Simple. Tolik = he → waits.']
+];
+const TR=['Мой брат — врач.','Сейчас идёт дождь.','Мы не смотрим телевизор по утрам.','Где твои родители? — Они дома.','Что ты делаешь? — Я читаю книгу.','Твоя сестра любит пиццу?','Я не устала, я просто голодная.','Обычно я хожу в школу пешком, но сегодня еду на автобусе.'];
+const FX=['She don\'t like milk.','I am play football now.','They is my friends.','Do he speak English?','Listen! The birds sing.'];
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>(' '+String(s||'').toLowerCase()+' ').replace(/[’‘`´ʼ]/g,"'").replace(/[.,!?;:"«»]/g,' ')
+  .replace(/\b(is|are|do|does)nt\b/g,'$1 not').replace(/n't\b/g,' not')
+  .replace(/'m\b/g,' am').replace(/'re\b/g,' are').replace(/'s\b/g,' is').replace(/\s+/g,' ').trim();
+const ANS=IT.map(x=>[...x[1].matchAll(/\{([^}]*)\}/g)].map(m=>m[1].split('|')));
+const range=p=>Array.from({length:10},(_,j)=>p*10+j);
+const fresh=()=>({a:{},att:{},st:{},first:{},tab:0,name:'',t:[],f:[],w:''});
+let S=fresh();
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+
+const sent=i=>IT[i][1].split(/\{[^}]*\}/).map((t,k,a)=>esc(t).replace(/\(([^)]*)\)/g,'<span class="h">($1)</span>')+
+  (k<a.length-1?`<input class="g" id="g${i}_${k}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Предложение ${i+1}, пропуск ${k+1}">`:'')).join('');
+const fill=(i,v)=>{let k=0;return IT[i][1].replace(/\{[^}]*\}/g,()=>'['+((v[k++]||'').trim()||'—')+']')};
+const vals=i=>ANS[i].map((_,k)=>$(`g${i}_${k}`).value);
+const answer=i=>ANS[i].map(a=>a[0]).join(' … ');
+const size=e=>{e.style.width=`min(100%,${Math.max(7,e.value.length+2)}ch)`};
+const isDone=i=>S.st[i]==='ok'||S.st[i]==='rev';
+
+function build(){
+  $('parts').innerHTML=Array.from({length:PARTS},(_,p)=>`<section class="part" id="p${p}" hidden>
+    <h2>Часть ${p+1} из ${PARTS}</h2>
+    <p class="lead">Впиши глагол в нужной форме. Сокращения (isn't, don't, I'm) тоже засчитываются. Enter переводит к следующему пропуску.</p>
+    <ol class="items">${range(p).map(i=>`<li class="it" id="it${i}"><span class="n">${i+1}</span><div class="tx">${sent(i)}</div><div class="fb" id="fb${i}"></div></li>`).join('')}</ol>
+    <div class="acts"><button class="pri" data-chk="${p}">Проверить</button><button class="sec" data-next="${p}">${p<PARTS-1?'Дальше: часть '+(p+2):'К домашнему заданию'}</button><span class="sum" id="sum${p}" role="status"></span></div>
+  </section>`).join('');
+  $('tabs').innerHTML=[0,1,2,3,4,5].map(t=>`<button role="tab" id="tab${t}" data-tab="${t}" aria-selected="false">${t<PARTS?'Часть '+(t+1):'Домашка'}<small></small></button>`).join('');
+  $('hwT').innerHTML=TR.map((t,k)=>`<li><span>${esc(t)}</span><input id="t${k}" autocomplete="off" spellcheck="false" aria-label="Перевод ${k+1}"></li>`).join('');
+  $('hwF').innerHTML=FX.map((t,k)=>`<li><span>${esc(t)}</span><input id="f${k}" autocomplete="off" spellcheck="false" aria-label="Исправление ${k+1}"></li>`).join('');
+}
+
+function paint(i){
+  const st=S.st[i],fb=$('fb'+i);
+  $('it'+i).className='it'+(st?' '+st:'');
+  ANS[i].forEach((alts,k)=>{
+    const e=$(`g${i}_${k}`),good=alts.some(a=>norm(a)===norm(e.value));
+    e.classList.toggle('y',!!st&&(st!=='bad'||good));
+    e.classList.toggle('x',st==='bad'&&!good);
+    e.disabled=isDone(i);size(e);
+  });
+  const chips=IT[i][0].split(' ').map(t=>`<span class="chip c-${t}">${TN[t]}</span>`).join('');
+  fb.innerHTML=!st?'':st==='ok'?`<span class="mark">✓ Верно</span>${chips}`
+    :st==='rev'?`<span class="mark">Ответ: ${esc(answer(i))}</span>${chips}<div>${esc(IT[i][2])}</div>`
+    :`<span class="mark">✗ Пока не так</span>Подсказка: здесь ${chips}Исправь красное и проверь ещё раз.<div><button class="link" data-rev="${i}">Показать ответ</button></div>`;
+}
+
+function counts(){
+  let ft=0,fix=0,rev=0,left=0;
+  IT.forEach((_,i)=>{const s=S.st[i];if(s==='ok')S.first[i]?fix++:ft++;else if(s==='rev')rev++;else left++});
+  return{ft,fix,rev,left,done:IT.length-left};
+}
+function stats(c){
+  $('stats').innerHTML=[[c.ft,'верно с первой попытки'],[c.fix,'исправлено потом'],[c.rev,'подсмотрено'],[c.left,'не сделано']]
+    .map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('');
+}
+function upd(){
+  const c=counts();
+  $('barI').style.width=(c.done/IT.length*100)+'%';
+  $('prog').textContent=`Сделано ${c.done} из ${IT.length} · с первой попытки ${c.ft}`;
+  for(let p=0;p<PARTS;p++)$('tab'+p).querySelector('small').textContent=range(p).filter(isDone).length+'/10';
+  stats(c);
+}
+function summary(p,empty){
+  const r=range(p),done=r.filter(isDone).length,bad=r.filter(i=>S.st[i]==='bad').length,ft=r.filter(i=>S.st[i]==='ok'&&!S.first[i]).length;
+  let m=`Готово ${done} из 10, с первой попытки ${ft}.`;
+  if(bad)m+=' Исправь красные и нажми «Проверить» ещё раз.';
+  if(empty)m+=` Не заполнено: ${empty}.`;
+  if(done===10)m+=' Часть пройдена!';
+  $('sum'+p).textContent=m;
+}
+
+function checkPart(p){
+  let empty=0;
+  range(p).forEach(i=>{
+    if(isDone(i))return;
+    const v=vals(i);
+    if(v.some(x=>!x.trim())){empty++;return}
+    S.att[i]=(S.att[i]||0)+1;
+    const ok=ANS[i].every((alts,k)=>alts.some(a=>norm(a)===norm(v[k])));
+    if(!ok&&S.att[i]===1)S.first[i]=v;
+    S.st[i]=ok?'ok':'bad';
+    paint(i);
+  });
+  summary(p,empty);upd();save();
+}
+function reveal(i){
+  ANS[i].forEach((a,k)=>{const e=$(`g${i}_${k}`);e.value=a[0];S.a[e.id]=a[0]});
+  S.st[i]='rev';paint(i);summary(Math.floor(i/10),0);upd();save();
+}
+
+function show(t,scroll){
+  S.tab=t;
+  for(let p=0;p<PARTS;p++)$('p'+p).hidden=p!==t;
+  $('hw').hidden=t!==PARTS;
+  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',String(+b.dataset.tab===t)));
+  if(t===PARTS)letter();
+  save();
+  if(scroll)$('tabs').scrollIntoView({block:'start'});
+}
+
+function letter(){
+  const c=counts(),nm=(S.name||'').trim()||'(имя не указано)',L=[];
+  L.push('Ученица: '+nm,'Дата: '+new Date().toLocaleDateString('ru-RU'),'');
+  L.push('ТРЕНИРОВКА: to be, Present Simple, Present Continuous (50 предложений)');
+  L.push(`Верно с первой попытки: ${c.ft} из ${IT.length}`,`Исправлено со второй попытки или позже: ${c.fix}`,`Подсмотрен ответ: ${c.rev}`,`Не сделано: ${c.left}`);
+  const errs=IT.map((_,i)=>i).filter(i=>S.first[i]);
+  if(errs.length){
+    L.push('','Ошибки с первой попытки (в квадратных скобках ответ ученицы):');
+    errs.forEach(i=>L.push(`${i+1}. ${fill(i,S.first[i])}  Правильно: ${answer(i)}`));
+  }
+  L.push('','ДОМАШНЕЕ ЗАДАНИЕ','','1. Переведи на английский');
+  TR.forEach((t,k)=>L.push(`${k+1}) ${t}`,'   → '+((S.t[k]||'').trim()||'—')));
+  L.push('','2. Исправь ошибки');
+  FX.forEach((t,k)=>L.push(`${k+1}) ${t}`,'   → '+((S.f[k]||'').trim()||'—')));
+  L.push('','3. О себе',(S.w||'').trim()||'—');
+  const body=L.join('\n'),sub='ДЗ: to be, Present Simple, Present Continuous — '+nm;
+  $('letter').value=body;
+  $('gm').href='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(EM)+'&su='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body);
+  $('mt').href='mailto:'+EM+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body);
+  const miss=[];
+  if(!(S.name||'').trim())miss.push('имя');
+  const te=TR.filter((_,k)=>!(S.t[k]||'').trim()).length;if(te)miss.push('переводов: '+te);
+  const fe=FX.filter((_,k)=>!(S.f[k]||'').trim()).length;if(fe)miss.push('исправлений: '+fe);
+  if(!(S.w||'').trim())miss.push('рассказ о себе');
+  if(c.left)miss.push('предложений в тренировке: '+c.left);
+  $('warn').textContent=miss.length?'Ещё не заполнено: '+miss.join(', ')+'. Отправить можно и так, но лучше доделать.':'Всё готово, можно отправлять!';
+  stats(c);
+}
+
+async function copyL(){
+  letter();
+  const ta=$('letter');let ok=false;
+  try{await navigator.clipboard.writeText(ta.value);ok=true}
+  catch(e){try{ta.closest('details').open=true;ta.focus();ta.select();ok=document.execCommand('copy')}catch(e2){}}
+  $('cpMsg').textContent=ok?'Письмо скопировано. Создай новое письмо на editorshasuka@gmail.com, вставь текст и отправь.'
+    :'Не получилось скопировать автоматически. Открой «Текст письма» ниже, выдели всё и скопируй вручную.';
+}
+
+let rsT;
+function resetAsk(b){
+  if(b.dataset.sure){
+    delete b.dataset.sure;b.textContent='Начать заново';
+    S=fresh();try{localStorage.removeItem(K)}catch(e){}
+    fillAll();show(0,true);return;
+  }
+  b.dataset.sure='1';b.textContent='Точно стереть все ответы? Нажми ещё раз';
+  clearTimeout(rsT);rsT=setTimeout(()=>{delete b.dataset.sure;b.textContent='Начать заново'},5000);
+}
+
+function fillAll(){
+  IT.forEach((_,i)=>{ANS[i].forEach((_,k)=>{const e=$(`g${i}_${k}`);e.value=S.a[e.id]||''});paint(i)});
+  for(let p=0;p<PARTS;p++){$('sum'+p).textContent='';if(range(p).some(i=>S.st[i]))summary(p,0)}
+  $('hwname').value=S.name||'';
+  TR.forEach((_,k)=>{$('t'+k).value=S.t[k]||''});
+  FX.forEach((_,k)=>{$('f'+k).value=S.f[k]||''});
+  $('hww').value=S.w||'';
+  upd();letter();
+}
+
+document.addEventListener('input',e=>{
+  const el=e.target;if(!el.id)return;
+  if(el.classList.contains('g')){S.a[el.id]=el.value;size(el);el.classList.remove('x');save();return}
+  if(el.id==='hwname')S.name=el.value;
+  else if(/^t\d+$/.test(el.id))S.t[+el.id.slice(1)]=el.value;
+  else if(/^f\d+$/.test(el.id))S.f[+el.id.slice(1)]=el.value;
+  else if(el.id==='hww')S.w=el.value;
+  else return;
+  save();letter();
+});
+document.addEventListener('keydown',e=>{
+  const el=e.target;
+  if(e.key!=='Enter'||!el.classList||!el.classList.contains('g'))return;
+  e.preventDefault();
+  const sec=el.closest('section'),all=[...sec.querySelectorAll('input.g:not(:disabled)')],n=all[all.indexOf(el)+1];
+  if(n)n.focus();else sec.querySelector('[data-chk]').click();
+});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.tab!==undefined)show(+b.dataset.tab,false);
+  else if(b.dataset.chk!==undefined)checkPart(+b.dataset.chk);
+  else if(b.dataset.next!==undefined)show(+b.dataset.next+1,true);
+  else if(b.dataset.rev!==undefined)reveal(+b.dataset.rev);
+  else if(b.id==='cp')copyL();
+  else if(b.id==='rs')resetAsk(b);
+});
+
+build();
+const start=d=>{
+  if(d&&d.st)S=Object.assign(fresh(),d);
+  else{try{const x=JSON.parse(localStorage.getItem(K)||'null');if(x&&x.st)S=Object.assign(fresh(),x)}catch(e){}}
+  fillAll();show(S.tab||0,false);
+};
+const H=window.claude&&window.claude.hot;
+if(H&&H.snapshot)H.snapshot(()=>S);
+if(H&&H.ready)H.ready(start);else start((H&&H.data)||{});
+}
+</script>
+</body>
+</html>
