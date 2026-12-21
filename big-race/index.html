@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Big Race: домашнее чтение</title>
+<meta name="claude:search" content="Homework reading page with one short A2 English story about a teenage girl's swimming race, made for a learner with dyslexia. The student learns six new words, reads the story one sentence at a time with a reading ruler, taps any word to hear it and see a translation, answers yes/no questions, puts events in order and finds long oo sounds, then reviews the words that were hard. Dyslexia-friendly fonts, spacing and colour-coded letters, with a swimming-pool progress picture.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Lexend:wght@400;600&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"OpenDyslexic";src:url(https://cdn.jsdelivr.net/npm/@fontsource/opendyslexic@5.3.1/files/opendyslexic-latin-400-normal.woff2) format("woff2"),url(https://cdn.jsdelivr.net/npm/@fontsource/opendyslexic@5.3.1/files/opendyslexic-latin-400-normal.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:"OpenDyslexic";src:url(https://cdn.jsdelivr.net/npm/@fontsource/opendyslexic@5.3.1/files/opendyslexic-latin-700-normal.woff2) format("woff2"),url(https://cdn.jsdelivr.net/npm/@fontsource/opendyslexic@5.3.1/files/opendyslexic-latin-700-normal.woff) format("woff");font-weight:700;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fbf3e1,#1b1510);--card:light-dark(#fffdf8,#271f18);--ink:light-dark(#2e2218,#f3e7d4);--soft:light-dark(#6e5a45,#bfa98f);--line:light-dark(#ead8b8,#433427);--water:light-dark(#3fb3cf,#1b6b7d);--water2:light-dark(#7dd3e6,#2a8597);--tile:light-dark(#d4eef4,#12303a);--rope:#e8434f;--cap:#ffd23f;--jam:light-dark(#0d6b7c,#6fd6e8);--onjam:light-dark(#fff,#062a31);--gold:#ffd23f;--gold2:light-dark(#0d6b7c,#6fd6e8);--v:light-dark(#cc2027,#ff8b85);--c:light-dark(#1b3aa8,#9db5ff);--m:light-dark(#7a35c4,#d4b0ff);--sil:light-dark(#aaa095,#6f665e);--ok:light-dark(#1b7745,#72dc9e);--okbg:light-dark(#dff3e6,#14301f);--hl:light-dark(#ffe7a0,#5a4612);--fen:"OpenDyslexic",sans-serif;--fs:30px;--ls:.05em}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+[data-bg=blue]{--bg:light-dark(#e5eef8,#101b25)}[data-bg=mint]{--bg:light-dark(#e2f1e5,#112117)}[data-bg=peach]{--bg:light-dark(#fde4d4,#2a1912)}[data-bg=white]{--bg:light-dark(#ffffff,#141414);--card:light-dark(#fbfaf8,#1f1f1f)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0 0 10px}
+.en{font-family:var(--fen);letter-spacing:var(--ls);word-spacing:.3em}
+.w i{font-style:normal;border-radius:6px;transition:background .2s}.w .v{color:var(--v)}.w .c{color:var(--c)}.w .s{color:var(--sil)}.w.tw{color:var(--m)}.w.tu{color:var(--sil);text-decoration:underline dotted 2px;text-underline-offset:.25em}
+.nocol .w .v,.nocol .w .c,.nocol .w .s{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{min-height:48px;padding:10px 20px;border-radius:14px;border:2px solid var(--line);background:var(--card);font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;color:inherit}
+.btn:hover{border-color:var(--gold2)}.btn.main{background:var(--jam);border-color:var(--jam);color:var(--onjam)}.btn:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--jam);outline-offset:3px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+header .in{max-width:1000px;margin:0 auto;padding:8px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.brand{background:none;border:0;padding:6px 0;font-weight:800;font-size:22px;display:flex;align-items:baseline;gap:8px}
+.brand span{font-size:15px;font-weight:700;color:var(--soft)}
+.cnt{display:flex;align-items:center;gap:6px;font-weight:800;color:var(--soft)}
+.nav{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.btn.sm{min-height:44px;padding:6px 14px;font-size:16px}
+</style>
+<header><div class="in">
+<button class="brand" data-go="map">The Big Race <span>домашнее чтение</span></button>
+<span class="cnt" id="cnt"></span>
+<nav class="nav"><button class="btn sm" data-open="ovKey">Звуки</button><button class="btn sm" data-open="ovSet">Aa&nbsp;Настройки</button></nav>
+</div></header>
+
+<style>
+.hero{background:var(--tile);padding:28px 0 32px}
+.hg{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:center}
+.hpic svg{width:100%;max-width:460px;height:auto;display:block;margin:0 auto}
+.hero h1{font-size:clamp(40px,6vw,56px)}
+.lead{font-size:20px;max-width:30em}
+.row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+.row.l{justify-content:flex-start}
+.btn.big{min-height:60px;font-size:20px;padding:12px 26px}
+@media(max-width:700px){.hg{grid-template-columns:1fr}}
+.steps{list-style:none;padding:0;margin:24px 0;display:grid;gap:10px}
+.st{width:100%;display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:14px;align-items:center;text-align:start;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 16px;min-height:64px}
+.st:hover{border-color:var(--gold2)}
+.sn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--bg);font-weight:800;font-size:20px}
+.st.ok .sn{background:var(--cap);color:#3a2a00}
+.stt b{display:block;font-size:19px}.stt span{color:var(--soft);font-size:16px}
+.sm{color:var(--soft);font-size:15px;white-space:nowrap}
+.card{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:24px;margin:16px 0}
+.sh{padding-top:20px}.sh h2{font-size:clamp(30px,5vw,42px)}
+.kick{color:var(--soft);margin:0 0 6px;font-weight:700}
+.ins{font-size:19px;max-width:36em;margin:0}
+.dots{display:flex;gap:8px;margin:14px 0 0;flex-wrap:wrap}.dots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--gold2)}.dots i.on{background:var(--gold2)}
+.emo{font-size:56px;line-height:1}
+.huge{font-size:calc(var(--fs)*2.2);line-height:1.35;text-align:center;margin:12px 0;overflow-wrap:anywhere}
+.huge .w i.on{background:var(--hl);box-shadow:0 0 0 4px var(--hl)}
+.huge.all .w{background:var(--hl);border-radius:10px}
+.pic0{text-align:center}.pic0 .emo{font-size:84px}
+.ru{font-size:26px;text-align:center;font-weight:800;margin:4px 0 0}
+.syl .dot{color:var(--soft);font-weight:400;margin:0 .15em}
+.syl .w{border-bottom:5px solid var(--cap);padding-bottom:2px}
+.msg{text-align:center;font-weight:700;font-size:19px;min-height:1.5em;margin:12px 0 0}.msg.ok{color:var(--ok)}
+.nope{animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.lg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:16px;color:var(--soft);margin:14px 0 0}
+.lg .w{font-family:var(--fen);font-size:20px}
+.rec{font-size:var(--fs);line-height:1.75;padding:16px 12px}
+.para{margin-bottom:.7em}
+.rl{display:flex;gap:12px;align-items:baseline;padding:4px 12px;border-radius:14px;transition:opacity .2s,background .2s}
+.ruler .rl{opacity:.3}.ruler .rl.cur{opacity:1;background:var(--hl)}
+.rt{font-size:1.45em;font-weight:700;margin-bottom:.4em}
+.lt{flex:1}
+.nw{white-space:nowrap}.tok{background:none;border:0;padding:0 2px;border-radius:8px;letter-spacing:inherit}
+.tok:hover{background:var(--hl)}
+.tok.found{background:var(--hl);box-shadow:0 0 0 3px var(--gold2)}
+.bar{position:sticky;bottom:0;background:var(--bg);padding:12px 0;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;border-top:2px solid var(--line);z-index:3}
+.tg{display:inline-flex;align-items:center;gap:8px;font-weight:700;min-height:48px;cursor:pointer}.tg input{width:22px;height:22px;accent-color:var(--jam)}
+.hbar{position:sticky;top:var(--hh,62px);z-index:3;background:var(--bg);display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:12px 0;border-bottom:2px solid var(--line);margin-top:12px}
+.hs{font-size:24px;font-weight:800}
+.hf{display:flex;gap:8px;flex-wrap:wrap;flex:1}
+.fe{width:80px;height:44px;border:2px dashed var(--line);border-radius:12px}
+.fw{display:inline-flex;align-items:center;height:44px;padding:0 10px;border-radius:12px;background:var(--hl);font-size:22px}
+.sent{font-size:calc(var(--fs)*1.2);text-align:center;line-height:1.6;margin:8px 0}
+.ref{font-size:var(--fs);text-align:center;background:var(--hl);border-radius:14px;padding:8px 12px;margin:8px auto;max-width:max-content}
+.btn.yes,.btn.no{min-width:140px;min-height:64px;font-size:22px}
+.slots{padding:0;margin:20px 0;list-style:none;counter-reset:s;display:grid;gap:8px}
+.slots li{counter-increment:s;display:flex;align-items:center;gap:12px;min-height:58px;border:2px dashed var(--line);border-radius:16px;padding:6px 14px;font-size:calc(var(--fs)*.85)}
+.slots li::before{content:counter(s);font:800 22px Nunito,sans-serif;color:var(--gold2);min-width:1em}
+.slots li.in{border-style:solid;background:var(--okbg)}
+.pool{display:grid;gap:10px}
+.oc{display:flex;gap:8px;align-items:stretch}
+.ocb{flex:1;text-align:start;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 16px;font-size:calc(var(--fs)*.9);min-height:60px;letter-spacing:var(--ls)}
+.ocb:hover{border-color:var(--gold2)}
+.btn.sq{padding:0;width:52px;min-width:52px}
+.hintline{outline:3px dashed var(--gold2);outline-offset:2px}
+.kw{display:inline-flex;align-items:center;gap:10px;background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:6px 14px;min-height:48px}
+.kw .en{font-size:var(--fs)}
+.ex{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.exw{display:flex;flex-direction:column;align-items:center;gap:4px;background:var(--bg);border:2px solid var(--line);border-radius:18px;padding:10px 16px;min-width:110px}
+.exw .en{font-size:var(--fs)}
+.ex.sm .exw{flex-direction:row;padding:6px 12px;min-width:0}.ex.sm .en{font-size:calc(var(--fs)*.8)}
+.fin1{text-align:center}.fin1 svg{max-width:340px;width:100%;height:auto}
+.tip{position:absolute;z-index:8;background:var(--ink);color:var(--bg);border-radius:12px;padding:6px 12px;font-weight:700;font-size:18px;max-width:280px;pointer-events:none;box-shadow:0 6px 18px rgb(0 0 0/.2)}
+.tip[hidden]{display:none}
+</style>
+<main id="stage" aria-live="polite"><div class="wrap"><p class="lead" style="padding:40px 0">Загружаю урок…</p></div></main>
+<div class="tip" id="tip" hidden></div>
+
+<style>
+.ov{position:fixed;inset:0;background:rgb(0 0 0/.4);display:grid;place-items:center;z-index:20;padding:16px}
+.ov[hidden]{display:none}
+.panel{background:var(--card);border-radius:24px;max-width:680px;width:100%;max-height:90vh;overflow:auto;padding:20px 24px 28px;border:2px solid var(--line)}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:-20px;background:var(--card);padding:8px 0;z-index:1}
+.panel h3{font-size:19px;margin:22px 0 10px}
+.fl{display:grid;gap:8px}
+.fl label{display:flex;align-items:center;gap:12px;border:2px solid var(--line);border-radius:14px;padding:8px 14px;cursor:pointer;min-height:52px}
+.fl label:has(input:checked){border-color:var(--jam);background:var(--bg)}
+.fl input{width:20px;height:20px;accent-color:var(--jam)}
+.fl .fs{margin-left:auto;font-size:24px;letter-spacing:.06em}
+.note{color:var(--soft);font-size:16px;margin:8px 0}
+.st-ok{color:var(--ok);font-weight:700}
+.up{position:relative;margin-top:6px}.up input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.seg{display:flex;gap:8px;flex-wrap:wrap}.seg .btn[aria-pressed=true]{border-color:var(--jam);background:var(--bg)}
+.sw{display:flex;gap:10px;flex-wrap:wrap}.sw button{width:56px;height:56px;border-radius:50%;border:3px solid var(--line)}.sw button[aria-pressed=true]{border-color:var(--jam);box-shadow:0 0 0 3px var(--card),0 0 0 6px var(--jam)}
+input[type=range]{width:min(100%,320px);accent-color:var(--jam);height:32px}
+.sample{font-size:var(--fs);background:var(--bg);border-radius:14px;padding:12px 16px;margin-top:16px}
+.kr{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;align-items:center;border-top:2px solid var(--line);padding:14px 0}
+.kp{font-size:calc(var(--fs)*1.2);text-align:center;line-height:1.3}
+.kr .ex{justify-content:flex-start;margin-top:8px}
+@media(max-width:520px){.kr{grid-template-columns:1fr}.kp{text-align:start}}
+</style>
+<div class="ov" id="ovKey" hidden><div class="panel" role="dialog" aria-modal="true" aria-labelledby="keyH">
+<div class="ph"><h2 id="keyH">Ключ звуков</h2><button class="btn sq" data-close aria-label="Закрыть">✕</button></div>
+<p class="note">Звуки этого урока. Нажми на слово, чтобы послушать. Обозначения те же, что в учебнике «Читаю по-английски».</p>
+<div id="keyList"></div>
+<div class="lg" id="keyLg"></div>
+</div></div>
+
+<div class="ov" id="ovSet" hidden><div class="panel" role="dialog" aria-modal="true" aria-labelledby="setH">
+<div class="ph"><h2 id="setH">Настройки</h2><button class="btn sq" data-close aria-label="Закрыть">✕</button></div>
+<h3>Шрифт английского текста</h3>
+<div class="fl" id="fl"></div>
+<p class="note" id="dysSt"></p>
+<label class="btn up">Загрузить файл шрифта Dyslexie<input type="file" id="fup" accept=".ttf,.otf,.woff,.woff2"></label>
+<p class="note">Dyslexie можно скачать на <a href="https://dyslexiefont.com/en/" target="_blank" rel="noopener">dyslexiefont.com</a> и установить на компьютер: страница найдёт его сама (в Chrome и Edge). Если не находит, загрузите сюда файл .ttf или .otf. Он останется только в этом браузере.</p>
+<h3>Размер текста</h3>
+<input type="range" id="fsz" min="20" max="44" step="2" aria-label="Размер текста"> <b id="fszv"></b>
+<h3>Расстояние между буквами</h3>
+<div class="seg" id="spc"><button class="btn sm" data-sp="0">Обычное</button><button class="btn sm" data-sp="1">Шире</button><button class="btn sm" data-sp="2">Ещё шире</button></div>
+<h3>Фон</h3>
+<div class="sw" id="bgs"></div>
+<h3>Подсказки</h3>
+<label class="tg"><input type="checkbox" id="col"> Цветные буквы</label>
+<p class="sample en" id="smp"></p>
+<div class="row l"><button class="btn" id="vt">Проверить голос</button></div>
+</div></div>
+
+<script id="lesson" type="application/json">
+{
+"title":"The Big Race",
+"text":[
+ ["Kate is fourteen, and she loves swimming.","Every Monday and Friday, she goes to the pool after school.","Her coach is Mr Green.","He is kind, but he is strict too."],
+ ["Last Sunday, Kate had a big race.","She woke up at six.","She was very nervous, and she did not want to eat.","“Eat a banana,” said her mum. “You need it!”"],
+ ["At the pool, there were a lot of people.","Kate put on her cap and her goggles.","She stood on the block and waited.","Then she heard the beep, and she jumped into the water."],
+ ["Kate swam very fast.","Her arms and legs were tired, but she did not stop.","At the end, she looked at the big clock.","She was second!"],
+ ["Mr Green smiled. “Well done, Kate! Soon you can win.”","Kate felt happy and proud.","That evening, she ate a big pizza with her family."]
+],
+"words":[["coach","🧑‍🏫","тренер"],["race","🏁","соревнование, заплыв"],["nervous","😬","волнуется, нервничает"],["goggles","🥽","очки для плавания"],["second","🥈","второй, вторая"],["proud","😊","гордый, гордая"]],
+"key":[
+ {"id":"ee","show":["ee","ea"],"snd":"[ee]","kw":"sea","words":["Green","need","beep"]},
+ {"id":"ay","show":["a_e","ai"],"snd":"[ay]","kw":"cake","words":["Kate","race","waited"]},
+ {"id":"igh","show":["i_e"],"snd":"[igh]","kw":"night","words":["smiled"]},
+ {"id":"oa","show":["oa","o_e"],"snd":"[oa]","kw":"boat","words":["coach","woke"]},
+ {"id":"oo","show":["oo"],"snd":"[oo]","kw":"pool","words":["pool","school","soon"]},
+ {"id":"sh","show":["sh","ch"],"snd":"[sh] [ch]","kw":"ship","words":["she","coach"]}
+],
+"yn":[["Kate goes to the pool every day.",false,"Every Monday and Friday, she goes to the pool after school."],["Mr Green is Kate's coach.",true,"Her coach is Mr Green."],["Kate was nervous before the race.",true,"She was very nervous, and she did not want to eat."],["Her mum said, “Eat an apple.”",false,"“Eat a banana,” said her mum. “You need it!”"],["Kate was first in the race.",false,"She was second!"],["In the evening, Kate ate a pizza.",true,"That evening, she ate a big pizza with her family."]],
+"order":["Kate woke up at six.","She put on her cap and her goggles.","She jumped into the water.","She looked at the big clock.","She ate a pizza with her family."],
+"hunt":{"snd":"[oo]","kw":"pool","find":["pool","school","too","soon"],"short":["stood","looked"]},
+"tricky":["the","you","to","of","said","was","were","there","put","want","water","into","very","every","done","loves","goes"],
+"tutor":["people","nervous","pizza","fourteen","heard","tired","mr","monday"],
+"syl":{"goggles":["gog","gles"],"nervous":["ner","vous"],"second":["sec","ond"],"banana":["ba","na","na"],"evening":["eve","ning"],"family":["fam","i","ly"],"swimming":["swim","ming"],"waited":["wait","ed"],"happy":["hap","py"]},
+"pic":{"coach":"🧑‍🏫","race":"🏁","nervous":"😬","goggles":"🥽","second":"🥈","proud":"😊"},
+"ru":{"kate":"Кейт (имя)","fourteen":"четырнадцать","loves":"любит","swimming":"плавание","every":"каждый","monday":"понедельник","friday":"пятница","goes":"ходит","pool":"бассейн","after":"после","school":"школа","coach":"тренер","mr":"мистер","green":"Грин (фамилия)","kind":"добрый","strict":"строгий","too":"тоже, также","last":"прошлый","sunday":"воскресенье","had":"было, имела","big":"большой","race":"соревнование, заплыв","woke":"проснулась (wake up)","up":"вверх","six":"шесть","very":"очень","nervous":"волновалась","want":"хотеть","eat":"есть, кушать","banana":"банан","said":"сказала (say)","mum":"мама","need":"нужно","there":"там","lot":"a lot of = много","people":"люди","put":"надела (put on)","cap":"шапочка","goggles":"очки для плавания","stood":"стояла (stand)","block":"стартовая тумба","waited":"ждала","then":"потом","heard":"услышала (hear)","beep":"сигнал «бип»","jumped":"прыгнула","into":"в","water":"вода","swam":"плыла (swim)","fast":"быстро","arms":"руки","legs":"ноги","tired":"уставшие","stop":"остановиться","end":"конец","looked":"посмотрела","clock":"часы","second":"второй, вторая","smiled":"улыбнулся","well":"хорошо","done":"Well done! = Молодец!","soon":"скоро","can":"можешь, можно","win":"победить","felt":"чувствовала (feel)","happy":"счастливая","proud":"гордая","evening":"вечер","ate":"съела (eat)","pizza":"пицца","family":"семья","with":"с","her":"её, ей","she":"она","he":"он","was":"была","were":"были","did":"did not = не (в прошлом)","not":"не","at":"в, на","on":"на","and":"и","but":"но","is":"есть (to be)","in":"в","first":"первый","apple":"яблоко","day":"день","before":"перед","that":"тот, та"}
+}
+</script>
+<script src="../voice.js"></script>
+<script>
+{
+const L=JSON.parse(document.getElementById('lesson').textContent);
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const SK='big-race-v1';
+let S={done:{},tap:[],again:[],set:{font:'auto',size:30,sp:1,bg:'cream',col:true}};
+try{const r=JSON.parse(localStorage.getItem(SK)||'null');if(r){for(const k of Object.keys(S))if(k!=='set'&&r[k]!==undefined)S[k]=r[k];Object.assign(S.set,r.set||{})}}catch(e){}
+const save=()=>{try{localStorage.setItem(SK,JSON.stringify(S))}catch(e){}};
+const say=t=>{try{if(window.VOICE)window.VOICE.speak(String(t).replace(/:\s*$/,''))}catch(e){}};
+const stopVoice=()=>{try{if(window.VOICE)window.VOICE.stop()}catch(e){}};
+const SPK='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+
+/* ---------- letters and sounds ---------- */
+const TRICKY=new Set(L.tricky),TUTOR=new Set(L.tutor);
+const GR=['tch','dge','igh','ch','sh','th','ck','ng','wh','ph','qu','ee','ea','ai','ay','oa','oe','ow','oo','ou','oi','oy','ar','or','er','ir','ur','ll','ss','ff','tt','gg','dd','zz','pp','nn','mm'];
+const VW=new Set(['igh','ee','ea','ai','ay','oa','oe','ow','oo','ou','oi','oy','ar','or','er','ir','ur','a','e','i','o','u']);
+function seg(w){
+  const s=w.toLowerCase(),out=[];
+  const m=/^(.*[^aeiou]|)([aeiou])([bcdfgklmnprstvz])e(s|d)?$/.exec(s);
+  const mv=m&&s.length>=3?m[1].length:-1,me=mv>=0?mv+2:-1;
+  let fe=-1;
+  if(me<0&&s.length>3&&/[aeiou].*[^e]e$/.test(s))fe=s.length-1;
+  if(me<0&&/[^aeiou]les?$/.test(s))fe=s.lastIndexOf('e');
+  let i=0;
+  while(i<s.length){
+    let g=null;
+    if(i!==mv&&i!==me)for(const x of GR){if(s.startsWith(x,i)){g=x;break}}
+    if(!g)g=s[i];
+    let k=VW.has(g)?'v':'c';
+    if(g==='y'&&i>0)k='v';
+    if(i===me||i===fe)k='s';
+    out.push({t:w.substr(i,g.length),k});
+    i+=g.length;
+  }
+  return out;
+}
+function paint(w){
+  const ap=/'s$/.exec(w);if(ap)return paint(w.slice(0,-2)).replace(/<\/span>$/,`<i class="c">'s</i></span>`);
+  const lw=w.toLowerCase();
+  if(TRICKY.has(lw))return `<span class="w tw">${esc(w)}</span>`;
+  if(TUTOR.has(lw))return `<span class="w tu">${esc(w)}</span>`;
+  return `<span class="w">${seg(w).map(g=>`<i class="${g.k}">${esc(g.t)}</i>`).join('')}</span>`;
+}
+function paintSyl(w){const p=L.syl[w.toLowerCase()];return p?`<span class="syl">${p.map(paint).join('<b class="dot">·</b>')}</span>`:paint(w)}
+function pat(p){
+  if(p.includes('_')){const [a,b]=p.split('_');return `<span class="w"><i class="v">${esc(a)}</i><i class="gap">_</i><i class="s">${esc(b)}</i></span>`}
+  return `<span class="w"><i class="${VW.has(p)||p==='y'?'v':'c'}">${esc(p)}</i></span>`;
+}
+function pic(w){const p=L.pic[String(w).toLowerCase()];return p?`<span class="emo" aria-hidden="true">${p}</span>`:''}
+function line(t,tap=true){
+  return String(t).replace(/([A-Za-z']+)([.,!?:;”]*)|([^A-Za-z']+)/g,(m,w,p,o)=>w?`<span class="nw">${tap?`<button class="tok" data-w="${esc(w)}">${paint(w)}</button>`:paint(w)}${esc(p)}</span>`:`<span>${esc(o)}</span>`);
+}
+function legend(){return `<div class="lg"><span><span class="w"><i class="v">a</i><i class="v">ee</i></span> гласные</span><span><span class="w"><i class="c">b</i><i class="c">sh</i></span> согласные</span><span><span class="w"><i class="s">e</i></span> немая буква</span><span>${paint('said')} читаем целиком</span><span>${paint('people')} новое слово: нажми и послушай</span></div>`}
+function dots(d,t){return `<div class="dots" role="img" aria-label="Готово ${d} из ${t}">${Array.from({length:t},(_,i)=>`<i class="${i<d?'on':''}"></i>`).join('')}</div>`}
+
+/* ---------- pool picture: the swimmer moves one buoy per finished task ---------- */
+function poolPic(n,T){
+  const x0=58,x1=356,x=x0+(x1-x0)*n/T,y=118;
+  let s=`<svg viewBox="0 0 420 250" role="img" aria-label="Пройдено заданий: ${n} из ${T}">`;
+  s+='<rect x="6" y="14" width="408" height="222" rx="20" style="fill:var(--water)"/>';
+  s+='<path d="M30 52q20-8 40 0t40 0t40 0M220 200q20-8 40 0t40 0t40 0M150 168q16-6 32 0t32 0" fill="none" stroke-width="3" stroke-linecap="round" style="stroke:var(--water2)"/>';
+  for(const ry of[74,162])for(let cx=26;cx<=394;cx+=14)s+=`<circle cx="${cx}" cy="${ry}" r="5" fill="${((cx-26)/14)%2?'#fff':'#e8434f'}"/>`;
+  s+='<rect x="6" y="14" width="18" height="222" rx="6" fill="#f4f1ea"/><rect x="396" y="14" width="18" height="222" rx="6" fill="#f4f1ea"/>';
+  for(let r=0;r<11;r++)s+=`<rect x="${r%2?405:396}" y="${16+r*20}" width="9" height="10" fill="#2e2218"/>`;
+  for(let i=1;i<=T;i++){const bx=x0+(x1-x0)*i/T;s+=`<circle cx="${bx}" cy="146" r="9" fill="${i<=n?'#ffd23f':'none'}" stroke="#ffd23f" stroke-width="3"/>`}
+  s+=`<g transform="translate(${x.toFixed(1)} ${y})"><ellipse cx="-40" cy="8" rx="26" ry="7" fill="#fff" opacity=".55"/><path d="M-30 4q14-16 32-6" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><ellipse cx="-8" cy="8" rx="30" ry="9" fill="#e9b08a" opacity=".9"/><circle cx="20" cy="0" r="15" style="fill:var(--cap)"/><rect x="18" y="-3" width="18" height="7" rx="3" fill="#2e2218"/><circle cx="31" cy="0" r="4.5" fill="#6fd6e8"/></g>`;
+  return s+'</svg>';
+}
+
+/* ---------- steps ---------- */
+const STEPS=[
+ {id:'s1',t:'Новые слова',m:2,d:'Шесть слов из рассказа: прочитай, потом проверь',p:'Теперь эти слова встретятся тебе в тексте, и ты их уже знаешь.',run:runWords},
+ {id:'s2',t:'Читаем рассказ',m:5,d:'По одному предложению, вслух',p:'Ты прочитала весь рассказ на английском!',run:runText},
+ {id:'s3',t:'Да или нет?',m:3,d:'Проверь, что всё понятно',p:'Ты не просто читаешь, а понимаешь прочитанное.',run:runYN},
+ {id:'s4',t:'По порядку',m:2,d:'Собери события рассказа',p:'История собрана от начала до конца.',run:runOrder},
+ {id:'s5',t:'Звук [oo]',m:2,d:'Найди в тексте слова с длинным [oo], как в pool',p:'Ты слышишь разницу между длинным и коротким oo. Это сложно, и у тебя получилось.',run:runHunt}
+];
+let view='map',timer=null,keyH=null;
+const doneN=()=>STEPS.filter(s=>S.done[s.id]).length;
+function go(v){clearInterval(timer);timer=null;keyH=null;hideTip();stopVoice();view=v;render();window.scrollTo(0,0)}
+function counter(){$('#cnt').innerHTML=`<span>${doneN()} / ${STEPS.length}</span>`}
+function render(){
+  counter();
+  const el=$('#stage');
+  if(view==='fin')return finView(el);
+  const s=STEPS.find(x=>x.id===view);
+  if(!s){view='map';return mapView(el)}
+  s.run(el,s);
+}
+function head(s,ins){const i=STEPS.indexOf(s);return `<div class="sh"><p class="kick">Задание ${i+1} из ${STEPS.length} · около ${s.m} мин</p><h2>${s.t}</h2><p class="ins">${ins}</p></div>`}
+function done(s,el){
+  S.done[s.id]=1;save();counter();
+  const i=STEPS.indexOf(s),nx=STEPS.slice(i+1).find(x=>!S.done[x.id])||STEPS.find(x=>!S.done[x.id]);
+  el.innerHTML=`<div class="wrap"><div class="card fin1">${poolPic(doneN(),STEPS.length)}<h2>Ещё один буёк позади!</h2><p class="lead" style="margin:0 auto">${s.p}</p><div class="row">${nx?`<button class="btn main big" data-go="${nx.id}">Дальше: ${nx.t}</button>`:`<button class="btn main big" data-go="fin">Финиш!</button>`}<button class="btn" data-go="map">Все задания</button></div></div></div>`;
+  window.scrollTo(0,0);
+}
+
+function mapView(el){
+  const n=doneN(),next=STEPS.find(s=>!S.done[s.id]);
+  el.innerHTML=`<section class="hero"><div class="wrap hg"><div class="hpic">${poolPic(n,STEPS.length)}</div><div class="htx"><h1 class="en">The Big Race</h1><p class="lead">Домашнее чтение, уровень A2. Короткий рассказ про девочку, которая плавает, и пять маленьких заданий. Всего около 15 минут.</p><div class="row l">${next?`<button class="btn main big" data-go="${next.id}">${n?'Продолжить':'Начать'}: ${next.t}</button>`:`<button class="btn main big" data-go="fin">Финиш!</button>`}</div></div></div></section>
+<div class="wrap">
+<ol class="steps">${STEPS.map((s,i)=>`<li><button class="st${S.done[s.id]?' ok':''}" data-go="${s.id}"><span class="sn">${S.done[s.id]?'✓':i+1}</span><span class="stt"><b>${s.t}</b><span>${s.d}</span></span><span class="sm">${s.m} мин</span></button></li>`).join('')}</ol>
+<div class="card"><h3>Как читать, чтобы было легче</h3><ul>
+<li>Читай вслух и не торопись. Если устала, сделай перерыв: всё сохранится.</li>
+<li>Любое слово в тексте можно нажать: ты услышишь его и увидишь перевод.</li>
+<li>Забыла, как читаются буквы? Кнопка «Звуки» наверху всегда подскажет.</li>
+<li>Шрифт, размер букв и цвет фона меняются в «Настройках».</li>
+</ul></div>
+<div class="row l" style="margin-bottom:40px"><button class="btn sm" id="rst">Начать заново</button></div>
+</div>`;
+  el.querySelector('#rst').onclick=()=>{S={done:{},tap:[],again:[],set:S.set};save();go('map')};
+}
+
+/* task 1: new words */
+function soundOut(box,w,btn){
+  const gs=[...box.querySelectorAll('i')];
+  if(!gs.length){say(w);return}
+  btn.disabled=true;let i=0;clearInterval(timer);
+  timer=setInterval(()=>{
+    gs.forEach(g=>g.classList.remove('on'));
+    if(i<gs.length){gs[i].classList.add('on');i++}
+    else{clearInterval(timer);timer=null;btn.disabled=false;box.classList.add('all');say(w);setTimeout(()=>box.classList.remove('all'),1000)}
+  },700);
+}
+function runWords(el,s){
+  const q=L.words.map(x=>x[0]),again={},total=q.length;
+  const draw=()=>{
+    if(!q.length)return done(s,el);
+    const [w,e,ru]=L.words.find(x=>x[0]===q[0]),sy=L.syl[w];
+    el.innerHTML=`<div class="wrap">${head(s,'Прочитай слово вслух сама. Если трудно, раздели его на слоги или пройди по звукам. Потом нажми «Проверить»: услышишь слово и увидишь перевод.')}${dots(total-new Set(q).size,total)}<div class="card"><div class="pic0" hidden><span class="emo" aria-hidden="true">${e}</span><p class="ru">${esc(ru)}</p></div><div class="huge en" id="hw">${paint(w)}</div><div class="row">${sy?'<button class="btn" id="bs">По слогам</button>':''}<button class="btn" id="bz">По звукам</button></div><div class="row act"><button class="btn main big" id="chk">Проверить ${SPK}</button></div></div></div>`;
+    const hw=el.querySelector('#hw');let on=false;
+    if(sy)el.querySelector('#bs').onclick=()=>{on=!on;hw.innerHTML=on?paintSyl(w):paint(w)};
+    el.querySelector('#bz').onclick=e=>soundOut(hw,w,e.currentTarget);
+    el.querySelector('#chk').onclick=()=>{
+      el.querySelector('.pic0').hidden=false;say(w);
+      const a=el.querySelector('.act');
+      a.innerHTML=`<button class="btn main big" id="yes">Прочитала</button><button class="btn big" id="no">Ещё потренирую</button><button class="btn big" data-say="${esc(w)}">Ещё раз ${SPK}</button>`;
+      a.querySelector('#yes').onclick=()=>{q.shift();draw()};
+      a.querySelector('#no').onclick=()=>{if(!S.again.includes(w)){S.again.push(w);save()}const x=q.shift();if(!again[x]){again[x]=1;q.push(x)}draw()};
+    };
+  };
+  draw();
+}
+/* task 2: the story */
+function textHTML(cur){let i=0;return `<div class="rl rt" data-i="-1"><span class="lt">${line(L.title)}</span></div>`+L.text.map(p=>`<div class="para">${p.map(t=>{const k=i++;return `<div class="rl${k===cur?' cur':''}" data-i="${k}"><span class="lt">${line(t)}</span></div>`}).join('')}</div>`).join('')}
+const SENT=L.text.flat();
+function runText(el,s){
+  let cur=0,ruler=true;
+  el.innerHTML=`<div class="wrap">${head(s,'Читай вслух по одному предложению. Нажми на слово, если не получается его прочитать или непонятно, что оно значит. Можно послушать всё предложение, но сначала попробуй сама.')}${legend()}<div class="card rec en ruler" id="rec">${textHTML(0)}</div><div class="bar"><button class="btn" id="pv">Назад</button><button class="btn" id="ls">Послушать ${SPK}</button><button class="btn main" id="nx">Дальше</button><label class="tg"><input type="checkbox" id="ru" checked> Линейка</label></div></div>`;
+  const rec=el.querySelector('#rec'),nx=el.querySelector('#nx'),pv=el.querySelector('#pv'),last=SENT.length-1;
+  const upd=sc=>{
+    rec.querySelectorAll('.rl').forEach(r=>r.classList.toggle('cur',+r.dataset.i===cur));
+    nx.textContent=cur===last?'Я дочитала':'Дальше';pv.disabled=cur===0;
+    if(sc&&ruler){const r=rec.querySelector('.rl.cur');if(r)r.scrollIntoView({block:'center',behavior:'smooth'})}
+  };
+  nx.onclick=()=>{if(cur===last)return done(s,el);cur++;upd(true)};
+  pv.onclick=()=>{if(cur>0){cur--;upd(true)}};
+  el.querySelector('#ls').onclick=()=>say(SENT[cur]);
+  el.querySelector('#ru').onchange=e=>{ruler=e.target.checked;rec.classList.toggle('ruler',ruler)};
+  rec.addEventListener('click',e=>{const r=e.target.closest('.rl');if(r&&+r.dataset.i>=0){cur=+r.dataset.i;upd(false)}});
+  keyH=e=>{if(e.key==='ArrowDown'){e.preventDefault();if(cur<last){cur++;upd(true)}}else if(e.key==='ArrowUp'){e.preventDefault();if(cur>0){cur--;upd(true)}}};
+  upd(false);
+}
+/* task 3: yes or no */
+function runYN(el,s){
+  let i=0;
+  const draw=()=>{
+    if(i>=L.yn.length)return done(s,el);
+    const [t,a,ref]=L.yn[i];
+    el.innerHTML=`<div class="wrap">${head(s,'Прочитай предложение. Так было в рассказе? Нажми «Да» или «Нет».')}${dots(i,L.yn.length)}<div class="card"><p class="sent en">${line(t)}</p><div class="row"><button class="btn" data-say="${esc(t)}">Послушать ${SPK}</button></div><div class="row act"><button class="btn yes" data-a="1">Да</button><button class="btn no" data-a="0">Нет</button></div><div id="fb"></div></div></div>`;
+    el.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{
+      const right=(b.dataset.a==='1')===a;
+      el.querySelector('.act').remove();
+      const fb=el.querySelector('#fb');
+      fb.innerHTML=`<p class="msg${right?' ok':''}">${right?'Верно!':'Давай проверим.'} В рассказе написано:</p><p class="ref en">${line(ref)}</p><div class="row"><button class="btn main big" id="nx">Дальше</button></div>`;
+      const nx=fb.querySelector('#nx');nx.onclick=()=>{i++;draw()};nx.focus();
+    });
+  };
+  draw();
+}
+/* task 4: order */
+function runOrder(el,s){
+  const O=L.order;let k=0,cards=shuf(O.map((_,i)=>i));
+  if(cards.every((c,i)=>c===i))cards.reverse();
+  const draw=()=>{
+    const left=cards.filter(c=>c>=k);
+    el.innerHTML=`<div class="wrap">${head(s,'Что было сначала? Нажимай на предложения по порядку: первое, второе, третье…')}<ol class="slots en">${O.map((t,i)=>`<li class="${i<k?'in':''}">${i<k?line(t):''}</li>`).join('')}</ol><p class="msg" id="msg">${k===O.length?'История собрана!':''}</p><div class="pool">${left.map(c=>`<div class="oc"><button class="ocb en" data-c="${c}">${line(O[c],false)}</button><button class="btn sq" data-say="${esc(O[c])}" aria-label="Послушать">${SPK}</button></div>`).join('')}</div>${k===O.length?'<div class="row"><button class="btn main big" id="fn">Готово</button></div>':''}<div style="height:40px"></div></div>`;
+    if(k===O.length){el.querySelector('#msg').className='msg ok';el.querySelector('#fn').onclick=()=>done(s,el);return}
+    el.querySelectorAll('.ocb').forEach(b=>b.onclick=()=>{
+      if(+b.dataset.c===k){say(O[k]);k++;draw()}
+      else{b.classList.remove('nope');void b.offsetWidth;b.classList.add('nope');const m=el.querySelector('#msg');m.textContent='Давай проверим: что было раньше? Прочитай предложения вслух ещё раз.';m.className='msg'}
+    });
+  };
+  draw();
+}
+/* task 5: long oo hunt */
+function runHunt(el,s){
+  const H=L.hunt,found=new Set(),norm=w=>w.toLowerCase();
+  el.innerHTML=`<div class="wrap">${head(s,`Найди в рассказе ${H.find.length} слова, где <b class="en">oo</b> звучит долго, как в <b class="en">pool</b>. Нажимай на слова, ты их услышишь.`)}<div class="hbar"><span class="hs en">${pat('oo')}</span><span class="hf" id="hf"></span><button class="btn sm" id="hh">Подсказка</button><p class="msg" id="msg" style="flex-basis:100%;margin:0;text-align:start"></p></div><div class="card rec en hunt" id="rec">${textHTML(-1)}</div></div>`;
+  const rec=el.querySelector('#rec'),hf=el.querySelector('#hf'),msg=el.querySelector('#msg');
+  const upd=()=>{hf.innerHTML=H.find.map(w=>found.has(w)?`<span class="fw en">${paint(w)}</span>`:'<span class="fe"></span>').join('')};
+  upd();
+  rec.onclick=e=>{
+    const t=e.target.closest('[data-w]');if(!t)return;
+    const w=norm(t.dataset.w);say(t.dataset.w);
+    if(H.find.includes(w)){
+      if(found.has(w))return;
+      found.add(w);rec.querySelectorAll('[data-w]').forEach(x=>{if(norm(x.dataset.w)===w)x.classList.add('found')});upd();
+      if(found.size===H.find.length){
+        msg.textContent=`Все ${H.find.length} нашла!`;msg.className='msg ok';
+        el.querySelector('#hh').outerHTML='<button class="btn main" id="hn">Готово</button>';
+        el.querySelector('#hn').onclick=()=>done(s,el);
+      }else{msg.textContent='Есть! Ищем дальше.';msg.className='msg ok'}
+    }else{
+      t.classList.remove('nope');void t.offsetWidth;t.classList.add('nope');
+      msg.textContent=H.short.includes(w)?`Хорошо, что заметила oo! Но в «${t.dataset.w}» oo звучит коротко, как в book. Ищи длинное, как в pool.`:`В слове «${t.dataset.w}» нет oo. Ищи буквы oo.`;msg.className='msg';
+    }
+  };
+  el.querySelector('#hh').onclick=()=>{
+    rec.querySelectorAll('.rl').forEach(r=>{const has=[...r.querySelectorAll('[data-w]')].some(x=>{const w=norm(x.dataset.w);return H.find.includes(w)&&!found.has(w)});r.classList.toggle('hintline',has)});
+    setTimeout(()=>rec.querySelectorAll('.hintline').forEach(r=>r.classList.remove('hintline')),4000);
+  };
+}
+
+/* ---------- finish ---------- */
+function finView(el){
+  const n=doneN(),T=STEPS.length,rev=[...new Set([...S.again,...S.tap])];
+  el.innerHTML=`<section class="hero"><div class="wrap hg"><div class="hpic">${poolPic(n,T)}</div><div class="htx"><h1>${n===T?'Финиш!':`Сделано ${n} из ${T}`}</h1><p class="lead">${n===T?'Ты прочитала рассказ на английском и сделала все задания. Отличный заплыв!':'Остальные задания можно доделать потом, всё сохранится.'}</p></div></div></section>
+<div class="wrap">${rev.length?`<div class="card"><h3>Слова, которые стоит повторить</h3><p>Прочитай каждое ещё раз, потом нажми и проверь себя.</p><div class="ex sm">${rev.map(w=>`<button class="exw tok" data-w="${esc(w)}"><span class="en">${paint(w)}</span></button>`).join('')}</div></div>`:''}
+<div class="row l" style="margin-bottom:40px"><button class="btn" data-go="map">Все задания</button><button class="btn" id="rst">Пройти заново</button></div></div>`;
+  el.querySelector('#rst').onclick=()=>{S={done:{},tap:[],again:[],set:S.set};save();go('map')};
+}
+
+/* ---------- word bubble: hear the word and see the translation ---------- */
+const tip=$('#tip');let tipT=null;
+function hideTip(){tip.hidden=true;clearTimeout(tipT)}
+function showTip(btn){
+  const w=btn.dataset.w.toLowerCase().replace(/'s$/,''),ru=L.ru[w];
+  if(!ru){hideTip();return}
+  tip.textContent=btn.dataset.w+' — '+ru;tip.hidden=false;
+  const r=btn.getBoundingClientRect(),tw=tip.offsetWidth;
+  tip.style.left=Math.max(8,Math.min(window.scrollX+r.left,window.scrollX+document.documentElement.clientWidth-tw-8))+'px';
+  tip.style.top=(window.scrollY+r.bottom+8)+'px';
+  clearTimeout(tipT);tipT=setTimeout(hideTip,3500);
+}
+function heard(btn){
+  const w=btn.dataset.w.toLowerCase();
+  if(!S.tap.includes(w)){S.tap.push(w);save()}
+}
+
+/* ---------- settings and fonts ---------- */
+let dysName=null,dysUser=false;
+function hasFont(f){
+  try{const c=document.createElement('canvas').getContext('2d'),t='abcdefghijklmnopqrstuvwxyz bdpq 0123456789';
+    for(const b of['monospace','serif']){c.font=`40px ${b}`;const w0=c.measureText(t).width;c.font=`40px "${f}",${b}`;if(Math.abs(c.measureText(t).width-w0)>0.5)return true}
+  }catch(e){}
+  return false;
+}
+dysName=['Dyslexie','Dyslexie Regular','Dyslexie-Regular','DyslexieRegular','Dyslexie Font'].find(hasFont)||null;
+const FONTS=[['auto','Автоматически','var(--fen)'],['dys','Dyslexie',''],['od','OpenDyslexic','"OpenDyslexic",sans-serif'],['lex','Lexend, как в учебнике','"Lexend",sans-serif'],['atk','Atkinson Hyperlegible','"Atkinson Hyperlegible",sans-serif'],['ver','Verdana','Verdana,"DejaVu Sans",sans-serif']];
+const dysStack=()=>`${dysUser?'"DyslexieUser",':''}${dysName?`"${dysName}",`:''}"OpenDyslexic",sans-serif`;
+const BGS=[['cream','#fbf3e1','Кремовый'],['blue','#e5eef8','Голубой'],['mint','#e2f1e5','Мятный'],['peach','#fde4d4','Персиковый'],['white','#ffffff','Белый']];
+function applySet(){
+  const st=S.set,r=document.documentElement;
+  let f=st.font;if(f==='auto')f=(dysName||dysUser)?'dys':'od';
+  const stk=f==='dys'?dysStack():(FONTS.find(x=>x[0]===f)||FONTS[2])[2];
+  r.style.setProperty('--fen',stk);r.style.setProperty('--fs',st.size+'px');r.style.setProperty('--ls',['0em','.05em','.1em'][st.sp]||'.05em');
+  r.dataset.bg=st.bg;document.body.classList.toggle('nocol',!st.col);
+  drawSet();
+}
+function drawSet(){
+  const st=S.set;
+  $('#fl').innerHTML=FONTS.map(([id,n,ff])=>`<label><input type="radio" name="fnt" value="${id}"${st.font===id?' checked':''}> <span>${n}</span><span class="fs" style="font-family:${esc(id==='dys'?dysStack():ff)}">b d p q</span></label>`).join('');
+  $('#dysSt').innerHTML=dysUser?'<span class="st-ok">Dyslexie загружен в этот браузер ✓</span>':dysName?'<span class="st-ok">Dyslexie найден на компьютере ✓</span>':'Dyslexie на этом компьютере не найден. Пока показан похожий бесплатный шрифт OpenDyslexic.';
+  $('#fsz').value=st.size;$('#fszv').textContent=st.size+' px';
+  document.querySelectorAll('#spc [data-sp]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.sp===st.sp));
+  $('#bgs').innerHTML=BGS.map(([id,c,n])=>`<button style="background:${c}" data-bg="${id}" aria-label="${n}" aria-pressed="${st.bg===id}"></button>`).join('');
+  $('#col').checked=st.col;
+  $('#smp').innerHTML=line('Heat a pan. Add a bit of butter.',false)+' <span>b d p q</span>';
+}
+$('#fl').addEventListener('change',e=>{if(e.target.name==='fnt'){S.set.font=e.target.value;save();applySet()}});
+$('#fsz').addEventListener('input',e=>{S.set.size=+e.target.value;save();applySet()});
+$('#spc').addEventListener('click',e=>{const b=e.target.closest('[data-sp]');if(b){S.set.sp=+b.dataset.sp;save();applySet()}});
+$('#bgs').addEventListener('click',e=>{const b=e.target.closest('[data-bg]');if(b){S.set.bg=b.dataset.bg;save();applySet()}});
+$('#col').addEventListener('change',e=>{S.set.col=e.target.checked;save();applySet()});
+$('#vt').onclick=()=>say('The Big Race');
+function idb(){return new Promise((res,rej)=>{try{const r=indexedDB.open('pancakes-font',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}})}
+async function fontSave(buf){try{const db=await idb();db.transaction('f','readwrite').objectStore('f').put(buf,'dys')}catch(e){}}
+async function fontLoad(){try{const db=await idb();return await new Promise(r=>{const q=db.transaction('f').objectStore('f').get('dys');q.onsuccess=()=>r(q.result||null);q.onerror=()=>r(null)})}catch(e){return null}}
+async function useBuf(buf){const ff=new FontFace('DyslexieUser',buf);await ff.load();document.fonts.add(ff);dysUser=true;applySet()}
+$('#fup').addEventListener('change',async e=>{
+  const f=e.target.files&&e.target.files[0];if(!f)return;
+  try{const buf=await f.arrayBuffer();await useBuf(buf);fontSave(buf);S.set.font='dys';save();applySet()}
+  catch(err){$('#dysSt').textContent='Этот файл не получилось открыть как шрифт. Нужен файл .ttf, .otf или .woff.'}
+  e.target.value='';
+});
+
+/* ---------- sound key panel ---------- */
+$('#keyList').innerHTML=L.key.map(k=>`<div class="kr"><div class="kp en">${k.show.map(pat).join('<br>')}</div><div><button class="kw" data-say="${esc(k.kw)}"><b>${k.snd}</b> как в <span class="en">${paint(k.kw)}</span>${SPK}</button><div class="ex sm">${k.words.map(w=>`<button class="exw" data-say="${esc(w)}"><span class="en">${paint(w)}</span></button>`).join('')}</div></div></div>`).join('');
+$('#keyLg').innerHTML=legend().replace(/^<div class="lg">|<\/div>$/g,'');
+
+/* ---------- overlays and global clicks ---------- */
+let lastFocus=null;
+function openOv(id){hideTip();lastFocus=document.activeElement;const o=document.getElementById(id);o.hidden=false;const b=o.querySelector('[data-close]');if(b)b.focus()}
+function closeOv(){document.querySelectorAll('.ov').forEach(o=>o.hidden=true);if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+document.addEventListener('click',e=>{
+  if(e.target.classList&&e.target.classList.contains('ov')){closeOv();return}
+  const g=e.target.closest('[data-go]');if(g){closeOv();go(g.dataset.go);return}
+  const o=e.target.closest('[data-open]');if(o){openOv(o.dataset.open);return}
+  if(e.target.closest('[data-close]')){closeOv();return}
+  const sy=e.target.closest('[data-say]');if(sy){say(sy.dataset.say);return}
+  const w=e.target.closest('[data-w]');
+  if(w){if(!w.closest('.hunt')){say(w.dataset.w);heard(w);showTip(w)}}else hideTip();
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){hideTip();if(document.querySelector('.ov:not([hidden])')){closeOv();return}}
+  if(keyH&&!document.querySelector('.ov:not([hidden])'))keyH(e);
+});
+
+/* ---------- start ---------- */
+const hdr=document.querySelector('header'),hro=new ResizeObserver(()=>document.documentElement.style.setProperty('--hh',hdr.offsetHeight+'px'));hro.observe(hdr);
+function start(d){
+  if(d&&d.v&&(d.v==='fin'||STEPS.some(s=>s.id===d.v)))view=d.v;
+  applySet();render();
+  fontLoad().then(b=>{if(b)useBuf(b).catch(()=>{})});
+}
+if(window.claude&&window.claude.hot&&window.claude.hot.snapshot)window.claude.hot.snapshot(()=>({v:view}));
+if(window.claude&&window.claude.hot&&window.claude.hot.ready)window.claude.hot.ready(start);else start((window.claude&&window.claude.hot&&window.claude.hot.data)||{});
+}
+</script>
+</body>
+</html>
