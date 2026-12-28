@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Пассив в четырёх временах</title>
+<meta name="claude:search" content="Интерактивный урок английской грамматики: Passive Voice в Present Simple, Present Continuous, Past Simple и Past Continuous. Сначала правило с живой схемой, затем 80 предложений в семи частях с проверкой, подсказками и озвучкой, в конце домашнее задание с отправкой учителю письмом. Похоже на рабочую тетрадь или онлайн-тест с пропусками.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c0d17);--ink:light-dark(#2a1020,#fbeaf2);--mute:light-dark(#6d5262,#c9a9b9);--card:light-dark(#fff,#2a1522);--line:light-dark(#ecd3df,#4d2a3d);--berry:light-dark(#a3124f,#7d0f3e);--acc:light-dark(#a3124f,#ff9cc3);--pale:light-dark(#fff0f6,#26121e);--ok:light-dark(#12703c,#6fdca2);--okbg:light-dark(#e3f6ea,#16362a);--bad:light-dark(#b3261e,#ff9a8f);--badbg:light-dark(#ffe9e5,#451d1b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Onest,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,48px);padding-inline:max(5vw,16px)}
+.wrap{max-width:980px;margin:0 auto}
+h1,h2,h3{line-height:1.12;margin:0;font-weight:800}
+h2{font-size:clamp(28px,4vw,38px)}h3{font-size:22px}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:12px;border:0;padding:0 18px}
+:focus-visible{outline:3px solid #2b8cff;outline-offset:2px}
+.note{font-size:15px;color:var(--mute)}
+.ps{background:#ffe27a}.pc{background:#ffc48f}.as{background:#bfe0ff}.ac{background:#cfc6ff}.act{background:#e4dfe2}
+.ps,.pc,.as,.ac,.act{color:#2a1020}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--berry);color:#fff}
+header h1{font-size:clamp(32px,5.4vw,50px)}
+header p{margin:10px 0 18px;max-width:38em}
+.pick{display:flex;flex-wrap:wrap;gap:8px 20px;margin-bottom:14px}
+.pick div{display:flex;gap:6px}
+.pick button{background:#ffffff26;color:#fff;font-weight:500;padding:0 14px}
+.pick button[aria-pressed=true]{background:#fff;color:#8a0f42}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cell{border-radius:18px;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:4px 12px;align-content:start}
+.cell b{font-size:18px;font-weight:800;line-height:1.2}
+.cell .en{font-size:clamp(18px,2.4vw,23px);line-height:1.45;font-weight:500;margin:4px 0}
+.cell .en i{font-style:normal;font-weight:800;border-bottom:3px solid #a3124f}
+.cell small{font-size:14px;line-height:1.4}
+.cell svg{width:84px;grid-column:2;grid-row:1/4;align-self:center}
+.cell>*:not(svg){grid-column:1}
+@media(max-width:620px){.cell{grid-template-columns:minmax(0,1fr);padding:12px}.cell svg{grid-column:1;grid-row:auto;width:64px;order:-1}}
+.bar{height:12px;background:#ffffff40;border-radius:99px;overflow:hidden;margin-top:20px}
+.bar i{display:block;height:100%;width:0;background:#ffe27a;transition:width .4s}
+.prog{font-size:15px;margin-top:6px}
+</style>
+<header class="band"><div class="wrap">
+  <h1>Пассив в четырёх временах</h1>
+  <p>Торт сам себя не печёт. Когда важно, что сделали, а не кто сделал, нужен пассив: <b>be + V3</b>. Меняй форму и число и смотри, что происходит с be.</p>
+  <div class="pick" id="pick">
+    <div><button data-f="0" aria-pressed="true">Да +</button><button data-f="1" aria-pressed="false">Нет −</button><button data-f="2" aria-pressed="false">Вопрос ?</button></div>
+    <div><button data-n="0" aria-pressed="true">один торт</button><button data-n="1" aria-pressed="false">много</button></div>
+  </div>
+  <div class="grid" id="grid" aria-live="polite"></div>
+  <div class="bar"><i id="barI"></i></div>
+  <div class="prog" id="prog" role="status"></div>
+</div></header>
+
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs button{background:var(--card);border:2px solid var(--line);font-weight:500;padding:0 14px}
+.tabs small{font-size:13px;color:var(--mute);margin-left:6px}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabs button[aria-selected=true] small{color:inherit}
+</style>
+<nav class="band" style="padding-bottom:0"><div class="wrap"><div class="tabs" id="tabs" role="tablist" aria-label="Части урока"></div></div></nav>
+
+<main class="band"><div class="wrap">
+<style>
+#rule h3{margin-top:24px}
+#rule>h2{margin:44px 0 14px}#rule>h2:first-child{margin-top:0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;padding:0;margin:0;list-style:none}
+.steps li{background:var(--pale);border-radius:16px;padding:16px}
+.steps b{display:block;font-size:19px;margin-bottom:4px}
+.forms{width:100%;border-collapse:collapse}
+.forms td,.forms th{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.forms span{border-radius:8px;padding:2px 8px;font-weight:700}
+.scroll{overflow-x:auto}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}
+.pair p{margin:0;padding:14px 16px;border-radius:14px}
+.pair small{display:block;font-size:14px;line-height:1.4;margin-top:4px}
+@media(max-width:560px){.pair{grid-template-columns:minmax(0,1fr)}.forms td,.forms th{padding:8px 5px;font-size:14px}.forms span{padding:1px 4px}}
+.traps{padding-left:1.2em;display:grid;gap:10px;margin:0}
+.traps s{color:var(--bad)}
+details{background:var(--pale);border-radius:16px;padding:2px 18px;margin-top:16px}
+summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:700}
+.v3{columns:3 150px;padding:0 0 14px;margin:0;list-style:none;font-size:16px}
+.pri{background:var(--berry);color:#fff;font-weight:700}
+.sec{background:var(--card);border:2px solid var(--line);font-weight:500}
+.acts{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:20px}
+</style>
+<section id="rule" hidden>
+  <h2>Как образовать</h2>
+  <ol class="steps">
+    <li><b>1. Найди, с чем это делают</b>They make <u>the cake</u>. Торт ставим на первое место: <b style="display:inline;font-size:inherit">The cake …</b></li>
+    <li><b>2. Поставь be в нужное время</b>Время показывает только be. Для Continuous после него добавь being.</li>
+    <li><b>3. Добавь третью форму (V3)</b>made, written, cleaned. Она одинаковая во всех временах и лицах.</li>
+  </ol>
+  <div class="scroll" style="margin-top:18px"><table class="forms">
+    <tr><th>Время</th><th>Формула</th><th>Отрицание</th><th>Вопрос</th></tr>
+    <tr><td><span class="ps">Present Simple</span></td><td>am / is / are + V3</td><td>isn't made</td><td>Is it made?</td></tr>
+    <tr><td><span class="pc">Present Continuous</span></td><td>am / is / are + being + V3</td><td>isn't being made</td><td>Is it being made?</td></tr>
+    <tr><td><span class="as">Past Simple</span></td><td>was / were + V3</td><td>wasn't made</td><td>Was it made?</td></tr>
+    <tr><td><span class="ac">Past Continuous</span></td><td>was / were + being + V3</td><td>wasn't being made</td><td>Was it being made?</td></tr>
+  </table></div>
+  <p>I → am / was. He, she, it → is / was. You, we, they → are / were. Do, does и did в пассиве не нужны.</p>
+
+  <h2>Как различить: три вопроса</h2>
+  <h3>1. Подлежащее делает само или с ним делают?</h3>
+  <div class="pair"><p class="act">My uncle <b>built</b> this house.<small>Дядя строил сам: актив.</small></p><p class="as">This house <b>was built</b> in 2015.<small>Дом не строил, его построили: пассив.</small></p></div>
+  <h3>2. Настоящее или прошлое?</h3>
+  <div class="pair"><p class="ps">The rooms <b>are cleaned</b> every day.<small>Настоящее: am / is / are. every day, usually, often, always</small></p><p class="as">The rooms <b>were cleaned</b> yesterday.<small>Прошлое: was / were. yesterday, last week, ago, in 2015</small></p></div>
+  <h3>3. Факт или процесс?</h3>
+  <p style="margin:6px 0 0">Если действие идёт прямо в этот момент и ещё не закончено, нужен being. По-русски часто помогает слово «сейчас» или «как раз»: дом <b>как раз строят</b>.</p>
+  <div class="pair"><p class="pc">The room <b>is being cleaned</b>.<small>Убирают сейчас, войти нельзя. now, at the moment, Look!, still</small></p><p class="ps">The room <b>is cleaned</b> every day.<small>Убирают регулярно, но не обязательно сейчас.</small></p>
+  <p class="ac">When I came, the room <b>was being cleaned</b>.<small>Я пришла в середине уборки. when I came, while, at 6 o'clock yesterday</small></p><p class="as">The room <b>was cleaned</b> yesterday.<small>Убрали, дело закончено.</small></p></div>
+
+  <h2>Где чаще всего ошибаются</h2>
+  <ul class="traps">
+    <li><s>The house is building now.</s> Дом сам ничего не строит: The house is <b>being built</b> now.</li>
+    <li><s>The book was wrote.</s> После be только V3: The book was <b>written</b>.</li>
+    <li><s>English speaks here.</s> Без be пассива нет: English <b>is spoken</b> here.</li>
+    <li><s>The accident was happened.</s> У happen, arrive, come, go, sleep, die пассива не бывает: The accident <b>happened</b>.</li>
+    <li>Кто сделал, пишем через <b>by</b>: written by my friend. Чем сделали, через <b>with</b>: cut with a knife. Если это «кто-то» или «люди», by не нужен.</li>
+    <li>Предлог глагола остаётся на месте: The children <b>are looked after</b> by Anna.</li>
+  </ul>
+  <details id="v3d"><summary>Неправильные глаголы этого урока</summary><ul class="v3" id="v3"></ul></details>
+  <div class="acts"><button class="pri" data-go="1">К практике: часть 1</button></div>
+</section>
+
+<style>
+.lead{color:var(--mute);margin:8px 0 18px}
+ol.items{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.it{display:grid;grid-template-columns:34px minmax(0,1fr);gap:2px 8px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 16px}
+.it .n{font-weight:700;color:var(--mute);line-height:2.5}
+.tx{line-height:2.5}.tx .src{display:block;line-height:1.5;padding-top:9px}
+.h{color:var(--mute);font-size:15px}
+input.g{font-size:17px;width:10ch;min-height:44px;line-height:1.3;padding:2px 8px;margin:0 2px;border:2px solid var(--line);border-bottom:3px solid var(--acc);border-radius:8px;background:var(--bg)}
+input.g.y{border-color:var(--ok);background:var(--okbg)}
+input.g.x{border-color:var(--bad);background:var(--badbg)}
+input.g:disabled{opacity:1;color:var(--ink);-webkit-text-fill-color:var(--ink)}
+.it.ok{border-color:var(--ok)}.it.bad{border-color:var(--bad)}.it.rev{border-color:#d99a00}
+.fb{grid-column:2;font-size:15px;line-height:1.55;padding-bottom:4px}
+.fb:empty{display:none}
+.fb div{margin-top:4px}
+.mark{font-weight:700;margin-right:8px}
+.ok .mark{color:var(--ok)}.bad .mark{color:var(--bad)}
+.chip{display:inline-block;font-size:13px;padding:1px 10px;border-radius:99px;margin-right:6px;font-weight:500}
+.link{background:none;border:2px solid var(--line);margin:8px 8px 0 0;font-size:15px}
+.sum{font-weight:500}
+@media(max-width:600px){.it{grid-template-columns:26px minmax(0,1fr);padding:8px 12px}}
+</style>
+<div id="parts"></div>
+
+<style>
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:10px 0}
+.stats div{background:var(--pale);border-radius:14px;padding:12px 14px}
+.stats .ps{background:#ffe27a}.stats .pc{background:#ffc48f}.stats .as{background:#bfe0ff}.stats .ac{background:#cfc6ff}.stats .act{background:#e4dfe2}
+.stats b{display:block;font-size:34px;line-height:1.1}
+.stats span{font-size:14px}
+#hw h3{margin:30px 0 6px}
+.hwl{padding-left:1.4em;display:grid;gap:14px;margin:10px 0 0}
+.hwl span{display:block}
+.hwl input,.fld input,#hww{width:100%;font-size:17px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:var(--card);min-height:44px}
+.fld{display:grid;gap:4px;font-weight:500;max-width:420px;margin-top:20px}
+textarea{line-height:1.6;resize:vertical}
+.send{background:var(--berry);color:#fff;border-radius:20px;padding:22px;margin-top:32px}
+.send h3{margin-top:0!important}.send p{margin:8px 0}.send .note{color:#fff}
+.send details{background:#ffffff1f}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:12px;text-decoration:none;font-weight:700}
+.send .btn,.send .sec{background:#fff;color:#2a1020;border:0;font-weight:700}.send #gm{background:#ffe27a}
+#letter{width:100%;background:#fff;color:#2a1020;font-size:15px;border:0;border-radius:10px;padding:10px 12px;margin-bottom:12px}
+.foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border-top:2px solid var(--line);padding-top:20px}.foot p{margin:0}
+</style>
+<section id="hw" hidden>
+  <h2>Домашнее задание</h2>
+  <p class="lead">Сделай три задания, впиши имя и отправь учителю. Результаты практики попадут в письмо сами.</p>
+  <div class="stats" id="stats"></div>
+  <p class="note">Сколько верно с первой попытки по каждому времени: сразу видно, что повторить.</p>
+  <div class="stats" id="byT"></div>
+  <label class="fld">Твоё имя<input id="hwname" autocomplete="given-name"></label>
+  <h3>1. Переведи, используя пассив</h3><ol class="hwl" id="hwT"></ol>
+  <h3>2. Найди ошибку и напиши предложение правильно</h3><ol class="hwl" id="hwF"></ol>
+  <h3>3. Опиши праздник</h3>
+  <p>8 предложений в пассиве, по два на каждое время. Что у вас обычно готовят и дарят? Что было сделано в прошлом году? Представь, что праздник вот-вот начнётся: что делают прямо сейчас? Что как раз делали, когда пришли гости?</p>
+  <textarea id="hww" rows="8" aria-label="Рассказ о празднике"></textarea>
+  <div class="send">
+    <h3>Отправить учителю</h3>
+    <p>Адрес: <b>editorshasuka@gmail.com</b></p>
+    <p id="warn" role="status"></p>
+    <div class="acts">
+      <a class="btn" id="gm" href="https://mail.google.com/" target="_blank" rel="noopener">Открыть письмо в Gmail</a>
+      <a class="btn" id="mt" href="mailto:editorshasuka@gmail.com">Открыть в почтовом приложении</a>
+      <button class="sec" id="cp">Скопировать письмо</button>
+    </div>
+    <p class="note" id="cpMsg">Проверь письмо и нажми «Отправить» уже в почте. Если оно не открылось или текст обрезан, скопируй письмо и вставь его сама.</p>
+    <details><summary>Текст письма</summary><textarea id="letter" readonly rows="12" aria-label="Текст письма"></textarea></details>
+  </div>
+</section>
+</div></main>
+<footer class="band" style="padding-top:0"><div class="wrap foot">
+  <p class="note">Ответы сохраняются в этом браузере: можно закрыть страницу и вернуться позже.</p>
+  <button class="sec" id="rs">Начать заново</button>
+</div></footer>
+
+<script>
+{
+const EM='editorshasuka@gmail.com',K='passive-4t-v1';
+const TN={ps:'Present Simple Passive',pc:'Present Continuous Passive',as:'Past Simple Passive',ac:'Past Continuous Passive',act:'Актив'};
+// Часть: заголовок, пояснение, предложения [время, текст с {ответ|вариант}, объяснение]
+const P=[
+['Present Simple Passive','am / is / are + V3. Факты и то, что делают регулярно.',[
+['ps','English {is spoken} (speak) in many countries.','Факт. English = it → is, speak → spoken.'],
+['ps','Our classrooms {are cleaned} (clean) every evening.','every evening → регулярно. Classrooms = they → are cleaned.'],
+['ps','This cheese {is made} (make) from goat\'s milk.','Факт о сыре. Cheese = it → is, make → made.'],
+['ps','The water in the pool {is changed} (change) once a month.','once a month → регулярно. Water = it → is changed.'],
+['ps','Letters {are} usually {delivered} (deliver) in the morning.','usually стоит между be и V3: are usually delivered.'],
+['ps','Dogs {are not allowed} (not / allow) in this café.','Отрицание: not сразу после be → are not (aren\'t) allowed.'],
+['ps','My name {is} often {spelt|spelled} (spell) wrong.','often стоит между be и V3: is often spelt (или spelled).'],
+['ps','{Are} these phones {sold} (sell) in your country?','Вопрос: be выходит вперёд. Phones = they → Are … sold?'],
+['ps','Breakfast {is not included} (not / include) in the price.','Breakfast = it → is not (isn\'t) included.'],
+['ps','How {is} this word {pronounced} (pronounce)?','Вопросительное слово + be + подлежащее + V3.']]],
+['Past Simple Passive','was / were + V3. Сделали в прошлом, дело закончено.',[
+['as','This castle {was built} (build) in 1450.','in 1450 → прошлое. Castle = it → was, build → built.'],
+['as','My bike {was stolen} (steal) last night.','last night → прошлое. steal → stole → stolen.'],
+['as','The Harry Potter books {were written} (write) by J. K. Rowling.','Books = they → were. write → wrote → written.'],
+['as','We {were invited} (invite) to a party last Saturday.','last Saturday → прошлое. We → were invited.'],
+['as','The match {was not cancelled|was not canceled} (not / cancel) yesterday, although the weather was awful.','Match = it → was not (wasn\'t) cancelled.'],
+['as','The first text message {was sent} (send) in 1992.','in 1992 → прошлое. send → sent.'],
+['as','When {was} this photo {taken} (take)?','Did здесь не нужен: вперёд выходит was. take → took → taken.'],
+['as','Two windows {were broken} (break) during the storm last week.','Windows = they → were. break → broke → broken.'],
+['as','{Were} you {told} (tell) about the test yesterday?','You → were. tell → told. «Тебе сказали?» → Were you told?'],
+['as','The lost keys {were found} (find) two days ago.','two days ago → прошлое. Keys = they → were, find → found.']]],
+['Present Continuous Passive','am / is / are + being + V3. Делают прямо сейчас, ещё не закончили.',[
+['pc','Look! The Christmas tree {is being decorated} (decorate).','Look! → прямо сейчас. Tree = it → is being decorated.'],
+['pc','You can\'t use this room now. It {is being cleaned} (clean).','Уборка идёт сейчас → is being cleaned.'],
+['pc','Our pizza {is being made} (make) right now. It will be ready in five minutes.','right now → is being made.'],
+['pc','The road is closed because two old trees {are being cut down} (cut down).','Дорога закрыта, работа идёт. Trees = they → are being cut down.'],
+['pc','I think we {are being watched} (watch). Look at that man by the window!','За нами следят сейчас. We → are being watched.'],
+['pc','The lift {is not being repaired} (not / repair) at the moment. The workers are having lunch.','not стоит после be, перед being: is not being repaired.'],
+['pc','{Is} your laptop {being fixed} (fix) at the moment?','Вперёд выходит только is, being остаётся рядом с V3.'],
+['pc','A lot of new houses {are being built} (build) near our school this year.','Стройка идёт сейчас, в этом году. Houses = they → are being built.'],
+['pc','Why {are} these chairs {being moved} (move) now?','Why + are + подлежащее + being moved.'],
+['pc','Listen! Our favourite song {is being played} (play) on the radio.','Listen! → прямо сейчас. Song = it → is being played.']]],
+['Past Continuous Passive','was / were + being + V3. Действие было в самом разгаре в какой-то момент прошлого.',[
+['ac','When we arrived, the hall {was being decorated} (decorate). There were boxes everywhere.','Мы приехали в середине процесса. Hall = it → was being decorated.'],
+['ac','Our car {was being washed} (wash) when it started to rain.','Дождь начался во время мойки → was being washed.'],
+['ac','At six o\'clock yesterday evening, dinner {was being cooked} (cook).','Точный момент в прошлом, процесс шёл → was being cooked.'],
+['ac','I couldn\'t call you because my phone {was being repaired} (repair) at that moment.','at that moment → процесс в прошлом: was being repaired.'],
+['ac','While the rooms {were being cleaned} (clean), the guests were waiting in the café.','while → процесс. Rooms = they → were being cleaned.'],
+['ac','He felt that he {was being followed} (follow), so he walked faster.','За ним как раз шли. He → was being followed.'],
+['ac','The children sat quietly while the story {was being read} (read).','while → процесс. read → read (V3 пишется так же, звучит как red).'],
+['ac','{Was} the film {being shown} (show) when the lights went out?','Вперёд выходит was: Was … being shown? show → shown.'],
+['ac','At 9 a.m. the tickets {were not being sold} (not / sell) yet. The ticket office was still closed.','Момент в прошлом. Tickets = they → were not (weren\'t) being sold.'],
+['ac','What questions {were being discussed} (discuss) when you came in?','Обсуждение шло, когда ты вошёл. Questions = they → were being discussed.']]],
+['Все четыре вперемешку','Везде пассив, а время выбери сама: ищи подсказки в предложении.',[
+['ps','The Summer Olympic Games {are held} (hold) every four years.','every four years → регулярно → are held.'],
+['pc','Don\'t go into the kitchen! The floor {is being washed} (wash).','Нельзя войти, потому что моют сейчас → is being washed.'],
+['as','The telephone {was invented} (invent) in the 19th century.','in the 19th century → закончено в прошлом → was invented.'],
+['ac','When I came home, my room {was being painted} (paint), and the painters asked me to wait outside.','Маляры ещё работали, когда я пришла → was being painted.'],
+['ps','Rice {is grown} (grow) in many Asian countries.','Общий факт → is grown. grow → grew → grown.'],
+['as','These photos {were taken} (take) last summer.','last summer → were taken.'],
+['pc','Sorry, your order isn\'t ready. It {is} still {being prepared} (prepare).','still, ещё не готово → процесс сейчас: is still being prepared.'],
+['ac','The actors were nervous while they {were being filmed} (film).','while → процесс в прошлом: were being filmed.'],
+['ps','Meat {is} never {eaten} (eat) in this family. They are all vegetarians.','never, факт о семье → is never eaten. eat → ate → eaten.'],
+['pc','My cat is at the vet\'s. She {is being examined} (examine) right now.','right now → is being examined.'],
+['as','The bridge {was not finished} (not / finish) in 2020. The builders needed two more years.','in 2020 → прошлое: was not finished.'],
+['ps','How often {are} the animals {fed} (feed) in this zoo?','How often → регулярно: are … fed. feed → fed.'],
+['ac','At this time yesterday, our luggage {was being checked} (check) at the airport.','at this time yesterday → процесс в прошлом. Luggage = it → was being checked.'],
+['pc','Hurry up! The doors {are being closed} (close)!','Hurry up! → прямо сейчас: are being closed.'],
+['as','Where {was} your jacket {made} (make)? In Italy?','Куртка уже сделана, спрашиваем о прошлом → was made.']]],
+['Актив или пассив?','Самая хитрая часть. Сначала спроси: подлежащее делает само или с ним делают? Потом выбери время.',[
+['act','My uncle {built} (build) this house in 2015.','Дядя строил сам → актив, Past Simple: built.'],
+['as','This house {was built} (build) in 2015.','Дом построили → пассив: was built.'],
+['act','The teacher {is checking} (check) our tests now.','Учитель проверяет сам → актив: is checking.'],
+['pc','Our tests {are being checked} (check) now. We\'ll get them back tomorrow.','Тесты проверяют → пассив: are being checked.'],
+['act','Millions of people {use} (use) this app every day.','Люди пользуются сами → актив: use.'],
+['ps','This app {is used} (use) by millions of people every day.','Приложением пользуются, есть by → пассив: is used.'],
+['act','While Mum {was making} (make) a salad, I was setting the table.','Мама делала сама → актив: was making.'],
+['ac','When I looked into the kitchen, a huge cake {was being made} (make).','Торт как раз делали → пассив: was being made.'],
+['act','What {happened} (happen) last night?','У happen нет пассива → happened.'],
+['act','The letter {arrived} (arrive) yesterday.','Письмо «пришло». У arrive нет пассива → arrived.'],
+['as','The thief {was caught} (catch) by the police last week.','Вора поймали, есть by → was caught.'],
+['act','A big dog {bit} (bite) the postman yesterday.','Собака укусила сама → актив: bite → bit.'],
+['as','The postman {was bitten} (bite) by a dog, so he {was taken} (take) to hospital last night.','Его укусили и его отвезли: оба раза пассив. bite → bitten, take → taken.'],
+['act','This shop {does not sell} (not / sell) fruit.','Магазин сам продаёт (или нет) → актив: doesn\'t sell.'],
+['ps','Fresh bread {is sold} (sell) here every morning.','Хлеб продают → пассив: is sold.']]],
+['Перепиши в пассив','Закончи второе предложение так, чтобы смысл не изменился. Время остаётся тем же.',[
+['ps','They make these cars in Japan.\nThese cars {are made in Japan}.','make → Present Simple → are made. By them не нужно.'],
+['as','Someone stole my bag yesterday.\nMy bag {was stolen yesterday}.','stole → Past Simple → was stolen. By someone не пишем.'],
+['pc','They are building a new pool in our town.\nA new pool {is being built in our town}.','are building → is being built: pool один, поэтому is.'],
+['ac','When I arrived, they were showing the film.\nWhen I arrived, the film {was being shown}.','were showing → was being shown: film один, поэтому was.'],
+['as','Alexander Fleming discovered penicillin.\nPenicillin {was discovered by Alexander Fleming|was discovered by Fleming}.','Кто открыл, важно, поэтому by.'],
+['ps','People don\'t use this road very often.\nThis road {is not used very often|is not very often used|is not used by people very often|is not used very often by people}.','don\'t use → isn\'t used. By people не нужно.'],
+['pc','The doctor is examining my brother now.\nMy brother {is being examined by the doctor now|is being examined now by the doctor|is now being examined by the doctor}.','is examining → is being examined + by the doctor.'],
+['as','Did they invite Kate to the party?\n{Was Kate invited to the party|Was Kate invited to the party by them}?','Did … invite → Was … invited. Did исчезает.'],
+['ps','Do they clean the rooms every day?\n{Are the rooms cleaned every day|Are the rooms cleaned by them every day}?','Do … clean → Are … cleaned. Do исчезает.'],
+['ac','Two nurses were looking after the patients.\nThe patients {were being looked after by two nurses}.','Предлог after остаётся с глаголом: looked after by two nurses.']]]
+];
+const TR=['Этот сыр делают во Франции.','Наша школа была построена в 1990 году.','Мой телефон сейчас чинят.','Когда мы пришли, ёлку как раз украшали.','Меня не пригласили на вечеринку.','Где продаются эти билеты?','Твою идею сейчас обсуждают?','Кем была написана эта книга?'];
+const FX=['This letter was wrote in 1950.','A new hospital is building in our street now.','English speaks in Australia.','The windows was being cleaned when I came.','The accident was happened yesterday.','Did the email sent last week?'];
+const V3='bite bit bitten,break broke broken,build built built,catch caught caught,cut cut cut,eat ate eaten,feed fed fed,find found found,grow grew grown,hold held held,make made made,read read read,sell sold sold,send sent sent,show showed shown,speak spoke spoken,spell spelt spelt,steal stole stolen,take took taken,tell told told,write wrote written'.split(',');
+
+const IT=[],RG=P.map(p=>p[2].map(x=>IT.push(x)-1)),N=IT.length,HW=P.length+1;
+const partOf=i=>RG.findIndex(r=>r.includes(i));
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>(' '+String(s||'').toLowerCase()+' ').replace(/[’‘`´ʼ]/g,"'").replace(/[.,!?;:"«»]/g,' ')
+  .replace(/\b(is|are|was|were|do|does|did)nt\b/g,'$1 not').replace(/n't\b/g,' not')
+  .replace(/'m\b/g,' am').replace(/'re\b/g,' are').replace(/'s\b/g,' is').replace(/\s+/g,' ').trim();
+const ANS=IT.map(x=>[...x[1].matchAll(/\{([^}]*)\}/g)].map(m=>m[1].split('|')));
+const full=i=>IT[i][1].split('\n').pop().replace(/\{([^}|]*)[^}]*\}/g,'$1').replace(/\s*\([^)]*\)/g,'');
+const fresh=()=>({a:{},att:{},st:{},first:{},tab:0,name:'',t:[],f:[],w:''});
+let S=fresh();
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+
+/* схема в шапке */
+let F=0,M=0;
+const cake=(half,n)=>`<svg viewBox="0 0 84 76" aria-hidden="true"><ellipse cx="42" cy="68" rx="38" ry="6" fill="#2a1020" opacity=".18"/><ellipse cx="42" cy="65" rx="38" ry="5" fill="#fff"/><path d="M12 36H72V60Q42 68 12 60Z" fill="#c98148"/><path d="M12 47H72V52H12Z" fill="#fff3dc"/><path d="M56 36H72V60Q64 63 56 64Z" fill="#8a4a1f" opacity=".3"/>`
+ +(half?`<path d="M12 36Q12 28 42 28V41Q36 48 31 41Q26 50 21 42Q16 46 12 41Z" fill="#ff8db8"/><path d="M42 28Q72 28 72 36Q60 41 42 40Z" fill="#dd9a60"/><path d="M40 32L64 8L70 14L46 36Z" fill="#dfe6ee"/><path d="M64 8L74 -2L82 6L70 14Z" fill="#a3124f"/>`
+ :`<path d="M12 36Q12 28 42 28T72 36V42Q66 50 61 42Q56 49 50 42Q44 51 38 42Q32 49 26 42Q19 49 12 42Z" fill="#ff8db8"/><ellipse cx="42" cy="33" rx="24" ry="3.5" fill="#ffc3da"/><circle cx="42" cy="23" r="7" fill="#c4123f"/><circle cx="39.5" cy="20.5" r="2" fill="#fff" opacity=".8"/><path d="M42 16Q44 8 52 7" stroke="#3b7a2c" stroke-width="2" fill="none"/>`)+'</svg>';
+const CE=[['ps','Present Simple','факт, регулярно',['is','are'],0,'every day'],['pc','Present Continuous','процесс сейчас',['is','are'],1,'right now'],['as','Past Simple','сделали, закончено',['was','were'],0,'yesterday'],['ac','Past Continuous','процесс в прошлом',['was','were'],1,'when I came in']];
+function grid(){
+  $('grid').innerHTML=CE.map(([c,t,d,b,ing,m])=>{
+    const be=b[M],s=M?'cakes':'cake',v=(ing?'being ':'')+'made';
+    const en=F===2?`<i>${be[0].toUpperCase()+be.slice(1)}</i> the ${s} <i>${v}</i> ${m}?`:`The ${s} <i>${be}${F?' not':''} ${v}</i> ${m}.`;
+    return `<div class="cell ${c}"><b>${t}</b><div class="en">${en}</div><small>${d}</small>${cake(ing)}</div>`}).join('');
+  document.querySelectorAll('#pick button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f!==undefined?+b.dataset.f===F:+b.dataset.n===M)));
+}
+
+/* голос: voice.js (Sonia) на сайте с уроками, иначе британский голос браузера */
+if(/github\.io$|netlify\.app$/.test(location.hostname)){const v=document.createElement('script');v.src='../voice.js';document.head.appendChild(v)}
+function speak(t){
+  if(window.VOICE){VOICE.speak(t);return}
+  try{const y=speechSynthesis,vs=y.getVoices(),gb=vs.filter(v=>/en[-_]GB/i.test(v.lang));y.cancel();
+    const u=new SpeechSynthesisUtterance(t);u.voice=gb.find(v=>/sonia|libby|natural/i.test(v.name))||gb.find(v=>/google/i.test(v.name))||gb[0]||null;u.lang='en-GB';u.rate=.85;y.speak(u)}catch(e){}
+}
+try{speechSynthesis.getVoices()}catch(e){}
+
+const seg=i=>{let k=0;return IT[i][1].split('\n').map((ln,j,L)=>{
+  const h=ln.split(/\{[^}]*\}/).map((t,q,a)=>esc(t).replace(/\(([^)]*)\)/g,'<span class="h">($1)</span>')+(q<a.length-1?`<input class="g" id="g${i}_${k}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Предложение ${i+1}, пропуск ${++k}">`:'')).join('');
+  return L.length>1&&!j?`<span class="src">${h}</span>→ `:h}).join('')};
+const fill=(i,v)=>{let k=0;return IT[i][1].split('\n').pop().replace(/\{[^}]*\}/g,()=>'['+((v[k++]||'').trim()||'—')+']')};
+const vals=i=>ANS[i].map((_,k)=>$(`g${i}_${k}`).value);
+const answer=i=>ANS[i].map(a=>a[0]).join(' … ');
+const size=e=>{e.style.width=`min(100%,${Math.max(partOf(+e.id.slice(1).split('_')[0])===6?26:10,e.value.length+3)}ch)`};
+const isDone=i=>S.st[i]==='ok'||S.st[i]==='rev';
+const good=(i,v)=>ANS[i].every((alts,k)=>alts.some(a=>norm(a)===norm(v[k])));
+
+function build(){
+  $('parts').innerHTML=P.map((x,p)=>`<section id="p${p}" hidden><h2>${p+1}. ${x[0]}</h2><p class="lead">${x[1]} Сокращения (isn't, wasn't) засчитываются.</p>
+    <ol class="items">${RG[p].map(i=>`<li class="it" id="it${i}"><span class="n">${i+1}</span><div class="tx">${seg(i)}</div><div class="fb" id="fb${i}"></div></li>`).join('')}</ol>
+    <div class="acts"><button class="pri" data-chk="${p}">Проверить</button><button class="sec" data-go="${p+2}">${p<P.length-1?'Дальше: часть '+(p+2):'К домашнему заданию'}</button><button class="sec" data-go="0">Правило</button><span class="sum" id="sum${p}" role="status"></span></div></section>`).join('');
+  $('tabs').innerHTML=['Правило',...P.map((_,p)=>'Часть '+(p+1)),'Домашка'].map((t,k)=>`<button role="tab" id="tab${k}" data-go="${k}" aria-selected="false">${t}<small></small></button>`).join('');
+  const li=(a,q,l)=>a.map((t,k)=>`<li><span>${esc(t)}</span><input id="${q}${k}" autocomplete="off" spellcheck="false" aria-label="${l} ${k+1}"></li>`).join('');
+  $('hwT').innerHTML=li(TR,'t','Перевод');$('hwF').innerHTML=li(FX,'f','Исправление');
+  $('v3').innerHTML=V3.map(v=>{const[a,b,c]=v.split(' ');return `<li>${a} – ${b} – <b>${c}</b></li>`}).join('');
+}
+function paint(i){
+  const st=S.st[i];
+  $('it'+i).className='it'+(st?' '+st:'');
+  ANS[i].forEach((alts,k)=>{const e=$(`g${i}_${k}`),g=alts.some(a=>norm(a)===norm(e.value));
+    e.classList.toggle('y',!!st&&(st!=='bad'||g));e.classList.toggle('x',st==='bad'&&!g);e.disabled=isDone(i);size(e)});
+  const chip=`<span class="chip ${IT[i][0]}">${TN[IT[i][0]]}</span>`,hear=`<button class="link" data-say="${i}">Послушать</button>`;
+  $('fb'+i).innerHTML=!st?'':st==='ok'?`<span class="mark">✓ Верно</span>${chip}${hear}`
+    :st==='rev'?`<span class="mark">Ответ: ${esc(answer(i))}</span>${chip}<div>${esc(IT[i][2])}</div>${hear}`
+    :`<span class="mark">✗ Пока не так</span>Подсказка: ${chip}<div>Исправь красное и проверь ещё раз.</div><div><button class="link" data-rev="${i}">Показать ответ и объяснение</button></div>`;
+}
+function counts(ids){
+  let ft=0,fix=0,rev=0,left=0;
+  (ids||IT.map((_,i)=>i)).forEach(i=>{const s=S.st[i];if(s==='ok')S.first[i]?fix++:ft++;else if(s==='rev')rev++;else left++});
+  return{ft,fix,rev,left};
+}
+const byT=()=>Object.keys(TN).map(t=>{const ids=IT.map((_,i)=>i).filter(i=>IT[i][0]===t);return[t,counts(ids).ft,ids.length]});
+function upd(){
+  const c=counts(),d=N-c.left;
+  $('barI').style.width=d/N*100+'%';
+  $('prog').textContent=`Сделано ${d} из ${N}, с первой попытки ${c.ft}`;
+  P.forEach((_,p)=>{$('tab'+(p+1)).querySelector('small').textContent=RG[p].filter(isDone).length+'/'+RG[p].length});
+  $('stats').innerHTML=[[c.ft,'верно с первой попытки'],[c.fix,'исправлено потом'],[c.rev,'подсмотрено'],[c.left,'не сделано']].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('');
+  $('byT').innerHTML=byT().map(([t,a,b])=>`<div class="${t}"><b>${a}/${b}</b><span>${TN[t]}</span></div>`).join('');
+}
+function summary(p,empty){
+  const r=RG[p],done=r.filter(isDone).length,c=counts(r);
+  $('sum'+p).textContent=`Готово ${done} из ${r.length}, с первой попытки ${c.ft}.`+(r.some(i=>S.st[i]==='bad')?' Исправь красные и проверь ещё раз.':'')+(empty?` Не заполнено: ${empty}.`:'')+(done===r.length?' Часть пройдена!':'');
+}
+function checkPart(p){
+  let empty=0;
+  RG[p].forEach(i=>{
+    if(isDone(i))return;
+    const v=vals(i);if(v.some(x=>!x.trim())){empty++;return}
+    S.att[i]=(S.att[i]||0)+1;const ok=good(i,v);
+    if(!ok&&S.att[i]===1)S.first[i]=v;
+    S.st[i]=ok?'ok':'bad';paint(i)});
+  summary(p,empty);upd();save();
+}
+function reveal(i){ANS[i].forEach((a,k)=>{const e=$(`g${i}_${k}`);e.value=a[0];S.a[e.id]=a[0]});S.st[i]='rev';paint(i);summary(partOf(i),0);upd();save()}
+function show(t,scroll){
+  S.tab=t;$('rule').hidden=t!==0;$('hw').hidden=t!==HW;
+  P.forEach((_,p)=>{$('p'+p).hidden=p+1!==t});
+  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',String(+b.dataset.go===t)));
+  if(t===HW)letter();save();
+  if(scroll)$('tabs').scrollIntoView({block:'start'});
+}
+function letter(){
+  const c=counts(),nm=(S.name||'').trim()||'(имя не указано)',L=['Имя: '+nm,'Дата: '+new Date().toLocaleDateString('ru-RU'),'',`ПРАКТИКА: пассив в четырёх временах (${N} предложений)`,
+    `Верно с первой попытки: ${c.ft}`,`Исправлено потом: ${c.fix}`,`Подсмотрен ответ: ${c.rev}`,`Не сделано: ${c.left}`,'','С первой попытки по временам:'];
+  byT().forEach(([t,a,b])=>L.push(`${TN[t]}: ${a} из ${b}`));
+  const er=IT.map((_,i)=>i).filter(i=>S.first[i]);
+  if(er.length){L.push('','Первые ошибки (в скобках ответ ученика):');er.forEach(i=>L.push(`${i+1}. ${fill(i,S.first[i])} Правильно: ${answer(i)}`))}
+  const li=(h,a,v)=>{L.push('',h);a.forEach((t,k)=>L.push(`${k+1}) ${t}`,'   → '+((v[k]||'').trim()||'—')))};
+  L.push('','ДОМАШНЕЕ ЗАДАНИЕ');li('1. Перевод',TR,S.t);li('2. Ошибки',FX,S.f);
+  L.push('','3. Праздник',(S.w||'').trim()||'—');
+  const body=L.join('\n'),sub='ДЗ: Passive Voice, 4 времени — '+nm,q='su='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body);
+  $('letter').value=body;
+  $('gm').href='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(EM)+'&'+q;
+  $('mt').href='mailto:'+EM+'?subject='+q.slice(3);
+  const ms=[],e=(a,v)=>a.filter((_,k)=>!(v[k]||'').trim()).length;
+  if(!(S.name||'').trim())ms.push('имя');
+  if(e(TR,S.t))ms.push('переводы: '+e(TR,S.t));
+  if(e(FX,S.f))ms.push('исправления: '+e(FX,S.f));
+  if(!(S.w||'').trim())ms.push('рассказ о празднике');
+  if(c.left)ms.push('предложения в практике: '+c.left);
+  $('warn').textContent=ms.length?'Ещё не сделано: '+ms.join(', ')+'.':'Всё готово, можно отправлять!';
+}
+async function copyL(){
+  letter();const ta=$('letter');let ok=false;
+  try{await navigator.clipboard.writeText(ta.value);ok=true}catch(e){try{ta.closest('details').open=true;ta.focus();ta.select();ok=document.execCommand('copy')}catch(e2){}}
+  $('cpMsg').textContent=ok?'Письмо скопировано. Вставь текст в новое письмо на '+EM+'.':'Не получилось скопировать. Открой «Текст письма», выдели всё и скопируй.';
+}
+let rsT;
+function resetAsk(b){
+  if(b.dataset.sure){delete b.dataset.sure;b.textContent='Начать заново';S=fresh();try{localStorage.removeItem(K)}catch(e){}fillAll();show(0,true);return}
+  b.dataset.sure='1';b.textContent='Стереть все ответы? Нажми ещё раз';
+  clearTimeout(rsT);rsT=setTimeout(()=>{delete b.dataset.sure;b.textContent='Начать заново'},5000);
+}
+function fillAll(){
+  IT.forEach((_,i)=>{ANS[i].forEach((_,k)=>{const e=$(`g${i}_${k}`);e.value=S.a[e.id]||''});paint(i)});
+  P.forEach((_,p)=>{$('sum'+p).textContent='';if(RG[p].some(i=>S.st[i]))summary(p,0)});
+  $('hwname').value=S.name||'';$('hww').value=S.w||'';
+  TR.forEach((_,k)=>{$('t'+k).value=S.t[k]||''});FX.forEach((_,k)=>{$('f'+k).value=S.f[k]||''});
+  upd();letter();
+}
+document.addEventListener('input',e=>{
+  const el=e.target;if(!el.id)return;
+  if(el.classList.contains('g')){S.a[el.id]=el.value;size(el);el.classList.remove('x');save();return}
+  if(el.id==='hwname')S.name=el.value;else if(el.id==='hww')S.w=el.value;
+  else if(/^t\d+$/.test(el.id))S.t[+el.id.slice(1)]=el.value;
+  else if(/^f\d+$/.test(el.id))S.f[+el.id.slice(1)]=el.value;else return;
+  save();letter();
+});
+document.addEventListener('keydown',e=>{
+  const el=e.target;if(e.key!=='Enter'||!el.classList||!el.classList.contains('g'))return;
+  e.preventDefault();const sec=el.closest('section'),all=[...sec.querySelectorAll('input.g:not(:disabled)')],n=all[all.indexOf(el)+1];
+  n?n.focus():sec.querySelector('[data-chk]').click();
+});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.f!==undefined){F=+d.f;grid()}else if(d.n!==undefined){M=+d.n;grid()}
+  else if(d.go!==undefined)show(+d.go,!b.closest('#tabs'));
+  else if(d.chk!==undefined)checkPart(+d.chk);
+  else if(d.rev!==undefined)reveal(+d.rev);
+  else if(d.say!==undefined)speak(full(+d.say));
+  else if(b.id==='cp')copyL();else if(b.id==='rs')resetAsk(b);
+});
+grid();build();
+const start=d=>{
+  if(d&&d.st)S=Object.assign(fresh(),d);
+  else{try{const x=JSON.parse(localStorage.getItem(K)||'null');if(x&&x.st)S=Object.assign(fresh(),x)}catch(e){}}
+  fillAll();show(S.tab||0,false);
+};
+const H=window.claude&&window.claude.hot;
+if(H&&H.snapshot)H.snapshot(()=>S);
+if(H&&H.ready)H.ready(start);else start((H&&H.data)||{});
+}
+</script>
+</body>
+</html>
